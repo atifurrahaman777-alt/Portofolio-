@@ -15,7 +15,7 @@
 - Tab game/alat/sosial jadi katalog berindeks (`01`, `02`, …) dengan label file mono; header section memakai garis tipis.
 - Game page: nav segmen, papan & kontrol seragam; teks remaining diterjemahkan (Mudah/Sedang/Sulit, Kamu menang, Bot menang, Waktu, dll.).
 - Editor, temp mail, downloader, amfind, amprem, chat, reactch memakai satu sistem kartu, input, dan tipografi yang sama. Halaman terkunci mendapat kartu gate "Akses terbatas" yang rapi.
-- `clean.css` memakai cache-buster `?v=11` di semua halaman.
+- `clean.css` memakai cache-buster `?v=12` di semua halaman.
 
 ## Tema terang / gelap — lebih jelas
 
@@ -54,9 +54,15 @@
 - **Regresi profil**: `#tab-profil` dulu diberi `display:flex` tanpa `.active`, sehingga kartu profil muncul di bawah semua tab. Sekarang hanya tampil saat tab aktif, `flex-direction:column`.
 - **Lencana**: kartu sebelumnya flex horizontal (ikon + judul + deskripsi sebaris) sehingga himpit ~156 px. Sekarang kartu vertikal: ikon di atas, teks di bawah; desktop 3 kolom, mobile 1 kolom. 0 overflow.
 
+## Putaran III (tombol kembali, alat, banner)
+- **Kembali**: `games.html` dan halaman alat mendapat tautan **← Beranda** di header. Tombol **Kembali** pada overlay game/alat diperbesar dari 81×24 menjadi ~106×39 px.
+- **Alat**: kartu jadi grid ikon + isi dengan tinggi seragam (136 px desktop / 139 px mobile), nomor indeks tidak menimpa judul, label file rata bawah. Navigasi `amprem.html` di mobile kini membungkus (tidak meluber 440 px).
+- **Banner profil**: gambar/video kini `position:absolute` + `object-fit:cover` di dalam bingkai 132 px, tidak lagi turun ke bawah; tombol ganti banner di kanan atas. Preset banner (Senja, Laut, Hutan, dll.) akhirnya punya gradasi dan terlihat, termasuk di swatch pemilih.
+- Verifikasi: 5 tab utama, 10 game, 6 halaman alat, banner custom/preset — desktop 1440 & mobile 390, nol overflow, nol error JS.
+
 ## Deploy
-- Commit `fe29733`, `1e67f68`, dan commit perbaikan regresi di-push ke `origin/main`.
-- Vercel auto-deploy: **https://privat-project.vercel.app/** (`clean.css?v=11`).
+- Commit `fe29733`, `1e67f68`, `0a3400f`, dan commit putaran III di-push ke `origin/main`.
+- Vercel auto-deploy: **https://privat-project.vercel.app/** (`clean.css?v=12`).
 - Cek produksi: halaman utama, games, downloader, editor × desktop/mobile status 200, `docW` = viewport, nol error JS.
 
 ## Catatan
