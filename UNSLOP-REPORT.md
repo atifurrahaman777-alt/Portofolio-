@@ -15,7 +15,7 @@
 - Tab game/alat/sosial jadi katalog berindeks (`01`, `02`, …) dengan label file mono; header section memakai garis tipis.
 - Game page: nav segmen, papan & kontrol seragam; teks remaining diterjemahkan (Mudah/Sedang/Sulit, Kamu menang, Bot menang, Waktu, dll.).
 - Editor, temp mail, downloader, amfind, amprem, chat, reactch memakai satu sistem kartu, input, dan tipografi yang sama. Halaman terkunci mendapat kartu gate "Akses terbatas" yang rapi.
-- `clean.css` memakai cache-buster `?v=12` di semua halaman.
+- `clean.css` memakai cache-buster `?v=13` di semua halaman.
 
 ## Tema terang / gelap — lebih jelas
 
@@ -60,9 +60,15 @@
 - **Banner profil**: gambar/video kini `position:absolute` + `object-fit:cover` di dalam bingkai 132 px, tidak lagi turun ke bawah; tombol ganti banner di kanan atas. Preset banner (Senja, Laut, Hutan, dll.) akhirnya punya gradasi dan terlihat, termasuk di swatch pemilih.
 - Verifikasi: 5 tab utama, 10 game, 6 halaman alat, banner custom/preset — desktop 1440 & mobile 390, nol overflow, nol error JS.
 
+## Putaran IV (profil ala WhatsApp)
+- Identitas profil terpusat: avatar 96 px menggantung di banner, nama/handle/bio di tengah, tombol aksi di bawah.
+- Statistik Hari/Lencana/Profil jadi tiga kotak bersekat; tab **Tentang / Lencana** memakai garis bawah, bukan pil segmen.
+- Akar teks yang hilang: `.pf-prog` mewarisi `height:8px; overflow:hidden` dari aturan progress bar sehingga seluruh isinya terpotong. Sekarang `height:auto; overflow:visible`, dan teks "Lengkapi: …" tampil penuh di desktop & mobile.
+- Header overlay game/alat kini menampilkan tulisan **Mann'zz** di sebelah tombol Kembali.
+
 ## Deploy
-- Commit `fe29733`, `1e67f68`, `0a3400f`, dan commit putaran III di-push ke `origin/main`.
-- Vercel auto-deploy: **https://privat-project.vercel.app/** (`clean.css?v=12`).
+- Commit `fe29733`, `1e67f68`, `0a3400f`, putaran III, dan putaran IV di-push ke `origin/main`.
+- Vercel auto-deploy: **https://privat-project.vercel.app/** (`clean.css?v=13`).
 - Cek produksi: halaman utama, games, downloader, editor × desktop/mobile status 200, `docW` = viewport, nol error JS.
 
 ## Catatan
