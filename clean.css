@@ -1989,3 +1989,34 @@ body:not(.light-mode) header #theme-toggle::after { content:"Gelap"; }
 #tab-profil .pf-info { padding:0 14px; border:1px solid var(--ui-border); border-radius:12px; }
 #tab-profil .pf-row:last-child { border-bottom:0; }
 #tab-profil .pf-bd-grid { margin:0; }
+
+/* ==========================================================================
+   PUTARAN V — profil WhatsApp lebih rapi, tombol kembali jelas di kiri
+   ========================================================================== */
+#tab-profil>.title { align-self:stretch; width:100%; margin-bottom:14px; }
+#tab-profil .pf { padding:16px; border-radius:16px; }
+#tab-profil .pf-banner {
+  height:120px; border-radius:10px; border:1px solid var(--ui-border);
+}
+#tab-profil .pf-identity { margin:-44px 0 0; padding:0 12px 14px; gap:6px; }
+#tab-profil .pf-identity .pf-av { width:84px; height:84px; border:4px solid var(--ui-surface); }
+#tab-profil .pf-name { font-size:20px; }
+#tab-profil .pf-handle,#tab-profil .pf-email { font-size:12px; }
+#tab-profil .pf-actions { margin-top:4px; }
+#tab-profil .pf-bio { margin:0 12px 12px; max-width:48ch; }
+#tab-profil #pfBody { padding:16px 12px; }
+#tab-profil .pf-stats { border-radius:10px; margin-bottom:16px; }
+#tab-profil .pf-stats>div { padding:12px 6px; }
+#tab-profil .pf-stats b { font-size:20px; }
+#tab-profil .pf-prog { margin-bottom:16px; }
+#tab-profil .pf-tabs { margin-bottom:14px; }
+#tab-profil .pf-info { border-radius:10px; }
+#tab-profil .pf-bd-grid { gap:10px; }
+
+header>.back-link { font-weight:500; }
+.gc-head>.back-link { flex:0 0 auto; font-weight:500; }
+#gc-back { display:none!important; }
+@media (max-width:560px) {
+  .gc-head { gap:6px; padding:8px 10px; }
+  .gc-head>.back-link { min-height:32px; padding:0 8px; font-size:11px; }
+}

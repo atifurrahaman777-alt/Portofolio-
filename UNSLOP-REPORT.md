@@ -15,7 +15,7 @@
 - Tab game/alat/sosial jadi katalog berindeks (`01`, `02`, …) dengan label file mono; header section memakai garis tipis.
 - Game page: nav segmen, papan & kontrol seragam; teks remaining diterjemahkan (Mudah/Sedang/Sulit, Kamu menang, Bot menang, Waktu, dll.).
 - Editor, temp mail, downloader, amfind, amprem, chat, reactch memakai satu sistem kartu, input, dan tipografi yang sama. Halaman terkunci mendapat kartu gate "Akses terbatas" yang rapi.
-- `clean.css` memakai cache-buster `?v=13` di semua halaman.
+- `clean.css` memakai cache-buster `?v=14` di semua halaman.
 
 ## Tema terang / gelap — lebih jelas
 
@@ -66,9 +66,15 @@
 - Akar teks yang hilang: `.pf-prog` mewarisi `height:8px; overflow:hidden` dari aturan progress bar sehingga seluruh isinya terpotong. Sekarang `height:auto; overflow:visible`, dan teks "Lengkapi: …" tampil penuh di desktop & mobile.
 - Header overlay game/alat kini menampilkan tulisan **Mann'zz** di sebelah tombol Kembali.
 
+## Putaran V (perbaikan arah WhatsApp)
+- Profil tetap ala WhatsApp tapi lebih rapi: ada judul **Profil**, banner melengkung dengan batas 1 px, avatar 84 px, kartu ber-padding 16 px, bio dibatasi 48 ch, statistik + tab diperketat. Teks progres tetap tampil penuh.
+- Tombol **← Beranda** dipindah ke **kiri header** di `games.html` dan semua halaman alat (sebelumnya di kanan/overlay sehingga kurang terlihat).
+- Chat Global mendapat tombol **← Beranda** di header kiri; tombol lama `#gc-back` yang tersembunyi dinonaktifkan agar tidak dobel.
+- Verifikasi desktop 1440 & mobile 390: 5 tab, 10 game, 6 halaman alat, chat — 0 overflow, 0 error JS.
+
 ## Deploy
-- Commit `fe29733`, `1e67f68`, `0a3400f`, putaran III, dan putaran IV di-push ke `origin/main`.
-- Vercel auto-deploy: **https://privat-project.vercel.app/** (`clean.css?v=13`).
+- Commit `fe29733`, `1e67f68`, `0a3400f`, putaran III, IV, dan V di-push ke `origin/main`.
+- Vercel auto-deploy: **https://privat-project.vercel.app/** (`clean.css?v=14`).
 - Cek produksi: halaman utama, games, downloader, editor × desktop/mobile status 200, `docW` = viewport, nol error JS.
 
 ## Catatan
