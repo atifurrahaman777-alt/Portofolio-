@@ -85,9 +85,9 @@
 - **Verifikasi**: 9 halaman × desktop/mobile, tab Beranda/Profil/Sosial/Game/Alat/Pengaturan, menu mobile, chat, editor — 0 overflow, 0 error JS; 6 aksen × 2 mode tetap jalan.
 
 ## Deploy
-- Commit `fe29733`, `1e67f68`, `0a3400f`, putaran III, IV, dan V di-push ke `origin/main`.
-- Vercel auto-deploy: **https://privat-project.vercel.app/** (`clean.css?v=14`).
-- Cek produksi: halaman utama, games, downloader, editor × desktop/mobile status 200, `docW` = viewport, nol error JS.
+- Putaran VI di-push sebagai commit `4acf44d` ke `origin/main`.
+- Vercel auto-deploy: **https://privat-project.vercel.app/** (`clean.css?v=15`).
+- Cek produksi setelah deploy: 9 halaman × desktop 1440 & mobile 390 status 200, `docW` = viewport, nol error JS, tema Kertas & Tinta aktif, 6 aksen × terang/gelap.
 
 ## Catatan
 - File `fix*.py`, backup `index.html.before-*`, dan perubahan user yang belum di-commit tidak dihapus.
