@@ -1,6 +1,6 @@
 # Laporan Unslop — Mann'zz Portfolio & Tools
 
-> **Status:** tampilan selesai dirapikan dan dinaikkan jadi "karya desain", bukan sekadar bersih. Arah: **ruang kerja developer yang tenang dan teliti** — permukaan netral, tipografi display + mono, aksen mengikuti 6 tema yang sudah dipilih. Verifikasi lokal: 9 halaman · desktop 1440×900 & mobile 390×844 · nol overflow · nol error JS · 6 tema × terang/gelap lolos.
+> **Status:** tampilan memakai arah baru **Kertas & Tinta** — kanvas kertas hangat, tinta gelap, huruf editorial, garis tipis, sudut tajam, aksen berani. Verifikasi lokal: 9 halaman · desktop 1440×900 & mobile 390×844 · nol overflow · nol error JS · 6 tema × terang/gelap lolos.
 
 ## Perubahan terakhir
 
@@ -71,6 +71,18 @@
 - Tombol **← Beranda** dipindah ke **kiri header** di `games.html` dan semua halaman alat (sebelumnya di kanan/overlay sehingga kurang terlihat).
 - Chat Global mendapat tombol **← Beranda** di header kiri; tombol lama `#gc-back` yang tersembunyi dinonaktifkan agar tidak dobel.
 - Verifikasi desktop 1440 & mobile 390: 5 tab, 10 game, 6 halaman alat, chat — 0 overflow, 0 error JS.
+
+## Putaran VI (Kertas & Tinta)
+- **Arah visual baru**: kanvas `#f1eadf`, permukaan `#fbf7ef`, tinta `#17130e`, aksen oranye `#c2410c` (default baru). Mode gelap `#100e0b` / `#191612` / `#241f19`.
+- **Tipografi**: Bricolage Grotesque untuk judul, Instrument Sans untuk isi, JetBrains Mono untuk label. Font dimuat di 10 halaman, bukan cuma beranda.
+- **Masthead**: monogram `M`, wordmark Mann'zz / Studio, dan label section yang ikut berubah saat tab diganti.
+- **Header alat & game**: sebelumnya 105 px bertumpuk tiga baris; sekarang satu baris flex 68 px (mobile 60 px). Brand panjang dipotong rapi di layar sempit, label sekunder disembunyikan.
+- **Sidebar**: jadi daftar isi bernomor `01`–`06`; tombol tutup `×` hanya muncul di mobile; overlay gelap berfungsi.
+- **Komponen**: tombol blok tinta dengan bayangan aksen, tab garis bawah, input persegi, kartu tipis, proyek editorial, chip keahlian mono, kontak dua kolom, footer kolofon.
+- **Hero beranda**: terminal palsu diganti lembar spesifikasi; kolom kanan diisi kartu komunitas + status "Sekarang".
+- **Pembersihan**: tab **Feed** yang hanya berisi placeholder dihapus; tab **Sosial** kini berisi Chat Global + Komunitas WhatsApp; tombol `#gc-back` ganda di chat dihapus.
+- **Bug yang ditemukan saat audit**: tombol Tempel di downloader melebar penuh, label `.btn-label` membawa latar oranye di dalam tombol, kartu bertumpuk di tempmail/amfind/amprem, kontak hanya 7/12 kanvas, header amprem pecah di ponsel, dan aksen **mono** di 9 halaman selain beranda jatuh ke oranye. Semua sudah diperbaiki.
+- **Verifikasi**: 9 halaman × desktop/mobile, tab Beranda/Profil/Sosial/Game/Alat/Pengaturan, menu mobile, chat, editor — 0 overflow, 0 error JS; 6 aksen × 2 mode tetap jalan.
 
 ## Deploy
 - Commit `fe29733`, `1e67f68`, `0a3400f`, putaran III, IV, dan V di-push ke `origin/main`.

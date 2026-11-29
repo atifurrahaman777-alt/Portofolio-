@@ -1,6 +1,6 @@
 (function(){
   if (typeof auth === 'undefined') return;
-  var LOCK = { 'tab-sosial': 1, 'tab-feed': 1, 'tab-alat': 1 };
+  var LOCK = { 'tab-sosial': 1, 'tab-alat': 1 };
   var known = false, user = null;
   auth.onAuthStateChanged(function(u){ known = true; user = u; });
 

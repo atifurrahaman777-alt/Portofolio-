@@ -2,12 +2,12 @@
   var KEY='mz_settings';
   var TECH_KEY='mz_tech';
   var THEMES = [
-    {id:'mono', n:'Hitam/Putih', l:'#374151', d:'#cbd5e1', ol:'#ffffff', od:'#0b0d14'},
-    {id:'biru', n:'Biru', l:'#1d4ed8', d:'#9dc0ff', ol:'#ffffff', od:'#0b0d14'},
-    {id:'hijau', n:'Hijau', l:'#18794e', d:'#85d2a7', ol:'#ffffff', od:'#0b0d14'},
-    {id:'kuning', n:'Kuning', l:'#8a5a06', d:'#e6c26b', ol:'#ffffff', od:'#0b0d14'},
-    {id:'pink', n:'Pink', l:'#a51856', d:'#efa0c4', ol:'#ffffff', od:'#0b0d14'},
-    {id:'oranye', n:'Oranye', l:'#b54708', d:'#f0ad7d', ol:'#ffffff', od:'#0b0d14'}
+    {id:'mono', n:'Hitam/Putih', l:'#2b2620', d:'#ded4c4', ol:'#fbf7ef', od:'#17120d'},
+    {id:'biru', n:'Biru', l:'#1d4ed8', d:'#9db8ff', ol:'#fbf7ef', od:'#17120d'},
+    {id:'hijau', n:'Hijau', l:'#157347', d:'#7fd6a5', ol:'#fbf7ef', od:'#17120d'},
+    {id:'kuning', n:'Kuning', l:'#8a5a06', d:'#e8c977', ol:'#fbf7ef', od:'#17120d'},
+    {id:'pink', n:'Pink', l:'#b01e5b', d:'#f2a3c4', ol:'#fbf7ef', od:'#17120d'},
+    {id:'oranye', n:'Oranye', l:'#c2410c', d:'#ffa878', ol:'#fffaf3', od:'#17120d'}
   ];
   var FONTS = [
     {id:'bawaan', n:'Bawaan', css:''},
@@ -26,7 +26,7 @@
 
   function find(list, id){ for (var i=0;i<list.length;i++) if (list[i].id===id) return list[i]; return list[0]; }
 
-  var state = {theme:'mono', font:'bawaan', techFont:'', techUpper:1};
+  var state = {theme:'oranye', font:'bawaan', techFont:'', techUpper:1};
   try {
     var saved = JSON.parse(localStorage.getItem(KEY) || '{}');
     if (saved.theme) state.theme = find(THEMES, saved.theme).id;

@@ -181,9 +181,14 @@ try{localStorage.setItem('mz-theme',light?'light':'dark');}catch(e){}
 
 const navBtns=document.querySelectorAll('.nav-btn[data-tab]');
 const tabs=document.querySelectorAll('.tab');
+const mastSection=document.getElementById('mastSection');
 function showTab(id){
 tabs.forEach(t=>t.classList.toggle('active',t.id===id));
 navBtns.forEach(b=>{b.classList.toggle('active',b.dataset.tab===id);b.classList.toggle('home',b.dataset.tab===id);});
+if(mastSection){
+const active=Array.prototype.find.call(navBtns,b=>b.dataset.tab===id);
+if(active) mastSection.textContent=active.textContent.trim();
+}
 window.scrollTo({top:0});
 }
 

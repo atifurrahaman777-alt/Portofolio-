@@ -112,7 +112,6 @@
   let isOwner = false, banned = false, bans = [], lastTs = 0, sending = false;
 
   $('gc-users').innerHTML = ic('users');
-  $('gc-back').innerHTML = ic('back');
   $('gc-eye').innerHTML = ic('eye');
   $('gc-eraser').innerHTML = ic('eraser');
   $('gc-sticker').innerHTML = ic('smile');
@@ -763,7 +762,6 @@
     sendMsg();
   });
 
-  $('gc-back').addEventListener('click', () => { if (history.length > 1) history.back(); else location.href = '/'; });
   $('gc-theme').addEventListener('click', () => {
     const on = !root.classList.contains('light');
     setLight(on);
