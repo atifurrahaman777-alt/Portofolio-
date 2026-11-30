@@ -49,7 +49,7 @@
     });
   }
 
-  if (rs) rs.addEventListener('click', function(){ S.set({theme: 'oranye', font: 'bawaan'}); render(); });
+  if (rs) rs.addEventListener('click', function(){ S.set({theme: 'mono', font: 'bawaan'}); render(); });
 
   document.querySelectorAll('[data-tab="tab-pengaturan"]').forEach(function(b){
     b.addEventListener('click', loadPreview);

@@ -1,6 +1,6 @@
 // Terapkan tema tersimpan sebelum halaman tampil.
 try {
-  if (localStorage.getItem('mz-theme') !== 'dark') document.body.classList.add('light-mode');
+  if (localStorage.getItem('mz-theme') === 'light') document.body.classList.add('light-mode');
 } catch (e) {
-  document.body.classList.add('light-mode');
+  // Tanpa penyimpanan, biarkan tema gelap sebagai nilai awal.
 }

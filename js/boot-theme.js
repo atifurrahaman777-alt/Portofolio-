@@ -1,7 +1,7 @@
 (function(){
   var KEY = 'mz_settings';
   var THEMES = [
-    {id:'mono', n:'Hitam/Putih', l:'#2b2620', d:'#ded4c4', ol:'#fbf7ef', od:'#17120d'},
+    {id:'mono', n:'Hitam/Putih', l:'#000000', d:'#ffffff', ol:'#ffffff', od:'#000000'},
     {id:'biru', n:'Biru', l:'#1d4ed8', d:'#9db8ff', ol:'#fbf7ef', od:'#17120d'},
     {id:'hijau', n:'Hijau', l:'#157347', d:'#7fd6a5', ol:'#fbf7ef', od:'#17120d'},
     {id:'kuning', n:'Kuning', l:'#8a5a06', d:'#e8c977', ol:'#fbf7ef', od:'#17120d'},
@@ -22,7 +22,7 @@
     return list[0];
   }
 
-  var state = {theme:'oranye', font:'bawaan'};
+  var state = {theme:'mono', font:'bawaan'};
   try {
     var saved = JSON.parse(localStorage.getItem(KEY) || '{}');
     if (saved.theme) state.theme = find(THEMES, saved.theme).id;
