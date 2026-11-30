@@ -1156,8 +1156,6 @@ body:has(#bar) #bar>#run { background:var(--ui-positive); color:var(--ui-on-acce
   .app { margin-left:260px; padding:32px 28px 64px; }
   header .topbar { width:calc(100% - 260px); max-width:1180px; margin-left:260px; padding:0 28px; }
   footer .container { width:calc(100% - 260px); max-width:1180px; margin-left:260px; padding:0 28px; }
-  .sidebar { transform:none; box-shadow:none; }
-  .sidebar-overlay { display:none!important; }
   #menu-toggle { display:none; }
   #tab-beranda>.title,.tab>.title { grid-column:1/-1; }
 }
@@ -2037,54 +2035,7 @@ main > header > div:last-child { margin-left:auto; }
 }
 .back-link:hover { background:var(--ui-text); color:var(--ui-bg); }
 
-/* --- Sidebar sebagai daftar isi ----------------------------------------- */
-.sidebar {
-  width:min(260px,86vw); background:var(--ui-surface);
-  border-right:1px solid var(--ui-text); box-shadow:none;
-}
-.sidebar-head { min-height:68px; padding:0 18px; border-bottom:1px solid var(--ui-border); }
-.logo { font-size:17px; font-weight:600; }
-.sidebar-nav { padding:10px 12px; gap:0; counter-reset:nav; }
-.sidebar-nav .nav-btn {
-  width:100%; min-height:42px; padding:9px 8px; gap:10px;
-  justify-content:flex-start; border:0; border-bottom:1px solid var(--ui-border);
-  border-radius:0; background:transparent; color:var(--ui-text-2);
-  font:500 13.5px var(--ui-font); box-shadow:none;
-}
-.sidebar-nav .nav-btn[data-tab]::before {
-  counter-increment:nav; content:counter(nav,decimal-leading-zero);
-  width:20px; flex:none; font:10px var(--ui-mono); color:var(--ui-text-3);
-  letter-spacing:.04em;
-}
-.sidebar-nav .nav-btn>span { display:none; }
-.sidebar-nav .nav-btn:hover {
-  background:var(--ui-raised); color:var(--ui-text); border-color:var(--ui-border);
-}
-.sidebar-nav .nav-btn.active {
-  background:var(--ui-text); color:var(--ui-bg);
-  border-color:var(--ui-text); box-shadow:none;
-}
-.sidebar-nav .nav-btn.active::before { color:var(--ui-bg); }
-#mzMusicBtn::before {
-  content:"♫"; width:20px; flex:none; font:12px var(--ui-mono);
-  color:var(--ui-text-3);
-}
-#mzMusicBtn>span { display:inline-flex; align-items:center; gap:6px; }
-.sidebar-foot { padding:14px; gap:12px; border-top:1px solid var(--ui-border); }
-.mz-lang {
-  display:flex; flex-direction:column; gap:4px;
-  font:10px var(--ui-mono); letter-spacing:.12em; text-transform:uppercase;
-  color:var(--ui-text-3);
-}
-.mz-lang select { min-height:34px; border-radius:2px; font:12px var(--ui-font); }
-.mz-sidelinks { display:flex; flex-direction:column; gap:0; }
-.mz-sl {
-  display:flex; align-items:center; gap:8px; min-height:34px; padding:0 2px;
-  border-bottom:1px solid var(--ui-border); color:var(--ui-text-2); font-size:12px;
-}
-.mz-sl:hover { color:var(--ui-accent); background:transparent; }
-.mz-sl::after { content:"↗"; margin-left:auto; font-size:11px; color:var(--ui-text-3); }
-.auth-toggle { margin-top:4px; border-radius:2px; }
+/* Sidebar & akun didefinikan di akhir file (sistem nyatu semua layar). */
 
 /* --- Tombol: blok tinta + bayangan aksen -------------------------------- */
 .btn,.mzs-btn,.dl-mini,#run,.tool-overlay-bar button,.back-link,#auth-toggle {
@@ -2613,6 +2564,49 @@ html body:not(.light-mode) .hero-title span {
 /* ========================================================================
    Sidebar & akun: satu sistem nyatu di semua layar
    ======================================================================== */
+
+/* Sidebar-head: ikon tutup di kiri (mobile), logo di tengah kanan */
+.sidebar-head {
+  display:flex; align-items:center; justify-content:space-between;
+  min-height:64px; padding:0 20px; background:var(--ui-surface);
+  color:var(--ui-text); border-bottom:1px solid var(--ui-border);
+}
+.logo { font-size:17px; font-weight:500; letter-spacing:-.01em; }
+
+/* Semua tab: ikon 18px, teks rata kiri, same min-height */
+.sidebar-nav { display:flex; flex-direction:column; gap:4px;
+  padding:16px 12px; overflow-y:auto; flex:1; }
+.nav-btn { display:flex; align-items:center; gap:12px; width:100%;
+  min-height:38px; padding:8px 12px; background:transparent;
+  border:1px solid transparent; border-radius:var(--r-card);
+  font-size:14px; font-weight:400; text-align:left; color:var(--ui-text-2); }
+.nav-btn:hover { background:var(--ui-raised); color:var(--ui-text); }
+.nav-btn .icon { width:18px; height:18px; flex:none;
+  color:var(--ui-text-3); stroke-width:1.5; }
+.nav-btn.home { display:flex; }
+.nav-btn.active { background:var(--ui-raised); color:var(--ui-text);
+  border-color:var(--ui-border); box-shadow:inset 2px 0 0 var(--ui-accent); }
+.nav-btn.active .icon { color:var(--ui-text); }
+
+/* Sidebar footer: bahasa, sosial, tombol akun */
+.sidebar-foot { padding:16px 12px; border-top:1px solid var(--ui-border);
+  background:var(--ui-surface); display:flex; flex-direction:column; gap:10px; }
+
+/* Saluran / sosial di bawah menu */
+.mz-sidelinks { display:flex; gap:8px; flex-direction:column; margin:0; }
+.mz-sl { flex:1; display:flex; align-items:center; justify-content:center;
+  gap:6px; min-height:38px; padding:8px 4px; border:1px solid var(--ui-border);
+  border-radius:var(--r-card); background:var(--ui-surface);
+  box-shadow:var(--ui-shadow-sm); font-size:12px; color:var(--ui-text-2);
+  align-items:center; }
+.mz-sl:hover { background:var(--ui-raised); color:var(--ui-text); }
+.mz-sl svg { width:16px; height:16px; color:var(--ui-text-3); }
+
+/* Bahasa di atas sosial */
+.mz-lang { width:100%; }
+.mz-lang select { width:100%; padding:8px 10px; border-radius:var(--r-card);
+  border:1px solid var(--ui-border); background:var(--ui-surface);
+  color:var(--ui-text); font:13px var(--ui-font); }
 
 /* Tombol Akun Saya: full-width di sidebar, primary, ikon+teks */
 .auth-toggle {
