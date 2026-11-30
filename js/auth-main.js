@@ -226,6 +226,14 @@ document.body.style.overflow='';
 if(toHistory && history.state && history.state.mzTool) history.back();
 }
 toolCards.forEach(c=>c.addEventListener('click',()=>openTool(c.dataset.tool)));
+/* Saat halaman alat dibuka di dalam overlay, buang header/brand bawaan
+   halaman itu supaya tidak dobel dengan bar overlay. */
+toolFrame.addEventListener('load',()=>{
+try{
+const doc=toolFrame.contentDocument;
+if(doc && doc.documentElement) doc.documentElement.classList.add('mz-embed');
+}catch(e){}
+});
 if(toolClose) toolClose.addEventListener('click',()=>closeTool(true));
 window.addEventListener('popstate',()=>{if(toolOpen) closeTool(false);});
 document.addEventListener('keydown',e=>{if(e.key==='Escape' && toolOpen) closeTool(true);});

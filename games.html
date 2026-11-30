@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/clean.css?v=15">
-<link rel="stylesheet" href="/css/nexa.css?v=1">
+<link rel="stylesheet" href="/css/nexa.css?v=3">
 <style id="mz-state-contract">
 :is(a,button,input,select,textarea,[role="button"]):focus-visible{outline:2px solid var(--ui-accent);outline-offset:2px}
 button:hover,a:hover{background:var(--ui-raised)}
@@ -175,10 +175,6 @@ const gviews = [...document.querySelectorAll('.ocean-view')];
 function showGame(name) {
   gviews.forEach(v => v.hidden = v.dataset.view !== name);
   gtabs.forEach(t => t.classList.toggle('active', t.dataset.gameTab === name));
-  var active = gviews.find(function(v){ return !v.hidden; });
-  if (active && matchMedia('(max-width:760px)').matches) {
-    active.scrollIntoView({behavior:'smooth', block:'start'});
-  }
 }
 gtabs.forEach(t => t.addEventListener('click', () => showGame(t.dataset.gameTab)));
 

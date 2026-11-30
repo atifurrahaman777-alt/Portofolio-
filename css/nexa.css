@@ -200,10 +200,11 @@ header {
   border-radius:9px;
   font:700 15px/1 var(--ui-display);
   letter-spacing:-.04em;
-  transform:rotate(-8deg);
+  transform:rotate(-10deg);
+  transform-origin:50% 50%;
   transition:transform .4s cubic-bezier(.34,1.56,.64,1);
 }
-.mast-brand:hover .mast-mark { transform:rotate(-14deg) scale(1.06); }
+.mast-brand:hover .mast-mark { transform:rotate(-16deg) scale(1.06); }
 .mast-copy b { font-size:17px; font-weight:700; letter-spacing:-.03em; }
 .mast-copy small {
   margin-top:4px;
@@ -222,26 +223,23 @@ header {
   background:var(--ui-surface); font-size:12px; color:var(--ui-text-2);
 }
 .owner-badge:hover { border-color:var(--ui-border-hi); color:var(--ui-text); }
+/* Badge akun di header tidak dipakai; akun tetap bisa dibuka dari sidebar. */
+header .owner-badge { display:none; }
 .badge-avatar {
   width:28px; height:28px; border-radius:50%;
   background:var(--ui-raised); color:var(--ui-text);
   font:600 10px var(--ui-mono);
 }
 header #theme-toggle {
-  width:auto; min-width:36px; height:36px; padding:0 11px;
-  display:inline-flex; gap:8px; border-radius:9px;
+  width:40px; height:40px; min-width:40px; min-height:40px; padding:0;
+  display:inline-flex; align-items:center; justify-content:center;
+  border-radius:11px;
   background:transparent; border:1px solid var(--ui-border); color:var(--ui-text-2);
 }
-header #theme-toggle::after {
-  content:"Terang";
-  font:500 9px var(--ui-mono);
-  letter-spacing:.1em; text-transform:uppercase; color:var(--ui-text-3);
-}
-body:not(.light-mode) header #theme-toggle::after { content:"Gelap"; }
+header #theme-toggle::after { content:none; display:none; }
 header #theme-toggle:hover { background:var(--ui-text); color:var(--ui-bg); border-color:var(--ui-text); }
-header #theme-toggle:hover::after { color:var(--ui-bg); }
 #menu-toggle, #sidebar-close {
-  width:36px; height:36px; border-radius:9px;
+  width:40px; height:40px; min-width:40px; min-height:40px; border-radius:11px;
   border:1px solid var(--ui-border); background:transparent; color:var(--ui-text-2);
 }
 #menu-toggle:hover, #sidebar-close:hover {
@@ -1034,8 +1032,7 @@ footer .container { padding:0 16px; }
   .mast-mark { width:30px; height:30px; font-size:14px; }
   .owner-badge { padding:2px; border-color:transparent; background:transparent; }
   .owner-badge #badgeText { display:none; }
-  header #theme-toggle { padding:0 9px; }
-  header #theme-toggle::after { display:none; }
+  header #theme-toggle { padding:0; }
   .hero-title { font-size:clamp(28px,8.2vw,40px); }
   .hero-title span { -webkit-text-stroke-width:1px; }
   .hero-id { margin-bottom:14px; }
@@ -1058,19 +1055,32 @@ footer .container { padding:0 16px; }
 }
 
 /* --- Penyetelan akhir ---------------------------------------------------- */
-/* Semua tombol aksi memakai satu warna. Tab & petak game dikecualikan supaya
-   status aktifnya masih terbaca. */
-:is(button,a.btn,.btn,#auth-toggle,#theme-toggle,#menu-toggle,#sidebar-close,.mzs-btn,.mzs-sl,.back-link,.auth-prov,.gc-ib,.gc-act,.gc-play,#gc-action,#gc-rx,#run,.tool-overlay-bar button,.dl-mini,.mz-playbig,form button[type="submit"]):not(.ocean-tab):not(.ttt-cell):not(.mem-card):not(.wam-hole):not(.g2048-cell):not(.rt-area):not(.nav-btn):not(.dl-tab):not(.auth-tab):not(.pf-tabs button):not(.ftabs button):not(.mzs-tabs button):not(.mzs-chips button):not(.keys button):not(.seg button):not(.email-step) {
-  background:var(--ui-text)!important;
-  color:var(--ui-bg)!important;
-  border:1px solid var(--ui-text)!important;
-  border-radius:9px!important;
-  box-shadow:none!important;
+/* Tombol aksi utama: satu warna, satu bentuk. Tombol ikon, tab, dan petak
+   game sengaja dibiarkan netral supaya statusnya tetap kebaca. */
+.btn:not(.ghost),
+.btn.primary,
+#auth-toggle,#loginSubmit,#registerSubmit,
+#profileSaveBtn,#profilePhotoBtn,#profilePhotoRemove,#logoutBtn,
+#upEdit,#upLogout,#pfBioSave,#pfBioCancel,#pfEditBio,#mzReset,
+.hero-actions .btn,.gate-actions .btn,.contact-block form button[type="submit"],
+#run,.dl-mini,.mzs-btn,.gc-act,#gc-action,.mz-playbig {
+  background:var(--ui-text);
+  color:var(--ui-bg);
+  border:1px solid var(--ui-text);
+  border-radius:10px;
+  box-shadow:none;
 }
-:is(button,a.btn,.btn,#auth-toggle,#theme-toggle,#menu-toggle,#sidebar-close,
-    .mzs-btn,.mzs-sl,.back-link,.auth-prov,.gc-ib,.gc-act,.gc-play,
-    #gc-action,#gc-rx,#run,.tool-overlay-bar button,.dl-mini,.mz-playbig):not(.ocean-tab):not(.ttt-cell):not(.mem-card):not(.wam-hole):not(.g2048-cell):not(.rt-area):not(.nav-btn):not(.dl-tab):not(.auth-tab):not(.pf-tabs button):not(.ftabs button):not(.mzs-tabs button):not(.mzs-chips button):not(.keys button):not(.seg button):not(.email-step):hover {
+.btn:not(.ghost):hover,
+.btn.primary:hover,
+#auth-toggle:hover,#loginSubmit:hover,#registerSubmit:hover,
+#profileSaveBtn:hover,#profilePhotoBtn:hover,#profilePhotoRemove:hover,#logoutBtn:hover,
+#upEdit:hover,#upLogout:hover,#pfBioSave:hover,#pfBioCancel:hover,#pfEditBio:hover,#mzReset:hover,
+.hero-actions .btn:hover,.gate-actions .btn:hover,.contact-block form button[type="submit"]:hover,
+#run:hover,.dl-mini:hover,.mzs-btn:hover,.gc-act:hover,#gc-action:hover,.mz-playbig:hover {
   opacity:.86;
+  background:var(--ui-text);
+  color:var(--ui-bg);
+  border-color:var(--ui-text);
 }
 
 /* Sidebar benar-benar diam: cuma isi menu yang boleh bergulir. */
@@ -1086,5 +1096,215 @@ footer .container { padding:0 16px; }
 /* Avatar berbasis SVG tetap proporsional di semua tempat. */
 .badge-avatar svg { width:16px; height:16px; }
 .avatar svg,.pf-av svg,.avatar-preview-large svg { width:60%; height:60%; }
-.hero-avatar { width:30px; height:30px; }
+.hero-avatar { width:32px; height:32px; border-radius:50%; }
+
+/* --- Overlay alat & game: bar di atas, iframe penuh -------------------- */
+.tool-overlay.active {
+  display:flex; flex-direction:column; align-items:stretch;
+  gap:10px; padding:12px;
+}
+.tool-overlay-bar {
+  flex:none; width:100%; position:static; top:auto;
+  padding:8px 10px; border:1px solid var(--ui-border); border-radius:12px;
+  background:var(--ui-surface);
+}
+.tool-overlay iframe {
+  flex:1 1 auto; width:100%; height:auto; min-height:0;
+  border-radius:12px; background:var(--ui-bg);
+}
+/* Halaman yang dibuka di overlay: header bawaan disembunyikan. */
+html.mz-embed header,
+html.mz-embed .back-link { display:none!important; }
+html.mz-embed .wrap { padding-top:14px; }
+
+/* --- Panel akun: rapikan input, mata sandi, dan tombol provider -------- */
+.owner-panel>.auth-sheet {
+  max-height:calc(100dvh - 32px); overflow-y:auto;
+}
+.auth-sheet .auth-tabs { width:100%; }
+.pass-eye {
+  width:34px; height:34px; padding:0;
+  display:grid; place-items:center;
+  border:0; border-radius:8px; background:transparent;
+}
+.pass-eye:hover { background:var(--ui-raised); }
+.pass-wrap input { padding-right:46px; }
+.auth-prov { background:var(--ui-surface); }
+.auth-prov:hover { background:var(--ui-raised); }
+.avatar-preview-large {
+  width:84px; height:84px; border-radius:24px;
+  background:var(--ui-raised); border:1px solid var(--ui-border);
+  overflow:hidden;
+}
+.avatar-preview-large img { width:100%; height:100%; object-fit:cover; }
+
+/* --- Profil: kartu, banner, avatar, dan statistik ---------------------- */
+#tab-profil .pf {
+  border-radius:22px;
+  background:linear-gradient(180deg,var(--ui-surface),color-mix(in srgb,var(--ui-surface) 84%,var(--ui-bg)));
+}
+#tab-profil .pf-banner {
+  height:150px; border-radius:0;
+  background-color:var(--ui-raised);
+  background-image:
+    radial-gradient(circle at 1px 1px,var(--ui-border) 1px,transparent 0),
+    linear-gradient(135deg,color-mix(in srgb,var(--ui-text) 6%,transparent),transparent 55%);
+  background-size:18px 18px,100% 100%;
+}
+#tab-profil .pf-identity {
+  margin:-52px 0 0; padding:0 22px 18px; gap:10px;
+}
+#tab-profil .pf-identity .pf-av {
+  width:96px; height:96px; border-radius:26px;
+  border:4px solid var(--ui-surface);
+  background-color:var(--ui-raised);
+  box-shadow:0 0 0 1px var(--ui-border),0 18px 40px rgba(0,0,0,.32);
+}
+#tab-profil .pf-name { font:600 26px/1.15 var(--ui-display); letter-spacing:-.035em; }
+#tab-profil .pf-handle {
+  padding:3px 9px; border:1px solid var(--ui-border); border-radius:999px;
+  font-size:10px; letter-spacing:.06em;
+}
+#tab-profil .pf-email { font-size:12.5px; }
+#tab-profil .pf-actions { margin-top:8px; }
+#tab-profil .pf-actions .btn { min-height:38px; }
+#tab-profil .pf-stats {
+  margin:20px 20px 0; border:1px solid var(--ui-border);
+  border-radius:14px; overflow:hidden; background:var(--ui-raised);
+}
+#tab-profil .pf-stats>div { border-left:1px solid var(--ui-border); }
+#tab-profil .pf-stats>div:first-child { border-left:0; }
+#tab-profil .pf-bio { margin:16px 20px 14px; font-size:13.5px; line-height:1.65; }
+#tab-profil .pf-tabs { margin-top:18px; }
+
+/* Default avatar memakai SVG, bukan inisial atau ikon generik. */
+#upAvatar,#profileAvatarPreview {
+  background-image:url("/assets/manz-profile.svg");
+  background-size:cover; background-position:center;
+}
+#upAvatar:not(:has(img)),#profileAvatarPreview:not(:has(img)) { color:transparent; }
+#upAvatar:not(:has(img)) svg,#profileAvatarPreview:not(:has(img)) svg { opacity:0; }
+
+/* --- Chat global: lebih lembut dan tidak kaku -------------------------- */
+body:has(.gc) .gc {
+  max-width:900px; height:calc(100dvh - 32px); margin:16px auto;
+  border-radius:22px; box-shadow:0 30px 90px rgba(0,0,0,.38);
+}
+body:has(.gc) .gc-head {
+  padding:12px 16px; gap:8px;
+  background:color-mix(in srgb,var(--ui-surface) 92%,transparent);
+  -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+}
+body:has(.gc) .gc-title { gap:8px; }
+body:has(.gc) .gc-title b { font:600 15px var(--ui-display); letter-spacing:-.02em; }
+body:has(.gc) .gc-title span {
+  font:500 9px var(--ui-mono); letter-spacing:.08em; text-transform:uppercase;
+}
+body:has(.gc) .gc-ib {
+  width:38px; height:38px; min-height:38px; padding:0;
+  display:inline-flex; align-items:center; justify-content:center;
+  border:1px solid var(--ui-border); border-radius:10px;
+  background:transparent; color:var(--ui-text-2);
+}
+body:has(.gc) .gc-ib:hover {
+  background:var(--ui-raised); color:var(--ui-text); border-color:var(--ui-border-hi);
+}
+body:has(.gc) .gc-list { padding:20px 22px; gap:6px; scroll-behavior:smooth; }
+body:has(.gc) .gc-row { max-width:86%; gap:10px; }
+body:has(.gc) .gc-bub {
+  padding:9px 14px; border-radius:16px 16px 16px 6px;
+  background:var(--ui-raised); border:1px solid var(--ui-border);
+  box-shadow:none;
+}
+body:has(.gc) .gc-row.me .gc-bub {
+  border-radius:16px 16px 6px 16px;
+  background:var(--ui-text); color:var(--ui-bg); border-color:var(--ui-text);
+}
+body:has(.gc) .gc-name {
+  margin-bottom:3px; font:500 11px var(--ui-font);
+  letter-spacing:.02em; color:var(--ui-text-3);
+}
+body:has(.gc) .gc-row.me .gc-name { color:var(--ui-text-3); }
+body:has(.gc) .gc-text { font-size:13.5px; line-height:1.5; }
+body:has(.gc) .gc-time { font-size:10px; opacity:.7; }
+body:has(.gc) .gc-strip { gap:12px; padding:2px 2px 8px; }
+body:has(.gc) .gc-item { width:76px; }
+body:has(.gc) .gc-ring { border-radius:16px; padding:2px; }
+body:has(.gc) .gc-av { border-radius:12px; }
+body:has(.gc) .gc-nb { border-radius:12px; }
+body:has(.gc) .gc-bar {
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  gap:8px; border-top:1px solid var(--ui-border);
+}
+body:has(.gc) #gc-input {
+  min-height:42px; border-radius:999px;
+  background:var(--ui-raised); border:1px solid var(--ui-border);
+}
+body:has(.gc) #gc-input:focus {
+  border-color:var(--ui-text);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--ui-text) 12%,transparent);
+}
+body:has(.gc) #gc-action {
+  width:42px; height:42px; min-height:42px; padding:0;
+  display:grid; place-items:center; border-radius:50%;
+}
+body:has(.gc) .gc-replybar,.gc-notes { border-radius:12px; }
+body:has(.gc) .gc-day {
+  align-self:center; padding:4px 12px; margin:6px 0;
+  border:1px solid var(--ui-border); border-radius:999px;
+  background:var(--ui-raised);
+  font:500 9px var(--ui-mono); letter-spacing:.08em; text-transform:uppercase;
+  color:var(--ui-text-3);
+}
+body:has(.gc) .gc-empty {
+  margin:auto; padding:28px 20px; max-width:320px;
+  display:flex; flex-direction:column; align-items:center; gap:6px;
+  text-align:center;
+}
+body:has(.gc) .gc-empty-mark {
+  width:52px; height:52px; margin-bottom:8px;
+  display:grid; place-items:center;
+  border:1px solid var(--ui-border); border-radius:16px;
+  background:var(--ui-raised); color:var(--ui-text-3);
+}
+body:has(.gc) .gc-empty-mark svg {
+  width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.6;
+  stroke-linecap:round; stroke-linejoin:round;
+}
+body:has(.gc) .gc-empty b { font:600 15px var(--ui-display); letter-spacing:-.02em; }
+body:has(.gc) .gc-empty span { font-size:12.5px; line-height:1.55; color:var(--ui-text-3); }
+
+/* --- Navigasi game & temp mail: selalu mulai dari kiri, boleh wrap ----- */
+body:has(.game-box) .ocean-nav,
+body:has(.email-box) .ocean-nav {
+  width:100%; max-width:640px; justify-content:center; flex-wrap:wrap;
+  margin:0 auto 22px;
+}
+body:has(.game-box) .ocean-tab,
+body:has(.email-box) .ocean-tab { flex:0 0 auto; }
+
+@media (max-width:760px) {
+  #tab-profil .pf-banner { height:132px; }
+  #tab-profil .pf-identity .pf-av { width:84px; height:84px; border-radius:23px; }
+  #tab-profil .pf-name { font-size:23px; }
+  #tab-profil .pf-stats { margin:16px 12px 0; }
+  #tab-profil .pf-bio { margin:14px 12px 12px; }
+  body:has(.gc) .gc {
+    height:100dvh; margin:0; border-radius:0;
+    border-left:0; border-right:0;
+  }
+  body:has(.gc) .gc-head { padding:10px 12px; }
+  body:has(.gc) .gc-list { padding:16px 14px; }
+  body:has(.gc) .gc-bar { padding:8px 10px calc(8px + env(safe-area-inset-bottom)); }
+  .tool-overlay.active { padding:6px; gap:6px; }
+  .tool-overlay-bar { padding:6px 8px; }
+  .tool-overlay-brand { display:none; }
+  body:has(.game-box) .ocean-nav {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px;
+  }
+  body:has(.game-box) .ocean-tab { width:100%; justify-content:center; }
+}
+@media (min-width:521px) and (max-width:760px) {
+  body:has(.game-box) .ocean-nav { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
 

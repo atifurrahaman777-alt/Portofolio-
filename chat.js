@@ -565,7 +565,14 @@
     const msgs = data.messages.filter(m => m.ts > clearTs);
     const near = list.scrollHeight - list.scrollTop - list.clientHeight < 100;
     list.textContent = '';
-    if (!msgs.length) { list.appendChild(el('div', 'gc-day', 'Belum ada pesan. Mulai obrolan!')); return; }
+    if (!msgs.length) {
+      const empty = el('div', 'gc-empty');
+      const mark = el('div', 'gc-empty-mark');
+      mark.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 10-3.3 6.4L21 20l-1.2-3.4A8 8 0 0021 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg>';
+      empty.append(mark, el('b', '', 'Belum ada obrolan'), el('span', '', 'Sapa yang lain duluan, siapa tahu lagi pada online.'));
+      list.appendChild(empty);
+      return;
+    }
     let day = '', prev = null;
     msgs.forEach(m => {
       const d = new Date(m.ts), key = d.toDateString();
