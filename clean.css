@@ -326,42 +326,7 @@ input:focus,textarea:focus,select:focus { outline:2px solid var(--ui-accent); ou
 .dl-loading,.rc-loading,.tm-loading { display:inline-flex; align-items:center; gap:8px; color:var(--ui-text-2); }
 
 /* --- Sidebar drawer & navigasi bawah ------------------------------------- */
-.sidebar-overlay { position:fixed; inset:0; z-index:80; background:var(--ui-overlay); display:none; }
-.sidebar-overlay.active { display:block; }
-.sidebar {
-  position:fixed; left:0; top:0; bottom:0; z-index:90; width:min(260px,86vw);
-  background:var(--ui-surface); border-right:1px solid var(--ui-border);
-  box-shadow:1px 0 0 var(--ui-border);
-  transform:translateX(-105%); transition:transform 180ms var(--ui-ease);
-  display:flex; flex-direction:column;
-}
-.sidebar.active { transform:none; }
-.sidebar-head {
-  display:flex; align-items:center; justify-content:space-between;
-  min-height:64px; padding:0 20px; background:var(--ui-surface); color:var(--ui-text);
-  border-bottom:1px solid var(--ui-border);
-}
-.logo { font-size:17px; font-weight:500; letter-spacing:-.01em; }
-.sidebar-nav { display:flex; flex-direction:column; gap:4px; padding:16px 12px; overflow-y:auto; flex:1; }
-.nav-btn {
-  display:flex; align-items:center; gap:12px; width:100%; min-height:36px;
-  padding:6px 12px; background:transparent; border:1px solid transparent;
-  border-radius:var(--r); font-size:14px; font-weight:400; text-align:left;
-  color:var(--ui-text-2);
-}
-.nav-btn:hover { background:var(--ui-raised); color:var(--ui-text); }
-.nav-btn .icon { width:18px; height:18px; flex:none; color:var(--ui-text-3); }
-.nav-btn.home { display:none; }
-.sidebar-foot { padding:16px 12px; border-top:1px solid var(--ui-border); background:var(--ui-surface); }
-.mz-sidelinks { display:flex; gap:8px; margin-bottom:8px; }
-.mz-sl {
-  flex:1; display:flex; align-items:center; justify-content:center; gap:6px;
-  min-height:38px; padding:8px 4px; border:1px solid var(--ui-border);
-  border-radius:var(--r); background:var(--ui-surface); box-shadow:var(--ui-shadow-sm); font-size:12px;
-}
-.mz-sl svg { width:16px; height:16px; }
-.mz-lang { display:flex; align-items:center; gap:8px; }
-.mz-lang select { padding:8px; }
+/* Sidebar & akun didefinikan di akhir file (sistem nyatu semua layar). */
 .bottom-nav {
   display:flex; justify-content:space-around; gap:4px; position:fixed;
   left:0; right:0; bottom:0; z-index:60;
@@ -1172,8 +1137,8 @@ body:has(#bar) #bar>#run { background:var(--ui-positive); color:var(--ui-on-acce
 
 /* --- Menu sidebar: ikon + teks, satu jarak ------------------------------- */
 .sidebar-nav .nav-btn {
-  display:flex; align-items:center; gap:12px; width:100%; min-height:36px;
-  padding:6px 12px; font-size:14px; font-weight:400; line-height:1.2;
+  display:flex; align-items:center; gap:12px; width:100%; min-height:38px;
+  padding:8px 12px; font-size:14px; font-weight:400; line-height:1.2;
 }
 .sidebar-nav .nav-btn .icon,
 .sidebar-nav .nav-btn span>svg {
@@ -1184,8 +1149,6 @@ body:has(#bar) #bar>#run { background:var(--ui-positive); color:var(--ui-on-acce
   border-color:var(--ui-border); box-shadow:inset 2px 0 0 var(--ui-accent);
 }
 .sidebar-nav .nav-btn.active .icon { color:var(--ui-text); }
-.sidebar-head { min-height:64px; }
-.logo { font-size:17px; font-weight:500; letter-spacing:-.01em; }
 
 /* --- Responsif & motion -------------------------------------------------- */
 @media (min-width:768px) { .container { width:min(820px,92%); } header .container { width:min(1240px,calc(100% - 32px)); } }
@@ -2106,7 +2069,7 @@ main > header > div:last-child { margin-left:auto; }
   content:"♫"; width:20px; flex:none; font:12px var(--ui-mono);
   color:var(--ui-text-3);
 }
-#mzMusicBtn>span { display:none; }
+#mzMusicBtn>span { display:inline-flex; align-items:center; gap:6px; }
 .sidebar-foot { padding:14px; gap:12px; border-top:1px solid var(--ui-border); }
 .mz-lang {
   display:flex; flex-direction:column; gap:4px;
@@ -2645,4 +2608,73 @@ body:has(.ocean-nav) .profile .profile-footer { grid-column:2; grid-row:2/4; mar
 html body:not(.light-mode) .hero-title span {
   background:linear-gradient(180deg, transparent 66%,
     color-mix(in srgb, var(--ui-accent) 42%, transparent) 66%);
+}
+
+/* ========================================================================
+   Sidebar & akun: satu sistem nyatu di semua layar
+   ======================================================================== */
+
+/* Tombol Akun Saya: full-width di sidebar, primary, ikon+teks */
+.auth-toggle {
+  width:100%; justify-content:center; gap:8px; padding:10px 14px;
+  font-size:14px; font-weight:600; min-height:42px;
+}
+
+/* Konten game & alat: konsisten dengan header satu baris */
+.tool-card[data-tool] { display:flex; align-items:flex-start; gap:16px;
+  cursor:pointer; width:100%; }
+.tool-card h3 { margin-bottom:4px; font-size:15px; font-weight:600;
+  letter-spacing:-.01em; }
+.tool-card p { margin-bottom:0; color:var(--ui-text-2); font-size:13px; line-height:1.45; }
+.tool-file { display:block; margin-top:8px; font:12px var(--ui-mono);
+  color:var(--ui-text-3); }
+
+/* Tool overlay: nyatu dengan header halaman */
+.tool-overlay { position:fixed; inset:0; z-index:60; display:none;
+  background:var(--ui-overlay); align-items:flex-start; padding-top:10px; }
+.tool-overlay.active { display:flex; }
+.tool-overlay-bar { display:flex; justify-content:space-between;
+  align-items:center; gap:8px; padding:12px 20px; background:var(--ui-surface);
+  border-bottom:1px solid var(--ui-border); position:sticky; top:0; z-index:61; }
+.tool-overlay-bar button { min-height:36px; padding:8px 14px;
+  border:1px solid var(--ui-border); border-radius:var(--r-card);
+  background:transparent; color:var(--ui-text); font:14px var(--ui-font);
+  display:flex; align-items:center; gap:6px; }
+.tool-overlay-bar button:hover { background:var(--ui-raised); }
+.tool-overlay-brand { font:600 15px var(--ui-display); letter-spacing:-.02em;
+  color:var(--ui-text); }
+.tool-overlay iframe { width:100%; height:100%; border:1px solid var(--ui-border);
+  border-radius:10px; background:var(--ui-bg); }
+
+/* Desktop: sidebar tetap, konten geser ke kanan */
+@media (min-width:1024px) {
+  .sidebar { position:fixed; left:0; top:0; bottom:0; z-index:90;
+    width:260px; background:var(--ui-surface); border-right:1px solid var(--ui-border);
+    box-shadow:1px 0 0 var(--ui-border); transform:none;
+    display:flex; flex-direction:column; }
+  .sidebar-overlay { display:none!important; }
+  #menu-toggle { display:none; }
+  .app { margin-left:260px; padding:32px 28px 64px; }
+  header .topbar { width:calc(100% - 260px); max-width:1180px;
+    margin-left:260px; padding:0 28px; }
+  footer .container { width:calc(100% - 260px); max-width:1180px;
+    margin-left:260px; padding:0 28px; }
+  #sidebar-close { display:none; }
+}
+
+/* Mobile: sidebar geser dari kiri, overlay gelap */
+@media (max-width:1023px) {
+  .sidebar { position:fixed; left:0; top:0; bottom:0; z-index:90;
+    width:min(260px,86vw); background:var(--ui-surface);
+    border-right:1px solid var(--ui-border);
+    box-shadow:1px 0 0 var(--ui-border);
+    transform:translateX(-105%); transition:transform 180ms var(--ui-ease);
+    display:flex; flex-direction:column; }
+  .sidebar.active { transform:none; }
+  .sidebar-overlay { position:fixed; inset:0; z-index:80;
+    background:var(--ui-overlay); display:none; }
+  .sidebar-overlay.active { display:block; }
+  #sidebar-close { display:block; }
+  .auth-toggle { width:100%; }
+  #mzMusicBtn > span { display:inline-flex; gap:6px; align-items:center; }
 }
