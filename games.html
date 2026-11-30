@@ -175,6 +175,10 @@ const gviews = [...document.querySelectorAll('.ocean-view')];
 function showGame(name) {
   gviews.forEach(v => v.hidden = v.dataset.view !== name);
   gtabs.forEach(t => t.classList.toggle('active', t.dataset.gameTab === name));
+  var active = gviews.find(function(v){ return !v.hidden; });
+  if (active && matchMedia('(max-width:760px)').matches) {
+    active.scrollIntoView({behavior:'smooth', block:'start'});
+  }
 }
 gtabs.forEach(t => t.addEventListener('click', () => showGame(t.dataset.gameTab)));
 

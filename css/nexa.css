@@ -200,10 +200,10 @@ header {
   border-radius:9px;
   font:700 15px/1 var(--ui-display);
   letter-spacing:-.04em;
-  transform:none;
+  transform:rotate(-8deg);
   transition:transform .4s cubic-bezier(.34,1.56,.64,1);
 }
-.mast-brand:hover .mast-mark { transform:rotate(-12deg) scale(1.06); }
+.mast-brand:hover .mast-mark { transform:rotate(-14deg) scale(1.06); }
 .mast-copy b { font-size:17px; font-weight:700; letter-spacing:-.03em; }
 .mast-copy small {
   margin-top:4px;
@@ -645,6 +645,11 @@ body:not(.light-mode) .community-icon { border-color:rgba(255,255,255,.28); }
   border:1px solid var(--ui-border); border-radius:9px;
   font:500 10px var(--ui-mono); color:var(--ui-text-2);
 }
+.project-index svg {
+  width:18px; height:18px;
+  fill:none; stroke:currentColor; stroke-width:1.6;
+  stroke-linecap:round; stroke-linejoin:round;
+}
 .project-head h3 { margin:0; font-size:19px; letter-spacing:-.03em; }
 .project p { margin:0 0 16px; color:var(--ui-text-2); font-size:13.5px; line-height:1.6; }
 .project-tags { margin-top:auto; padding-top:14px; border-top:1px solid var(--ui-border); }
@@ -742,7 +747,7 @@ body:not(.light-mode) .community-icon { border-color:rgba(255,255,255,.28); }
 }
 .auth-tabs,.pf-tabs,.dl-tabs { width:100%; }
 .ocean-nav {
-  width:max-content; max-width:100%; justify-content:center;
+  width:max-content; max-width:100%; justify-content:flex-start;
   margin:0 auto 22px; padding:5px; gap:3px;
 }
 .ocean-nav button { flex:0 0 auto; }
@@ -773,7 +778,7 @@ body:has(.email-box) .ocean-tab.active {
 body:has(.game-box) .ocean-nav,
 body:has(.email-box) .ocean-nav {
   width:max-content; max-width:100%;
-  margin:0 auto 22px; justify-content:center;
+  margin:0 auto 22px; justify-content:flex-start;
 }
 body:has(.email-box) .ocean-tab { border:1px solid transparent; border-radius:8px; }
 body:has(.email-box) .ocean-tab.active {
@@ -1051,3 +1056,35 @@ footer .container { padding:0 16px; }
 @media (prefers-reduced-motion:reduce) {
   body::before,.hero-dot::after { animation:none; }
 }
+
+/* --- Penyetelan akhir ---------------------------------------------------- */
+/* Semua tombol aksi memakai satu warna. Tab & petak game dikecualikan supaya
+   status aktifnya masih terbaca. */
+:is(button,a.btn,.btn,#auth-toggle,#theme-toggle,#menu-toggle,#sidebar-close,.mzs-btn,.mzs-sl,.back-link,.auth-prov,.gc-ib,.gc-act,.gc-play,#gc-action,#gc-rx,#run,.tool-overlay-bar button,.dl-mini,.mz-playbig,form button[type="submit"]):not(.ocean-tab):not(.ttt-cell):not(.mem-card):not(.wam-hole):not(.g2048-cell):not(.rt-area):not(.nav-btn):not(.dl-tab):not(.auth-tab):not(.pf-tabs button):not(.ftabs button):not(.mzs-tabs button):not(.mzs-chips button):not(.keys button):not(.seg button):not(.email-step) {
+  background:var(--ui-text)!important;
+  color:var(--ui-bg)!important;
+  border:1px solid var(--ui-text)!important;
+  border-radius:9px!important;
+  box-shadow:none!important;
+}
+:is(button,a.btn,.btn,#auth-toggle,#theme-toggle,#menu-toggle,#sidebar-close,
+    .mzs-btn,.mzs-sl,.back-link,.auth-prov,.gc-ib,.gc-act,.gc-play,
+    #gc-action,#gc-rx,#run,.tool-overlay-bar button,.dl-mini,.mz-playbig):not(.ocean-tab):not(.ttt-cell):not(.mem-card):not(.wam-hole):not(.g2048-cell):not(.rt-area):not(.nav-btn):not(.dl-tab):not(.auth-tab):not(.pf-tabs button):not(.ftabs button):not(.mzs-tabs button):not(.mzs-chips button):not(.keys button):not(.seg button):not(.email-step):hover {
+  opacity:.86;
+}
+
+/* Sidebar benar-benar diam: cuma isi menu yang boleh bergulir. */
+.sidebar {
+  height:100dvh; max-height:100dvh; overflow:hidden;
+  overscroll-behavior:contain;
+}
+.sidebar-nav { min-height:0; overscroll-behavior:contain; }
+@media (min-width:1024px) {
+  .sidebar { transform:none!important; }
+}
+
+/* Avatar berbasis SVG tetap proporsional di semua tempat. */
+.badge-avatar svg { width:16px; height:16px; }
+.avatar svg,.pf-av svg,.avatar-preview-large svg { width:60%; height:60%; }
+.hero-avatar { width:30px; height:30px; }
+
