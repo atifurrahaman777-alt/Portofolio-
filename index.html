@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/clean.css?v=15">
-<link rel="stylesheet" href="/css/nexa.css?v=3">
+<link rel="stylesheet" href="/css/nexa.css?v=7">
 <link rel="stylesheet" href="/css/contract.css">
 </head>
 <body>
@@ -246,11 +246,6 @@
   <div class="tool-card" data-tool="editor.html" role="button" tabindex="0"><span class="tool-icon"><svg viewBox="0 0 24 24" class="icon"><path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/></svg></span><div><h3>Code Editor</h3><p>Tulis HTML, CSS, dan JavaScript, lihat hasilnya langsung.</p><span class="tool-file">editor.html</span></div></div>
 </section>
 
-<div class="tool-overlay" id="toolOverlay">
-  <div class="tool-overlay-bar"><button id="toolClose" type="button"><svg viewBox="0 0 24 24" class="icon"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg> Kembali</button><span class="tool-overlay-brand">Mann'zz</span></div>
-  <iframe id="toolFrame" src="" title="tool" loading="lazy"></iframe>
-</div>
-
 <section class="tab" id="tab-profil">
 <h2 class="title">Profil</h2>
 <div class="pf">
@@ -322,6 +317,11 @@
 </section>
 </main>
 
+<div class="tool-overlay" id="toolOverlay">
+  <div class="tool-overlay-bar"><button id="toolClose" type="button"><svg viewBox="0 0 24 24" class="icon"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg> Kembali</button><span class="tool-overlay-brand">Mann'zz</span></div>
+  <iframe id="toolFrame" src="" title="tool" loading="lazy"></iframe>
+</div>
+
 <footer><div class="container">© <span id="year"></span> Mann'zz. All rights reserved.</div></footer>
 
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
@@ -329,7 +329,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
 <script src="/js/firebase-init.js"></script>
 
-<script src="/js/auth-main.js"></script>
+<script src="/js/auth-main.js?v=2"></script>
 <script src="/js/sw-register.js"></script><script src="/js/profile.js"></script>
 <script src="/js/photo.js"></script>
 <script src="/js/badge.js"></script>

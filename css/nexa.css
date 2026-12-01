@@ -451,19 +451,19 @@ body.light-mode .tool-card::after,body.light-mode .project::after {
 }
 .hero-id {
   order:0;
-  display:inline-flex; align-items:center; gap:9px;
-  margin:0 0 18px; padding:3px 12px 3px 3px;
-  border:1px solid var(--ui-border); border-radius:999px;
+  display:inline-flex; align-items:center; gap:11px;
+  margin:0 0 18px; padding:4px 18px 4px 4px;
+  border:1px solid var(--ui-border); border-radius:18px;
   background:var(--ui-surface);
 }
 .hero-avatar {
-  width:28px; height:28px; border-radius:50%;
-  border:0; background:var(--ui-raised); object-fit:cover;
+  width:48px; height:48px; border-radius:14px;
+  border:1px solid var(--ui-border); background:var(--ui-raised); object-fit:cover;
 }
-.hero-name { font:600 12px/1.2 var(--ui-display); letter-spacing:-.01em; }
+.hero-name { font:600 14px/1.2 var(--ui-display); letter-spacing:-.01em; }
 .hero-name span { color:var(--ui-text-3); font-weight:400; }
 .hero-handle {
-  margin-top:2px; font:500 8px var(--ui-mono);
+  margin-top:3px; font:500 9px var(--ui-mono);
   letter-spacing:.12em; text-transform:uppercase; color:var(--ui-text-3);
 }
 .hero-kicker {
@@ -1096,7 +1096,7 @@ footer .container { padding:0 16px; }
 /* Avatar berbasis SVG tetap proporsional di semua tempat. */
 .badge-avatar svg { width:16px; height:16px; }
 .avatar svg,.pf-av svg,.avatar-preview-large svg { width:60%; height:60%; }
-.hero-avatar { width:32px; height:32px; border-radius:50%; }
+.hero-avatar { width:48px; height:48px; border-radius:14px; }
 
 /* --- Overlay alat & game: bar di atas, iframe penuh -------------------- */
 .tool-overlay.active {
@@ -1108,20 +1108,39 @@ footer .container { padding:0 16px; }
   padding:8px 10px; border:1px solid var(--ui-border); border-radius:12px;
   background:var(--ui-surface);
 }
+.tool-overlay-bar #toolClose {
+  background:var(--ui-text); color:var(--ui-bg); border-color:var(--ui-text);
+}
+.tool-overlay-bar #toolClose:hover {
+  background:var(--ui-text); color:var(--ui-bg); opacity:.86;
+}
 .tool-overlay iframe {
   flex:1 1 auto; width:100%; height:auto; min-height:0;
   border-radius:12px; background:var(--ui-bg);
 }
 /* Halaman yang dibuka di overlay: header bawaan disembunyikan. */
 html.mz-embed header,
-html.mz-embed .back-link { display:none!important; }
+html.mz-embed .back-link,
+html.mz-embed .ed-back { display:none!important; }
 html.mz-embed .wrap { padding-top:14px; }
+
+/* Tombol kembali di bar Code Editor (saat dibuka langsung). */
+body:has(#bar) #bar>.ed-back {
+  width:46px; flex:0 0 auto;
+  display:flex; align-items:center; justify-content:center;
+  border-right:1px solid var(--line); color:var(--text);
+  text-decoration:none;
+}
+body:has(#bar) #bar>.ed-back:hover { background:var(--card); }
+body:has(#bar) #bar>.ed-back svg { width:18px; height:18px; }
 
 /* --- Panel akun: rapikan input, mata sandi, dan tombol provider -------- */
 .owner-panel>.auth-sheet {
   max-height:calc(100dvh - 32px); overflow-y:auto;
 }
 .auth-sheet .auth-tabs { width:100%; }
+.auth-sheet .auth-tabs .auth-tab { flex:1 1 0; }
+.auth-sheet .auth-tabs { margin-bottom:18px; }
 .pass-eye {
   width:34px; height:34px; padding:0;
   display:grid; place-items:center;
@@ -1131,6 +1150,21 @@ html.mz-embed .wrap { padding-top:14px; }
 .pass-wrap input { padding-right:46px; }
 .auth-prov { background:var(--ui-surface); }
 .auth-prov:hover { background:var(--ui-raised); }
+/* Editor profil di dalam panel akun: jangan pakai kotak bersarang. */
+.auth-sheet .profile-editor {
+  padding:0; background:none; border:0; border-radius:0;
+  display:flex; flex-direction:column; gap:10px;
+}
+.auth-sheet .profile-editor .avatar-preview-large {
+  width:88px; height:88px; margin:0 auto;
+}
+.auth-sheet .profile-editor .btn { width:100%; min-height:40px; }
+.auth-sheet .bd-grid { grid-template-columns:repeat(auto-fill,minmax(104px,1fr)); gap:8px; }
+.auth-sheet .bd-opt {
+  min-height:42px; padding:6px 8px; gap:6px;
+  font-size:10.5px; line-height:1.2;
+}
+.auth-sheet .bd-dot { width:26px; height:26px; font-size:11px; }
 .avatar-preview-large {
   width:84px; height:84px; border-radius:24px;
   background:var(--ui-raised); border:1px solid var(--ui-border);
@@ -1229,9 +1263,28 @@ body:has(.gc) .gc-text { font-size:13.5px; line-height:1.5; }
 body:has(.gc) .gc-time { font-size:10px; opacity:.7; }
 body:has(.gc) .gc-strip { gap:12px; padding:2px 2px 8px; }
 body:has(.gc) .gc-item { width:76px; }
-body:has(.gc) .gc-ring { border-radius:16px; padding:2px; }
-body:has(.gc) .gc-av { border-radius:12px; }
-body:has(.gc) .gc-nb { border-radius:12px; }
+body:has(.gc) .gc-ring {
+  border-radius:50%; padding:2px;
+  background:var(--ui-surface);
+}
+body:has(.gc) .gc-av {
+  border-radius:50%; overflow:hidden;
+  border:1px solid var(--ui-border);
+}
+body:has(.gc) #gc-me .gc-av { border-radius:50%; }
+body:has(.gc) .gc-plus { border-radius:50%; }
+body:has(.gc) .gc-nb {
+  width:78px; border-radius:14px;
+  background:var(--ui-surface);
+}
+body:has(.gc) .gc-quote {
+  border-radius:10px; padding:6px 9px;
+  background:var(--ui-raised);
+}
+body:has(.gc) .gc-emoji { border-radius:14px 14px 0 0; }
+body:has(.gc) .gc-emoji button { border-radius:8px; }
+body:has(.gc) .gc-track { border-radius:999px; }
+body:has(.gc) .gc-track i { border-radius:999px; }
 body:has(.gc) .gc-bar {
   padding:10px 14px calc(10px + env(safe-area-inset-bottom));
   gap:8px; border-top:1px solid var(--ui-border);
