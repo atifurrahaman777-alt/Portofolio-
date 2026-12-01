@@ -1,5 +1,5 @@
 // Naikkan versi cache setiap deploy supaya aset lama ikut terhapus.
-const C = 'mannzz-v24';
+const C = 'mannzz-v32';
 const SHELL = '/index.html';
 
 self.addEventListener('install', (e) => {

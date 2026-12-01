@@ -119,8 +119,6 @@ body.light-mode {
   --ui-text:#000;
   --ui-text-2:#555;
   --ui-text-3:#999;
-  --ui-accent:#000;
-  --ui-on-accent:#fff;
   --ui-positive:#15803d;
   --ui-negative:#b91c1c;
   --ui-warning:#a16207;
@@ -1064,9 +1062,9 @@ footer .container { padding:0 16px; }
 #upEdit,#upLogout,#pfBioSave,#pfBioCancel,#pfEditBio,#mzReset,
 .hero-actions .btn,.gate-actions .btn,.contact-block form button[type="submit"],
 #run,.dl-mini,.mzs-btn,.gc-act,#gc-action,.mz-playbig {
-  background:var(--ui-text);
-  color:var(--ui-bg);
-  border:1px solid var(--ui-text);
+  background:var(--ui-accent);
+  color:var(--ui-on-accent);
+  border:1px solid var(--ui-accent);
   border-radius:10px;
   box-shadow:none;
 }
@@ -1078,9 +1076,9 @@ footer .container { padding:0 16px; }
 .hero-actions .btn:hover,.gate-actions .btn:hover,.contact-block form button[type="submit"]:hover,
 #run:hover,.dl-mini:hover,.mzs-btn:hover,.gc-act:hover,#gc-action:hover,.mz-playbig:hover {
   opacity:.86;
-  background:var(--ui-text);
-  color:var(--ui-bg);
-  border-color:var(--ui-text);
+  background:var(--ui-accent);
+  color:var(--ui-on-accent);
+  border-color:var(--ui-accent);
 }
 
 /* Sidebar benar-benar diam: cuma isi menu yang boleh bergulir. */
@@ -1361,3 +1359,171 @@ body:has(.email-box) .ocean-tab { flex:0 0 auto; }
   body:has(.game-box) .ocean-nav { grid-template-columns:repeat(3,minmax(0,1fr)); }
 }
 
+
+
+/* --- Tema hangat: kertas tua & terakota --------------------------------- */
+/* Kanvas hangat, bukan hitam-putih. Aksen bawaan amber; pilihan aksen lama
+   tetap bekerja lewat atribut data-mz-accent. */
+:root {
+  --ui-bg:#100e0c;
+  --ui-surface:#181512;
+  --ui-raised:#221e19;
+  --ui-border:rgba(245,239,229,.13);
+  --ui-border-hi:rgba(245,239,229,.32);
+  --ui-text:#f5f0e6;
+  --ui-text-2:#b8b0a2;
+  --ui-text-3:#817a6c;
+  --ui-accent:#f0a35e;
+  --ui-on-accent:#191410;
+  --ui-positive:#86d99b;
+  --ui-negative:#ff9d8f;
+  --ui-warning:#f2c66d;
+  --ui-on-warning:#191410;
+  --ui-overlay:rgba(10,9,8,.76);
+  --ui-inv:#191410;
+  --ui-inv-soft:rgba(25,20,16,.08);
+  --ui-inv-soft-2:rgba(25,20,16,.16);
+  --ui-inv-line:rgba(25,20,16,.24);
+  --grid-line:rgba(245,239,229,.05);
+  --accent:var(--ui-accent); --acc:var(--ui-accent);
+  --brand:var(--ui-accent); --brand-hover:var(--ui-accent);
+  --black:#f5f0e6; --purple:var(--ui-accent);
+  --ui-info:var(--ui-accent); --ui-accent-bg:var(--ui-accent);
+  --sh-primary:var(--ui-accent); --sh-ring:var(--ui-accent);
+  --sp:var(--ui-accent); --sp-d:var(--ui-accent); --sp-ink:var(--ui-on-accent);
+  --code-strong:#f5f0e6; --code-mid:#b8b0a2; --code-dim:#817a6c;
+}
+html body:not(.light-mode) {
+  --ui-bg:#100e0c;
+  --ui-surface:#181512;
+  --ui-raised:#221e19;
+  --ui-border:rgba(245,239,229,.13);
+  --ui-border-hi:rgba(245,239,229,.32);
+  --ui-text:#f5f0e6;
+  --ui-text-2:#b8b0a2;
+  --ui-text-3:#817a6c;
+  --ui-positive:#86d99b;
+  --ui-negative:#ff9d8f;
+  --ui-warning:#f2c66d;
+  --ui-on-warning:#191410;
+  --ui-overlay:rgba(10,9,8,.76);
+  --ui-inv:#191410;
+  --grid-line:rgba(245,239,229,.05);
+  --accent:var(--ui-accent); --acc:var(--ui-accent);
+  --brand:var(--ui-accent); --brand-hover:var(--ui-accent);
+  --ui-info:var(--ui-accent); --ui-accent-bg:var(--ui-accent);
+  --sh-primary:var(--ui-accent); --sh-ring:var(--ui-accent);
+  --sp:var(--ui-accent); --sp-d:var(--ui-accent); --sp-ink:var(--ui-on-accent);
+}
+html body.light-mode {
+  --ui-bg:#f4eee3;
+  --ui-surface:#fbf7ee;
+  --ui-raised:#ebe3d4;
+  --ui-border:rgba(32,27,20,.14);
+  --ui-border-hi:rgba(32,27,20,.30);
+  --ui-text:#211b14;
+  --ui-text-2:#5e5649;
+  --ui-text-3:#8a8171;
+  --ui-positive:#1f7a45;
+  --ui-negative:#b3372b;
+  --ui-warning:#8a5a06;
+  --ui-on-warning:#fffaf0;
+  --ui-overlay:rgba(32,27,20,.55);
+  --ui-inv:#211b14;
+  --grid-line:rgba(32,27,20,.05);
+  --accent:var(--ui-accent); --acc:var(--ui-accent);
+  --brand:var(--ui-accent); --brand-hover:var(--ui-accent);
+  --ui-info:var(--ui-accent); --ui-accent-bg:var(--ui-accent);
+  --sh-primary:var(--ui-accent); --sh-ring:var(--ui-accent);
+  --sp:var(--ui-accent); --sp-d:var(--ui-accent); --sp-ink:var(--ui-on-accent);
+  --code-strong:#211b14; --code-mid:#5e5649; --code-dim:#8a8171;
+}
+/* Mode terang tanpa pilihan aksen: terakota. */
+html:not([data-mz-accent]) body.light-mode {
+  --ui-accent:#b5460f; --ui-on-accent:#fff6ea;
+}
+/* Preset "mono" kini tampil sebagai tema hangat. */
+html[data-mz-accent="mono"] body:not(.light-mode) {
+  --ui-accent:#f0a35e; --ui-on-accent:#191410;
+}
+html[data-mz-accent="mono"] body.light-mode {
+  --ui-accent:#b5460f; --ui-on-accent:#fff6ea;
+}
+body {
+  background-image:radial-gradient(ellipse 74% 46% at 78% -10%,
+    color-mix(in srgb, var(--ui-accent) 14%, transparent), transparent 62%);
+}
+body.light-mode {
+  background-image:radial-gradient(ellipse 74% 46% at 78% -10%,
+    color-mix(in srgb, var(--ui-accent) 12%, transparent), transparent 62%);
+}
+::selection { background:var(--ui-accent); color:var(--ui-on-accent); }
+
+/* Aksen di brand, navigasi, judul, dan kartu. */
+.mast-mark { background:var(--ui-accent); color:var(--ui-on-accent); }
+.sidebar-nav .nav-btn.active {
+  background:var(--ui-accent); color:var(--ui-on-accent);
+  border-color:var(--ui-accent);
+}
+.sidebar-nav .nav-btn.active .icon { color:var(--ui-on-accent); }
+.hero-name span { color:var(--ui-accent); }
+.hero-title span { -webkit-text-stroke-color:var(--ui-accent); }
+.hero-stat b,.pf-stats b { color:var(--ui-accent); }
+.tool-icon {
+  color:var(--ui-accent);
+  border-color:color-mix(in srgb,var(--ui-accent) 34%,var(--ui-border));
+  background:color-mix(in srgb,var(--ui-accent) 10%,var(--ui-raised));
+}
+.tool-card:hover .tool-icon {
+  background:var(--ui-accent); color:var(--ui-on-accent);
+  border-color:var(--ui-accent);
+}
+.tool-card:hover { border-color:color-mix(in srgb,var(--ui-accent) 55%,var(--ui-border)); }
+.tool-file { color:var(--ui-accent); }
+#tab-profil .pf-banner {
+  background-image:
+    radial-gradient(circle at 1px 1px,var(--ui-border) 1px,transparent 0),
+    linear-gradient(135deg,color-mix(in srgb,var(--ui-accent) 18%,transparent),transparent 58%);
+}
+body:has(.gc) .gc-row.me .gc-bub {
+  background:var(--ui-accent); color:var(--ui-on-accent);
+  border-color:var(--ui-accent);
+}
+#gc-action { background:var(--ui-accent); color:var(--ui-on-accent); }
+#gc-action:hover { background:var(--ui-accent); color:var(--ui-on-accent); opacity:.86; }
+html body:not(.light-mode) .hero-title span,
+html body.light-mode .hero-title span {
+  -webkit-text-stroke-color:var(--ui-accent);
+  text-stroke-color:var(--ui-accent);
+}
+
+/* Tab & tombol terpilih memakai aksen, termasuk yang punya aturan khusus
+   di halaman game/temp mail/downloader. */
+.ocean-nav button.on,
+.ocean-tab.active,.dl-tab.active,.dl-tabs button.active,
+.email-step.active,.game-controls button.active,
+.auth-tab.active,.pf-tabs button.on,
+.mzs-tabs button.on,.ftabs button.on,.seg button.on,
+.keys button.on,.mzs-chips button.on {
+  background:var(--ui-accent); color:var(--ui-on-accent);
+  border-color:var(--ui-accent);
+}
+body:has(.game-box) .ocean-tab.active,
+body:has(.email-box) .ocean-tab.active,
+body:has(.dl-box) .dl-tabs button.active {
+  background:var(--ui-accent); color:var(--ui-on-accent);
+  border-color:var(--ui-accent);
+}
+body:has(.game-box) .ocean-tab.active:hover,
+body:has(.email-box) .ocean-tab.active:hover { opacity:.9; }
+
+/* Aksen untuk progres profil dan tombol putar. */
+#tab-profil .pf-prog i,#tab-profil .pf-bar i,#tab-profil .pf-up i,
+.mz-progress i { background:var(--ui-accent); }
+.mz-playbig { background:var(--ui-accent); color:var(--ui-on-accent); border-color:var(--ui-accent); }
+body:has(.game-box).light-mode .ocean-tab.active,
+body:has(.email-box).light-mode .ocean-tab.active,
+body:has(.dl-box).light-mode .dl-tabs button.active {
+  background:var(--ui-accent); color:var(--ui-on-accent);
+  border-color:var(--ui-accent);
+}

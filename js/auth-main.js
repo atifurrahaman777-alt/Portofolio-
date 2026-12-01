@@ -4,7 +4,7 @@ const authPanelClose=document.getElementById('authPanel-close');
 if(authPanelClose) authPanelClose.addEventListener('click',()=>{authPanel.style.display='none';});
 if(authPanel) authPanel.addEventListener('click',(e)=>{ if(e.target===authPanel) authPanel.style.display='none'; });
 document.addEventListener('click',(e)=>{
-if(authPanel.style.display!=='none' && !authPanel.contains(e.target) && !authToggle.contains(e.target)){
+if(authPanel.style.display!=='none' && !authPanel.contains(e.target) && !authToggle.contains(e.target) && !ownerBadge.contains(e.target)){
 authPanel.style.display='none';
 }
 });
@@ -47,6 +47,21 @@ authToggle.addEventListener('click',()=>{
 if(typeof closeSidebar==='function') closeSidebar();
 authPanel.style.display = authPanel.style.display==='none' ? 'flex' : 'none';
 });
+
+/* Badge akun di header juga membuka panel yang sama. */
+if(ownerBadge){
+ownerBadge.style.cursor='pointer';
+ownerBadge.setAttribute('role','button');
+ownerBadge.setAttribute('tabindex','0');
+ownerBadge.setAttribute('aria-label','Buka panel akun');
+ownerBadge.addEventListener('click',()=>{
+if(typeof closeSidebar==='function') closeSidebar();
+authPanel.style.display = authPanel.style.display==='none' ? 'flex' : 'none';
+});
+ownerBadge.addEventListener('keydown',(e)=>{
+if(e.key==='Enter'||e.key===' '){e.preventDefault();ownerBadge.click();}
+});
+}
 
 registerSubmit.addEventListener('click', async ()=>{
 clearAuthError();
@@ -218,37 +233,15 @@ navBtns.forEach(b=>b.addEventListener('click',()=>{showTab(b.dataset.tab);closeS
 document.querySelectorAll('[data-goto-tab]').forEach(b=>b.addEventListener('click',()=>{showTab(b.dataset.gotoTab);closeSidebar();}));
 
 const toolCards=document.querySelectorAll('.tool-card[data-tool]');
-const toolOverlay=document.getElementById('toolOverlay');
-const toolFrame=document.getElementById('toolFrame');
-const toolClose=document.getElementById('toolClose');
-let toolOpen=false;
-function openTool(src){
-if(!toolOpen){ try{history.pushState({mzTool:true},'');}catch(e){} }
-toolOpen=true;
-toolFrame.src=src;
-toolOverlay.classList.add('active');
-document.body.style.overflow='hidden';
-}
-function closeTool(toHistory){
-if(!toolOpen) return;
-toolOpen=false;
-toolOverlay.classList.remove('active');
-toolFrame.src='';
-document.body.style.overflow='';
-if(toHistory && history.state && history.state.mzTool) history.back();
-}
-toolCards.forEach(c=>c.addEventListener('click',()=>openTool(c.dataset.tool)));
-/* Saat halaman alat dibuka di dalam overlay, buang header/brand bawaan
-   halaman itu supaya tidak dobel dengan bar overlay. */
-toolFrame.addEventListener('load',()=>{
-try{
-const doc=toolFrame.contentDocument;
-if(doc && doc.documentElement) doc.documentElement.classList.add('mz-embed');
-}catch(e){}
+/* Kartu game & alat langsung membuka halamannya (satu layar penuh),
+   bukan lagi overlay/pop-up. */
+toolCards.forEach(card=>{
+const go=()=>{ window.location.href=card.dataset.tool; };
+card.addEventListener('click',go);
+card.addEventListener('keydown',e=>{
+if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); }
 });
-if(toolClose) toolClose.addEventListener('click',()=>closeTool(true));
-window.addEventListener('popstate',()=>{if(toolOpen) closeTool(false);});
-document.addEventListener('keydown',e=>{if(e.key==='Escape' && toolOpen) closeTool(true);});
+});
 
 document.getElementById('year').textContent=new Date().getFullYear();
 document.getElementById('form').addEventListener('submit',e=>{

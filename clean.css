@@ -57,7 +57,7 @@
 
 /* Enam tinta: kanvas kertas tetap hangat, hanya aksen yang berganti. */
 html[data-mz-accent="mono"] { color-scheme:light; --ui-accent:#2b2620; --ui-on-accent:#fbf7ef; }
-html[data-mz-accent="biru"] { color-scheme:light; --ui-accent:#1d4ed8; --ui-on-accent:#fbf7ef; }
+html[data-mz-accent="biru"] { color-scheme:light; --ui-accent:#14130f; --ui-on-accent:#f8f6ec; }
 html[data-mz-accent="hijau"] { color-scheme:light; --ui-accent:#157347; --ui-on-accent:#fbf7ef; }
 html[data-mz-accent="kuning"] { color-scheme:light; --ui-accent:#8a5a06; --ui-on-accent:#fbf7ef; }
 html[data-mz-accent="pink"] { color-scheme:light; --ui-accent:#b01e5b; --ui-on-accent:#fbf7ef; }
@@ -76,7 +76,7 @@ html body:not(.light-mode) {
   --ui-overlay:rgba(0,0,0,.72);
 }
 html[data-mz-accent="mono"] body:not(.light-mode) { --ui-accent:#ded4c4; --ui-on-accent:#17120d; }
-html[data-mz-accent="biru"] body:not(.light-mode) { --ui-accent:#9db8ff; --ui-on-accent:#17120d; }
+html[data-mz-accent="biru"] body:not(.light-mode) { --ui-accent:#ded4c4; --ui-on-accent:#17120d; }
 html[data-mz-accent="hijau"] body:not(.light-mode) { --ui-accent:#7fd6a5; --ui-on-accent:#17120d; }
 html[data-mz-accent="kuning"] body:not(.light-mode) { --ui-accent:#e8c977; --ui-on-accent:#17120d; }
 html[data-mz-accent="pink"] body:not(.light-mode) { --ui-accent:#f2a3c4; --ui-on-accent:#17120d; }

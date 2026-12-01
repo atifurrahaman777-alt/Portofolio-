@@ -1,8 +1,8 @@
 (function(){
   var KEY='mz_settings';
   var THEMES = [
-    {id:'mono', n:'Hitam/Putih', l:'#000000', d:'#ffffff', ol:'#ffffff', od:'#000000'},
-    {id:'biru', n:'Biru', l:'#1d4ed8', d:'#9db8ff', ol:'#fbf7ef', od:'#17120d'},
+    {id:'mono', n:'Hangat', l:'#14130f', d:'#d7ff3f', ol:'#f8f6ec', od:'#0a0a0b'},
+    {id:'biru', n:'Tinta', l:'#14130f', d:'#ded4c4', ol:'#f8f6ec', od:'#0a0a0b'},
     {id:'hijau', n:'Hijau', l:'#157347', d:'#7fd6a5', ol:'#fbf7ef', od:'#17120d'},
     {id:'kuning', n:'Kuning', l:'#8a5a06', d:'#e8c977', ol:'#fbf7ef', od:'#17120d'},
     {id:'pink', n:'Pink', l:'#b01e5b', d:'#f2a3c4', ol:'#fbf7ef', od:'#17120d'},

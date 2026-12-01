@@ -82,6 +82,7 @@
     "Tema Warna": ["Tema Warna", "Color Theme", "颜色主题", "カラーテーマ", "색상 테마", "Tema de color", "Thème de couleur", "Farben"],
     "Kembalikan ke Bawaan": ["Kembalikan ke Bawaan", "Restore Defaults", "恢复默认", "初期設定に戻す", "기본값으로 복원", "Restablecer valores", "Réinitialiser", "Zurücksetzen"],
     "Hitam/Putih": ["Hitam/Putih", "Black & White", "黑白", "白黒", "흑백", "Blanco y negro", "Noir et blanc", "Schwarz/Weiß"],
+    "Hangat": ["Hangat", "Warm", "温暖", "ウォーム", "따뜻함", "Cálido", "Chaleureux", "Warm"],
     "Bawaan": ["Bawaan", "Default", "默认", "既定", "기본", "Predeterminado", "Par défaut", "Standard"]
   };
 
