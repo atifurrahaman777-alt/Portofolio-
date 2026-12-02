@@ -1,10 +1,9 @@
 (function(){
   var S = window.mzSettings;
   if (!S) return;
-  var sw = document.getElementById('mzSwatches');
   var fo = document.getElementById('mzFonts');
   var rs = document.getElementById('mzReset');
-  if (!sw || !fo) return;
+  if (!fo) return;
 
   var previewLoaded = false;
   function loadPreview(){
@@ -17,27 +16,11 @@
   }
 
   function render(){
-    var st = S.get();
-    sw.replaceChildren();
-    S.THEMES.forEach(function(t){
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'mz-sw' + (t.id === st.theme ? ' sel' : '');
-      var dot = document.createElement('span');
-      dot.className = 'mz-dot';
-      dot.style.background = t.l ? t.l : 'linear-gradient(135deg,#0a0a0a 50%,#f5f5f5 50%)';
-      var lb = document.createElement('span');
-      lb.textContent = t.n;
-      b.append(dot, lb);
-      b.addEventListener('click', function(){ S.set({theme: t.id}); render(); });
-      sw.appendChild(b);
-    });
-
     fo.replaceChildren();
     S.FONTS.forEach(function(f){
       var b = document.createElement('button');
       b.type = 'button';
-      b.className = 'mz-fo' + (f.id === st.font ? ' sel' : '');
+      b.className = 'mz-fo' + (f.id === S.get().font ? ' sel' : '');
       var name = document.createElement('b');
       name.textContent = f.n;
       var sm = document.createElement('small');

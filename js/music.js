@@ -5,7 +5,7 @@
   var $ = function(id){ return document.getElementById(id); };
   var audio = new Audio();
   audio.preload = 'none';
-  var S = { mode: '', src: 'audius', q: '', next: '', more: false, loading: false, results: [], queue: [], idx: -1, art: '', shuffle: false, repeat: '', yt: null, ytState: -1, lyricAbort: null, lyricLines: [], lyricIdx: -1, lyricRowCount: 0, lyricSong: '', lyricPlain: '', lyricMode: 'line', lyricWords: [], lyricWordTimes: [], lyricWeights: [], lyricColors: null, lyricEnd: 0, nowSong: '', nowArtist: '', built: false, loaded: false };
+  var S = { mode: '', src: 'audius', q: '', next: '', more: false, loading: false, results: [], queue: [], idx: -1, art: '', shuffle: false, repeat: '', yt: null, ytState: -1, spotifyIframe: null, spotifyOn: false, lyricAbort: null, lyricLines: [], lyricIdx: -1, lyricRowCount: 0, lyricSong: '', lyricPlain: '', lyricMode: 'line', lyricWords: [], lyricWordTimes: [], lyricWeights: [], lyricColors: null, lyricEnd: 0, nowSong: '', nowArtist: '', built: false, loaded: false };
   var IP = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>';
   var IQ = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
   var IN = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l10 8-10 8zM18 4h2v16h-2z"/></svg>';
@@ -134,7 +134,7 @@
       + '<div id="mz-cari">'
       + '<div class="mz-search-top"><div class="mzs-row"><input id="mzQ" type="search" placeholder="Cari lagu atau artis..." maxlength="80" autocomplete="off" enterkeyhint="search" aria-label="Cari lagu atau artis"><button type="button" class="mzs-btn" id="mzGo">Cari</button><button type="button" class="mz-lyrics-toggle" id="mLyricsToggle" aria-expanded="false" aria-controls="mLyrics" aria-label="Tampilkan lirik" title="Tampilkan lirik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></div></div>'
       + '<div class="mz-search-wrap"><div class="mz-search-body">'
-      + '<div class="mzs-chips" id="mzSrc"><button type="button" class="on" data-src="audius">Audius</button><button type="button" data-src="yt" id="mzSrcYt" hidden>YouTube</button></div>'
+      + '<div class="mzs-chips" id="mzSrc"><button type="button" class="on" data-src="audius">Audius</button><button type="button" data-src="spotify" id="mzSrcSpotify" hidden>Spotify</button><button type="button" data-src="yt" id="mzSrcYt" hidden>YouTube</button><button type="button" data-src="ym" id="mzSrcYm" hidden>YouTube Music</button></div>'
       + '<div class="mzs-chips" id="mzGen"></div>'
       + '<p class="mzs-hint" id="mzStat"></p><div id="mzList"></div>'
       + '<button type="button" class="mzs-more" id="mzMore" hidden>Muat lebih banyak</button>'
@@ -142,7 +142,8 @@
       + '</div></div>'
       + '<div class="mz-lyrics" id="mLyrics" hidden><div class="mz-lyrics-head"><span class="mz-lyrics-label">Lirik</span><b id="mLyricsTitle"></b></div><div class="mz-lyrics-body" id="mLyricsBody">Memuat lirik...</div></div></div>'
       + '<div id="mz-yt" class="mz-offp"><div class="mzs-row"><input id="mzYl" type="url" placeholder="Tempel link YouTube..." autocomplete="off" aria-label="Link YouTube"><button type="button" class="mzs-btn" id="mzYgo">Putar</button></div>'
-      + '<p class="mzs-hint" id="mzYstat"></p></div>'
+      + '<div class="mzs-row"><input id="mzSpL" type="url" placeholder="Tempel link Spotify..." autocomplete="off" aria-label="Link Spotify"><button type="button" class="mzs-btn" id="mzSpGo">Putar</button></div>'
+      + '<p class="mzs-hint" id="mzYstat"></p><p class="mzs-hint" id="mzSpStat"></p></div>'
       + '</div></div></div></div>';
     document.body.appendChild(sheet);
 
@@ -213,6 +214,8 @@
     $('mzQ').addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); search(true); } });
     $('mzYgo').addEventListener('click', goYt);
     $('mzYl').addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); goYt(); } });
+    $('mzSpGo').addEventListener('click', goSpotify);
+    $('mzSpL').addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); goSpotify(); } });
     sheet.querySelectorAll('[data-mt]').forEach(function(b){
       b.addEventListener('click', function(){ setTab(b.dataset.mt); });
     });
@@ -234,6 +237,14 @@
       v.classList.toggle('mz-offp', !!(sheet && sheet.classList.contains('mz-off')));
       if (art) art.hidden = true;
       if (ph) ph.hidden = true;
+      return;
+    }
+    if (S.mode === 'spotify') {
+      v.style.display = '';
+      v.classList.remove('mz-offp');
+      if (art) art.hidden = false;
+      if (ph) ph.hidden = !safeImg(S.art);
+      if (S.queue[S.idx]) ensureSpotifyIframe(S.queue[S.idx]);
       return;
     }
     v.style.display = 'none';
@@ -370,6 +381,7 @@
   }
   function currentTime(){
     if (S.mode === 'audius') return audio.currentTime || 0;
+    if (S.mode === 'spotify') return S.spotifyOn ? (audio.currentTime || 0) : 0;
     if (S.mode === 'yt' && S.yt && S.yt.getCurrentTime) { try { return S.yt.getCurrentTime() || 0; } catch (e) {} }
     return 0;
   }
@@ -742,16 +754,19 @@
   function setSrc(src){
     S.src = src;
     sheet.querySelectorAll('[data-src]').forEach(function(b){ b.classList.toggle('on', b.dataset.src === src); });
-    $('mzCredit').textContent = src === 'yt'
-      ? 'Hasil dari YouTube, diputar lewat pemutar resmi YouTube.'
-      : 'Katalog dari Audius (musik artis independen). Hargai karya artisnya.';
+    $('mzCredit').textContent = src === 'yt' || src === 'ym'
+      ? 'Hasil dari YouTube / YouTube Music, diputar lewat pemutar resmi YouTube.'
+      : src === 'spotify'
+        ? 'Katalog dari Spotify, diputar lewat pemutar resmi Spotify.'
+        : 'Katalog dari Audius (musik artis independen). Hargai karya artisnya.';
     search(true);
   }
   async function init(){
     try {
       var r = await fetch('/api/music?info=1', { cache: 'no-store' });
       var d = await r.json();
-      if (d && d.yt) { $('mzSrcYt').hidden = false; S.src = 'yt'; }
+      if (d && d.yt) { $('mzSrcYt').hidden = false; $('mzSrcYm').hidden = false; S.src = 'yt'; }
+      if (d && d.spotify) { $('mzSrcSpotify').hidden = false; if (S.src === 'audius') S.src = 'spotify'; }
     } catch (e) {}
     setSrc(S.src);
   }
@@ -784,7 +799,7 @@
   function startItem(){
     var t = S.queue[S.idx];
     if (!t) return;
-    if (t.src === 'yt') startYt(t); else startAudius(t);
+    if (t.src === 'yt') startYt(t); else if (t.src === 'spotify') startSpotify(t); else startAudius(t);
     renderList();
   }
   function startAudius(t){
@@ -816,7 +831,8 @@
       var p = audio.play();
       if (p && p.catch) p.catch(function(){});
       setProgress(0, audio.duration || 0);
-    } else if (S.mode === 'yt' && S.yt) {
+    } else if (S.mode === 'spotify') { spCmd('play'); setProgress(0, 0); }
+    else if (S.mode === 'yt' && S.yt) {
       try { S.yt.seekTo(0, true); S.yt.playVideo(); } catch (e) {}
       var d = 0;
       try { d = S.yt.getDuration() || 0; } catch (e) {}
@@ -860,7 +876,8 @@
     try { setProgress(S.yt.getCurrentTime(), S.yt.getDuration()); updateKaraoke(S.yt.getCurrentTime()); } catch (e) {}
   }, 500);
   (function lyricLoop(){
-    if (S.lyricLines.length && (S.mode === 'audius' ? !audio.paused : S.ytState === 1)) updateKaraoke(currentTime());
+    var lplaying = S.mode === 'audius' ? !audio.paused : (S.mode === 'spotify' ? S.spotifyOn : S.ytState === 1);
+    if (S.lyricLines.length && lplaying) updateKaraoke(currentTime());
     if (window.requestAnimationFrame) window.requestAnimationFrame(lyricLoop);
   })();
 
@@ -935,10 +952,81 @@
     S.idx = 0;
     startItem();
   }
+  function goSpotify(){
+    var m = /spotify(?:-connect)?:\/\/open\.spotify\.com\/track\/([A-Za-z0-9]+)/i.exec($('mzSpL').value.trim())
+      || /^spotify:track:([A-Za-z0-9]+)/i.exec($('mzSpL').value.trim());
+    var id = m ? (m[1] || m[2]) : '';
+    if (!id) { ystat('Link Spotify tidak dikenali.'); return; }
+    ystat('Memuat via Spotify...');
+    S.queue = [{ src: 'spotify', id: id, title: 'Spotify', artist: '', art: '', dur: 0 }];
+    S.idx = 0;
+    startItem();
+  }
+
+  /* --- Spotify: iframe embed resmi Spotify --- */
+  function ensureSpotifyIframe(t){
+    var v = $('mzVid');
+    if (!v) return;
+    var old = document.getElementById('mzSpI');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var f = document.createElement('iframe');
+    f.id = 'mzSpI';
+    f.src = 'https://open.spotify.com/embed/track/' + encodeURIComponent(t.id) + '?autoplay=1';
+    f.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+    f.frameBorder = '0';
+    f.style.width = '100%';
+    f.style.height = '100%';
+    v.appendChild(f);
+    S.spotifyIframe = f;
+  }
+  function spCmd(cmd){
+    var f = S.spotifyIframe;
+    if (!f || !f.contentWindow) return;
+    try { f.contentWindow.postMessage(JSON.stringify({ event: 'command', data: { command: cmd }, origin: 'https://open.spotify.com' }), 'https://open.spotify.com'); } catch (e) {}
+  }
+  function startSpotify(t){
+    stopYt();
+    audio.pause();
+    S.mode = 'spotify';
+    S.spotifyOn = true;
+    resetKaraoke();
+    if (lyricsOpen) {
+      $('mLyricsTitle').textContent = t.title;
+      $('mLyricsBody').textContent = 'Memuat lirik...';
+      loadLyrics(t.title, t.artist || 'Spotify');
+    } else hideLyrics();
+    showMini(t.title, t.artist || 'Spotify', t.art || '');
+    setIcon(true);
+    S.art = t.art || '';
+    layoutVid();
+    if (S.queue[S.idx]) ensureSpotifyIframe(S.queue[S.idx]);
+    loadLyrics(t.title, t.artist || 'Spotify');
+    if ('mediaSession' in navigator) {
+      try {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: t.title, artist: t.artist || 'Spotify',
+          artwork: safeImg(t.art) ? [{ src: t.art, sizes: '150x150', type: 'image/jpeg' }] : []
+        });
+        navigator.mediaSession.setActionHandler('play', function(){ if (S.mode === 'spotify') spCmd('play'); else audio.play(); });
+        navigator.mediaSession.setActionHandler('pause', function(){ if (S.mode === 'spotify') spCmd('pause'); else audio.pause(); });
+        navigator.mediaSession.setActionHandler('nexttrack', function(){ next(false); });
+        navigator.mediaSession.setActionHandler('previoustrack', function(){ prev(); });
+      } catch (e) {}
+    }
+  }
+  function stopSpotify(){
+    spCmd('pause');
+    S.spotifyOn = false;
+    if (S.spotifyIframe && S.spotifyIframe.parentNode) S.spotifyIframe.parentNode.removeChild(S.spotifyIframe);
+    S.spotifyIframe = null;
+  }
 
   function toggle(){
     if (S.mode === 'audius') {
       if (audio.paused) { var p = audio.play(); if (p && p.catch) p.catch(function(){}); } else audio.pause();
+    } else if (S.mode === 'spotify') {
+      S.spotifyOn = !S.spotifyOn;
+      spCmd(S.spotifyOn ? 'play' : 'pause');
     } else if (S.mode === 'yt' && S.yt) {
       if (S.ytState === 1) S.yt.pauseVideo(); else S.yt.playVideo();
     }
@@ -946,6 +1034,7 @@
   function stopAll(){
     audio.pause();
     stopYt();
+    stopSpotify();
     lyricsOpen = false;
     hideLyrics();
     resetKaraoke();

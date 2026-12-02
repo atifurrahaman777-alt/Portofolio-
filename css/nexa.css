@@ -896,13 +896,12 @@ body:has(.dl-box) .dl-tabs button.active {
 
 /* --- Pengaturan ---------------------------------------------------------- */
 .profile-card { padding:24px; border-radius:18px; }
-.mz-sw,.mz-fo,.bd-opt,.pf-bd,.pf-sw button {
+.mz-fo,.bd-opt,.pf-bd,.pf-sw button {
   border:1px solid var(--ui-border); border-radius:10px;
   background:var(--ui-raised); color:var(--ui-text);
 }
-.mz-sw:hover,.mz-fo:hover,.bd-opt:hover,.pf-bd:hover { background:var(--ui-surface); border-color:var(--ui-border-hi); }
-.mz-sw.sel,.mz-fo.sel,.bd-opt.sel { background:var(--ui-text); color:var(--ui-bg); border-color:var(--ui-text); }
-.mz-dot { border-radius:999px; background:var(--ui-text); }
+.mz-fo:hover,.bd-opt:hover,.pf-bd:hover { background:var(--ui-surface); border-color:var(--ui-border-hi); }
+.mz-fo.sel,.bd-opt.sel { background:var(--ui-text); color:var(--ui-bg); border-color:var(--ui-text); }
 
 /* --- Musik & overlay ----------------------------------------------------- */
 .mz-now { background:var(--ui-surface); border:1px solid var(--ui-border); border-radius:18px; }
@@ -969,9 +968,9 @@ body:has(.dl-box) .dl-tabs button.active {
 .tm-item:hover { border-color:var(--ui-border-hi); }
 .rc-box .btn { min-height:40px; }
 .gc { background:var(--ui-bg); }
-.gc-head { background:var(--ui-surface); border-bottom:1px solid var(--ui-border); }
+.gc-head { background:var(--ui-surface); }
 .gc-list { background:var(--ui-bg); }
-.gc-bar { background:var(--ui-surface); border-top:1px solid var(--ui-border); }
+.gc-bar { background:var(--ui-surface); }
 .gc-bubble { border-radius:14px; }
 .gc-bubble.me { background:var(--ui-text); color:var(--ui-bg); }
 #gc-me .gc-av {
@@ -1285,7 +1284,7 @@ body:has(.gc) .gc-track { border-radius:999px; }
 body:has(.gc) .gc-track i { border-radius:999px; }
 body:has(.gc) .gc-bar {
   padding:10px 14px calc(10px + env(safe-area-inset-bottom));
-  gap:8px; border-top:1px solid var(--ui-border);
+  gap:8px;
 }
 body:has(.gc) #gc-input {
   min-height:42px; border-radius:999px;
