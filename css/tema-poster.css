@@ -1945,6 +1945,7 @@ body:has(.gc) .gc-me {
 body:has(.gc) .gc-me .gc-av {
   width:32px!important; height:32px!important;
   font-size:12px!important; border:0!important;
+  color:var(--ui-text)!important;
 }
 
 /* Tab Chat / Story */
