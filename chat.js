@@ -37,6 +37,11 @@
     for (const c of String(name)) h = (h * 31 + c.charCodeAt(0)) >>> 0;
     return palette[h % palette.length];
   }
+  function inkFor(bg) {
+    const n = parseInt(String(bg).slice(1), 16);
+    const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+    return (r * 299 + g * 587 + b * 114) / 1000 > 150 ? '#14130f' : '#ffffff';
+  }
   const ini = name => (String(name).trim()[0] || '?').toUpperCase();
   function ago(ts) {
     const m = Math.floor((Date.now() - ts) / 60000);
@@ -56,7 +61,8 @@
   }
   function avatarEl(name, avatar, size) {
     const av = el('div', 'gc-av');
-    av.style.cssText = 'width:' + size + 'px;height:' + size + 'px;font-size:' + Math.round(size * 0.42) + 'px;background:' + colorFor(name);
+    const bg = colorFor(name);
+    av.style.cssText = 'width:' + size + 'px;height:' + size + 'px;font-size:' + Math.round(size * 0.42) + 'px;background:' + bg + ';color:' + inkFor(bg);
     if (avatar) {
       const img = new Image();
       img.alt = ''; img.referrerPolicy = 'no-referrer'; img.src = avatar;
