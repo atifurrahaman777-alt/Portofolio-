@@ -45,7 +45,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/clean.css?v=16">
 <link rel="stylesheet" href="/css/nexa.css?v=11">
-<link rel="stylesheet" href="/css/tema-poster.css?v=3">
+<link rel="stylesheet" href="/css/tema-poster.css?v=5">
 <style id="mz-state-contract">
 :is(a,button,input,select,textarea,[role="button"]):focus-visible{outline:2px solid var(--ui-accent);outline-offset:2px}
 button:hover,a:hover{background:var(--ui-raised)}
@@ -57,39 +57,83 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{opacity:.5;curs
 <script>
 try { if (localStorage.getItem('chat_light') === '1') document.body.classList.add('light-mode'); } catch (e) {}
 </script>
-<div class="gc" id="gc">
-  <div class="gc-head">
-    <a class="back-link" href="/">← Beranda</a>
-    <button type="button" class="gc-ib" id="gc-users" aria-label="Anggota"></button>
-    <div class="gc-title"><b>Chat Global</b><span><i class="gc-dot"></i><span id="gc-online">1 online</span></span></div>
-    <button type="button" class="gc-ib" id="gc-bell" aria-label="Suara"></button>
-    <button type="button" class="gc-ib" id="gc-theme" aria-label="Tema"></button>
-    <div id="gc-me"></div>
+<div class="gc" id="gc" data-view="list" data-pane="chat">
+  <header class="gc-head">
+    <a class="back-link" id="gc-home" href="/">← Beranda</a>
+    <div class="gc-title">
+      <b id="gc-title">Chat</b>
+      <span id="gc-sub"><i class="gc-dot"></i><span id="gc-online">1 online</span></span>
+    </div>
+    <div class="gc-head-acts">
+      <button type="button" class="gc-ib" id="gc-users" aria-label="Kontak"></button>
+      <button type="button" class="gc-ib" id="gc-bell" aria-label="Suara"></button>
+      <button type="button" class="gc-ib" id="gc-theme" aria-label="Tema"></button>
+      <button type="button" class="gc-me" id="gc-me" aria-label="Profil"></button>
+    </div>
+  </header>
+
+  <div class="gc-tabs" id="gc-tabs" role="tablist">
+    <button type="button" class="on" data-gt="chat" role="tab" aria-selected="true">Chat</button>
+    <button type="button" data-gt="story" role="tab" aria-selected="false">Story</button>
   </div>
-  <div id="gc-top">
-    <div class="gc-strip" id="gc-stories"></div>
-    <div class="gc-strip gc-notes" id="gc-notes"></div>
+
+  <div class="gc-pane" id="gc-pane-chat">
+    <label class="gc-find" for="gc-find">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="gc-find" type="search" placeholder="Cari chat atau nama" autocomplete="off">
+    </label>
+    <div class="gc-list gc-chats" id="gc-list"></div>
   </div>
-  <div class="gc-list" id="gc-list"></div>
-  <div class="gc-replybar" id="gc-replybar">
-    <div><b id="gc-rname"></b><span id="gc-rtext"></span></div>
-    <button type="button" id="gc-rx" aria-label="Batal">✕</button>
+
+  <div class="gc-pane gc-pane-story" id="gc-pane-story" hidden>
+    <div class="gc-status-head">
+      <b>Story</b>
+      <div class="gc-status-tools">
+        <span>Hilang dalam 24 jam</span>
+        <button type="button" class="gc-ib" id="gc-eye" aria-label="Sembunyikan story"></button>
+      </div>
+    </div>
+    <div id="gc-top">
+      <div class="gc-strip" id="gc-stories"></div>
+      <div class="gc-strip gc-notes" id="gc-notes"></div>
+    </div>
   </div>
-  <div class="gc-emoji" id="gc-emoji"></div>
-  <div id="gc-status"></div>
-  <div class="gc-bar">
-    <button type="button" class="gc-ib" id="gc-eye" aria-label="Sembunyikan story"></button>
-    <button type="button" class="gc-ib" id="gc-eraser" aria-label="Bersihkan"></button>
-    <button type="button" class="gc-ib" id="gc-sticker" aria-label="Emoji"></button>
-    <input id="gc-input" type="text" maxlength="300" placeholder="Tulis pesan" autocomplete="off" aria-label="Tulis pesan">
-    <button type="button" class="gc-act" id="gc-action" aria-label="Kirim"></button>
-  </div>
+
+  <section class="gc-conv" id="gc-conv" hidden>
+    <div class="gc-conv-head">
+      <button type="button" class="gc-ib" id="gc-back" aria-label="Kembali ke daftar chat"></button>
+      <div id="gc-peer"></div>
+      <div class="gc-conv-id"><b id="gc-cname">Chat Global</b><span id="gc-csub">Semua orang</span></div>
+      <button type="button" class="gc-ib" id="gc-cmenu" aria-label="Menu chat"></button>
+    </div>
+    <div class="gc-list gc-thread" id="gc-thread"></div>
+    <div class="gc-emoji" id="gc-emoji"></div>
+    <div class="gc-replybar" id="gc-replybar">
+      <div><b id="gc-rname"></b><span id="gc-rtext"></span></div>
+      <button type="button" id="gc-rx" aria-label="Batal">✕</button>
+    </div>
+    <div id="gc-status"></div>
+    <div class="gc-recbar" id="gc-recbar" hidden>
+      <i></i><span id="gc-rectime">0:00</span><span>Merekam pesan suara</span>
+      <button type="button" id="gc-reccancel">Batal</button>
+    </div>
+    <div class="gc-profilebar" id="gc-profilebar" hidden>
+      <span>Nama kamu</span>
+      <input id="gc-nameinput" type="text" maxlength="20" placeholder="Isi nama dulu" autocomplete="off">
+      <button type="button" id="gc-namesave">Pakai</button>
+    </div>
+    <div class="gc-bar" id="gc-bar">
+      <button type="button" class="gc-ib" id="gc-sticker" aria-label="Emoji"></button>
+      <input id="gc-input" type="text" maxlength="300" placeholder="Tulis pesan" autocomplete="off" aria-label="Tulis pesan">
+      <button type="button" class="gc-act" id="gc-action" aria-label="Kirim"></button>
+    </div>
+  </section>
 </div>
 <div id="gc-overlay" hidden></div>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
 <script>if(!firebase.apps.length)firebase.initializeApp({apiKey:"AIzaSyArfUhdOVfyIsjKjfD_9BkbixxNa6XRvsM",authDomain:"manz-web.firebaseapp.com",projectId:"manz-web",appId:"1:178479215158:web:265819c21836b2116f5e97"});</script>
-<script src="chat.js?v=21"></script>
+<script src="chat.js?v=23"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js'))</script>
 <script id="mz-theme-authority">
 (function(){
@@ -101,7 +145,7 @@ try { if (localStorage.getItem('chat_light') === '1') document.body.classList.ad
     var t=id(), h=document.documentElement, b=document.body, mode;
     h.setAttribute('data-mz-accent',t);
     if(b){
-      try{mode=localStorage.getItem('mz-theme');}catch(e){}
+      try{var cl=localStorage.getItem('chat_light');mode=cl==='1'?'light':cl==='0'?'dark':localStorage.getItem('mz-theme');}catch(e){}
       b.classList.toggle('light-mode',mode==='light');
     }
     return t;

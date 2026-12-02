@@ -115,6 +115,7 @@
     sheet.className = 'mzs mz-off';
     sheet.innerHTML = '<div class="mzs-panel">'
       + '<div class="mzs-head"><span class="mzs-head-title"><b>Musik</b><span class="mz-eq" id="mzEqSheet" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span><button type="button" id="mzSheetX">Tutup</button></div>'
+      + '<div class="mzs-body"><div class="mzs-player">'
       + '<div class="mz-now">'
       + '<div class="mz-now-art"><img id="mzNowArt" alt="" hidden><span class="mz-now-ph" id="mzNowArtPh">&#9834;</span><div id="mzVid" class="mzs-yt" style="display:none"><div id="mzYtBox"></div></div></div>'
       + '<div class="mz-now-meta"><span class="mz-now-label" id="mzNowLabel">Sedang diputar</span><b id="mzNowTitle">Belum ada lirik</b><small id="mzNowSub">Cari lagu untuk mulai mendengarkan</small>'
@@ -127,6 +128,7 @@
       + '<button type="button" id="mzNextBig" aria-label="Berikutnya" title="Lagu berikutnya">' + IN + '</button>'
       + '<button type="button" id="mzRepeat" aria-label="Ulangi" title="Ulangi">' + IRP + '</button>'
       + '</div>'
+      + '</div><div class="mzs-browse">'
       + '<div class="mzs-tabs"><button type="button" class="on" data-mt="cari">Cari</button><button type="button" data-mt="yt">Tempel Link</button></div>'
       + '<div class="mz-scroll">'
       + '<div id="mz-cari">'
@@ -141,7 +143,7 @@
       + '<div class="mz-lyrics" id="mLyrics" hidden><div class="mz-lyrics-head"><span class="mz-lyrics-label">Lirik</span><b id="mLyricsTitle"></b></div><div class="mz-lyrics-body" id="mLyricsBody">Memuat lirik...</div></div></div>'
       + '<div id="mz-yt" class="mz-offp"><div class="mzs-row"><input id="mzYl" type="url" placeholder="Tempel link YouTube..." autocomplete="off" aria-label="Link YouTube"><button type="button" class="mzs-btn" id="mzYgo">Putar</button></div>'
       + '<p class="mzs-hint" id="mzYstat"></p></div>'
-      + '</div></div>';
+      + '</div></div></div></div>';
     document.body.appendChild(sheet);
 
     $('mzFav').innerHTML = HEART;

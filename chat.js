@@ -1,6 +1,6 @@
 (() => {
   const $ = id => document.getElementById(id);
-  const root = $('gc'), list = $('gc-list'), input = $('gc-input'), act = $('gc-action'), status = $('gc-status');
+  const root = $('gc'), list = $('gc-list'), thread = $('gc-thread'), input = $('gc-input'), act = $('gc-action'), status = $('gc-status');
   const palette = ['#ff7b7b', '#c792ea', '#4dd0e1', '#ffd166', '#7bd88f', '#ff9f68', '#6fa8ff'];
   const bgs = ['#7c3aed', '#0f766e', '#be185d', '#b45309', '#1d4ed8', '#15803d'];
   const IC = {
@@ -10,12 +10,14 @@
     moon: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',
     sun: '<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/>',
     eye: '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',
-    eraser: '<path d="M7 21h13"/><path d="M5.5 13.5l8-8a2 2 0 0 1 2.8 0l2.2 2.2a2 2 0 0 1 0 2.8L11 18H8l-2.5-2.5a2 2 0 0 1 0-2z"/>',
     smile: '<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/>',
     mic: '<path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v4"/>',
     send: '<path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/>',
+    stop: '<rect x="6" y="6" width="12" height="12" rx="2"/>',
     plus: '<path d="M12 5v14M5 12h14"/>',
-    bars: '<path d="M6 20V10M12 20V4M18 20v-6"/>'
+    bars: '<path d="M6 20V10M12 20V4M18 20v-6"/>',
+    more: '<path d="M5 12h.01M12 12h.01M19 12h.01"/>',
+    chat: '<path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 8.6 8.6 0 0 1-4-1L3 20l1-5.5a8.5 8.5 0 1 1 17-3z"/>'
   };
   const ic = (k, s = 22) => '<svg viewBox="0 0 24 24" width="' + s + '" height="' + s + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + IC[k] + '</svg>';
   const ls = {
@@ -42,6 +44,16 @@
     if (m < 60) return m + ' mnt lalu';
     return Math.floor(m / 60) + ' jam lalu';
   }
+  function clock(ts) {
+    if (!ts) return '';
+    const d = new Date(ts), now = new Date();
+    if (d.toDateString() === now.toDateString()) return d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+    if (now - d < 604800000) return d.toLocaleDateString('id-ID', { weekday: 'short' });
+    return d.toLocaleDateString('id-ID', { day: '2-digit', month: '2-digit' });
+  }
+  function fullTime(ts) {
+    return new Date(ts).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+  }
   function avatarEl(name, avatar, size) {
     const av = el('div', 'gc-av');
     av.style.cssText = 'width:' + size + 'px;height:' + size + 'px;font-size:' + Math.round(size * 0.42) + 'px;background:' + colorFor(name);
@@ -51,6 +63,12 @@
       img.onerror = () => { img.remove(); av.textContent = ini(name); };
       av.appendChild(img);
     } else av.textContent = ini(name);
+    return av;
+  }
+  function groupAvatar(size) {
+    const av = el('div', 'gc-av gc-av-group');
+    av.style.cssText = 'width:' + size + 'px;height:' + size + 'px';
+    av.innerHTML = ic('users', Math.round(size * 0.46));
     return av;
   }
 
@@ -93,18 +111,24 @@
     const n = String(name || '').trim().slice(0, 20);
     if (n) ls.set('chat_name', n);
   }
+  function showNameBar() {
+    $('gc-profilebar').hidden = false;
+    status.textContent = 'Isi nama dulu buat chat.';
+    const inp = $('gc-nameinput');
+    if (!inp.value) inp.value = profile().name || '';
+    inp.focus();
+  }
+  function hideNameBar() { $('gc-profilebar').hidden = true; }
   function ensureProfile() {
     const p = profile();
-    if (!p.name) {
-      const n = (prompt('Nama buat chat:') || '').trim().slice(0, 20);
-      if (!n) return null;
-      p.name = n; // hanya disimpan setelah server menerima (lihat post())
-    }
+    if (!p.name) { showNameBar(); return null; }
+    hideNameBar();
     return p;
   }
 
-  let data = { messages: [], stories: [], notes: [], online: 1 };
-  let msgSig = null, storySig = null, noteSig = null;
+  let data = { messages: [], stories: [], notes: [], online: 1, dms: [], members: [], dm: null };
+  let active = null, pane = 'chat', find = '';
+  let msgSig = null, storySig = null, noteSig = null, listSig = null;
   let replyTo = null, loadedOnce = false, force = true, storyTimer = null;
   let bellOn = ls.get('chat_bell') !== '0';
   let clearTs = parseInt(ls.get('chat_clear'), 10) || 0;
@@ -112,9 +136,11 @@
   let isOwner = false, banned = false, bans = [], lastTs = 0, sending = false;
 
   $('gc-users').innerHTML = ic('users');
+  $('gc-back').innerHTML = ic('back');
+  $('gc-cmenu').innerHTML = ic('more');
   $('gc-eye').innerHTML = ic('eye');
-  $('gc-eraser').innerHTML = ic('eraser');
   $('gc-sticker').innerHTML = ic('smile');
+  $('gc-peer').appendChild(groupAvatar(38));
   function syncBell() { $('gc-bell').innerHTML = ic('bell') + (bellOn ? '<i class="gc-bdot"></i>' : ''); }
   function syncTheme() { $('gc-theme').innerHTML = ic(root.classList.contains('light') ? 'sun' : 'moon'); }
   function setLight(on) {
@@ -126,15 +152,17 @@
     const p = profile();
     const box = $('gc-me');
     box.textContent = '';
-    box.appendChild(avatarEl(p.name || '?', p.avatar, 38));
+    box.appendChild(avatarEl(p.name || '?', p.avatar, 32));
   }
   function syncAct() {
-    if (recording) { act.classList.add('rec'); act.innerHTML = ic('send'); return; }
+    if (recording) { act.classList.add('rec'); act.innerHTML = ic('stop'); return; }
     act.classList.remove('rec');
     act.innerHTML = input.value.trim() ? ic('send') : ic('mic');
   }
-  setLight(ls.get('chat_light') === '1');
-  if (ls.get('chat_hidetop') === '1') $('gc-top').style.display = 'none';
+  if (ls.get('chat_light') === '1') setLight(true);
+  else if (ls.get('chat_light') === '0') setLight(false);
+  else syncTheme();
+  if (ls.get('chat_hidetop') === '1') $('gc-top').hidden = true;
   syncBell(); renderMe(); syncAct();
 
   function initAudio() {
@@ -171,17 +199,8 @@
   document.addEventListener('click', initAudio, { once: true });
   document.addEventListener('keydown', initAudio, { once: true });
 
-  let authPrompted = false;
   async function needLogin() {
-    status.textContent = 'Sesi berakhir. Silakan masuk lagi.';
-    if (authPrompted) return;
-    authPrompted = true;
-    if (confirm('Sesi berakhir. Masuk lagi sekarang?')) {
-      try {
-        if (window.firebase && firebase.apps && firebase.apps.length) await firebase.auth().signOut();
-      } catch {}
-      location.href = '/';
-    }
+    status.textContent = 'Sesi berakhir. Muat ulang lalu masuk lagi.';
   }
   async function post(body) {
     try {
@@ -197,8 +216,122 @@
       return d;
     } catch { status.textContent = 'Koneksi bermasalah.'; return false; }
   }
-  // === akhir bagian 2 ===
 
+  // === Navigasi: daftar chat, story, dan percakapan ========================
+  function setPane(p) {
+    pane = p;
+    root.dataset.pane = p;
+    $('gc-pane-chat').hidden = p !== 'chat';
+    $('gc-pane-story').hidden = p !== 'story';
+    document.querySelectorAll('#gc-tabs button').forEach(b => {
+      const on = b.dataset.gt === p;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    if (p === 'story') { renderStories(); renderNotes(); }
+  }
+  function renderConvHead() {
+    const dm = !!active;
+    $('gc-cname').textContent = dm ? ((data.dm && data.dm.name) || active) : 'Chat Global';
+    $('gc-csub').textContent = dm ? 'Chat pribadi' : data.online + ' orang online';
+    const peer = $('gc-peer');
+    peer.textContent = '';
+    peer.appendChild(dm ? avatarEl((data.dm && data.dm.name) || active, data.dm && data.dm.avatar, 38) : groupAvatar(38));
+  }
+  function openChat(name) {
+    const next = name || null;
+    if (next !== active) data.dm = null;
+    active = next;
+    root.dataset.view = 'conv';
+    $('gc-conv').hidden = false;
+    $('gc-pane-chat').hidden = true;
+    $('gc-pane-story').hidden = true;
+    $('gc-tabs').hidden = true;
+    clearReply(); hideEmoji(); hideNameBar();
+    status.textContent = '';
+    force = true;
+    msgSig = null;
+    renderConvHead();
+    thread.textContent = '';
+    renderThread();
+    load();
+  }
+  function closeChat() {
+    if (recording) cancelRec();
+    active = null;
+    data.dm = null;
+    root.dataset.view = 'list';
+    $('gc-conv').hidden = true;
+    $('gc-tabs').hidden = false;
+    clearReply(); hideEmoji(); hideNameBar();
+    setPane(pane);
+    renderChatList();
+    load();
+  }
+  $('gc-tabs').addEventListener('click', e => {
+    const b = e.target.closest('button[data-gt]');
+    if (b) setPane(b.dataset.gt);
+  });
+  $('gc-back').addEventListener('click', closeChat);
+  $('gc-cmenu').addEventListener('click', openConvMenu);
+  $('gc-find').addEventListener('input', e => { find = e.target.value; renderChatList(); });
+  $('gc-eye').addEventListener('click', () => {
+    const top = $('gc-top');
+    top.hidden = !top.hidden;
+    ls.set('chat_hidetop', top.hidden ? '1' : '0');
+  });
+
+  // === Daftar chat =========================================================
+  const previewOf = (m, dm) => {
+    if (!m) return '';
+    const body = m.aud ? 'Pesan suara' : (m.text || '');
+    if (dm) return (m.mine ? 'Kamu: ' : '') + body;
+    return (m.mine ? 'Kamu: ' : (m.name ? m.name + ': ' : '')) + body;
+  };
+  function chatRow(o) {
+    const row = el('button', 'gc-chat');
+    row.type = 'button';
+    row.appendChild(o.group ? groupAvatar(46) : avatarEl(o.name, o.avatar, 46));
+    const body = el('div', 'gc-chat-body');
+    const top = el('div', 'gc-chat-top');
+    top.append(el('b', 'gc-chat-name', o.name), el('span', 'gc-chat-time', o.ts ? clock(o.ts) : ''));
+    const bot = el('div', 'gc-chat-bot');
+    bot.appendChild(el('span', 'gc-chat-prev', o.preview || 'Belum ada pesan'));
+    if (o.badge) bot.appendChild(el('span', 'gc-chat-badge', o.badge));
+    body.append(top, bot);
+    row.appendChild(body);
+    row.addEventListener('click', () => openChat(o.group ? null : o.name));
+    return row;
+  }
+  function renderChatList() {
+    const q = find.trim().toLowerCase();
+    const hit = (s) => !q || String(s).toLowerCase().includes(q);
+    list.textContent = '';
+    const last = data.messages[data.messages.length - 1];
+    const chats = [{ group: true, name: 'Chat Global', preview: previewOf(last, false) || 'Ruang obrolan semua orang', ts: last ? last.ts : 0, badge: data.online + ' online' }];
+    (data.dms || []).forEach(d => {
+      chats.push({ group: false, name: d.name, avatar: d.avatar, preview: previewOf(d.last, true) || 'Chat pribadi', ts: d.ts });
+    });
+    const shown = chats.filter(c => hit(c.name) || hit(c.preview));
+    const dmNames = new Set((data.dms || []).map(d => String(d.name).toLowerCase()));
+    const contacts = (data.members || []).filter(m => !dmNames.has(String(m.name).toLowerCase()) && hit(m.name));
+    if (!shown.length && !contacts.length) {
+      const empty = el('div', 'gc-empty');
+      empty.append(el('b', '', 'Tidak ketemu'), el('span', '', q ? 'Coba nama lain.' : 'Belum ada chat.'));
+      list.appendChild(empty);
+      return;
+    }
+    shown.forEach(c => list.appendChild(chatRow(c)));
+    if (contacts.length) {
+      list.appendChild(el('div', 'gc-sec', 'Kontak'));
+      contacts.forEach(m => {
+        const row = chatRow({ group: false, name: m.name, avatar: m.avatar, preview: 'Mulai chat pribadi', ts: 0 });
+        list.appendChild(row);
+      });
+    }
+  }
+
+  // === Cerita & catatan ====================================================
   function openStory(s) {
     const ov = $('gc-overlay');
     ov.textContent = '';
@@ -222,29 +355,26 @@
     if (!$('gc-sheet-css')) {
       const st = document.createElement('style');
       st.id = 'gc-sheet-css';
-      st.textContent = '#gc-sheet textarea::placeholder{color:rgba(255,255,255,.7)}#gc-sheet button{font:inherit;cursor:pointer}';
+      st.textContent = '#gc-sheet textarea::placeholder{color:var(--ui-text-3)}#gc-sheet button{font:inherit;cursor:pointer}';
       document.head.appendChild(st);
     }
     const p0 = profile();
-    const light = root.classList.contains('light');
-    const C = light
-      ? { bg: '#ffffff', fg: '#111b21', mu: '#667781', ln: '#d9dee1', fi: '#f0f2f5' }
-      : { bg: '#1f2c33', fg: '#e9edef', mu: '#8696a0', ln: '#2f3f47', fi: '#2a3942' };
+    const C = sheetColors();
     let bg = Math.floor(Math.random() * bgs.length);
 
     const wrap = el('div');
     wrap.id = 'gc-sheet';
-    wrap.style.cssText = 'position:fixed;left:0;right:0;top:0;bottom:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55);overscroll-behavior:contain';
+    wrap.style.cssText = 'position:fixed;left:0;right:0;top:0;bottom:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:var(--ui-overlay);overscroll-behavior:contain';
     const panel = el('div');
-    panel.style.cssText = 'width:100%;max-width:520px;box-sizing:border-box;background:' + C.bg + ';color:' + C.fg + ';border-radius:18px 18px 0 0;padding:16px;max-height:90vh;overflow-y:auto;display:flex;flex-direction:column;gap:12px';
+    panel.style.cssText = 'width:100%;max-width:520px;box-sizing:border-box;background:' + C.bg + ';color:' + C.fg + ';border:2px solid var(--ui-text);border-radius:0;box-shadow:8px 8px 0 var(--ui-accent);padding:16px;max-height:90vh;overflow-y:auto;display:flex;flex-direction:column;gap:12px';
 
     const head = el('div');
-    head.style.cssText = 'display:flex;justify-content:space-between;align-items:center';
+    head.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:10px';
     const title = el('b', '', o.title);
-    title.style.fontSize = '1.05rem';
+    title.style.cssText = 'font:400 24px var(--ui-display);letter-spacing:.01em';
     const x = el('button', '', 'Tutup');
     x.type = 'button';
-    x.style.cssText = 'background:none;border:none;color:' + C.mu + ';font-weight:700';
+    x.style.cssText = 'background:none;border:0;color:' + C.mu + ';font:600 9px var(--ui-mono);letter-spacing:.1em;text-transform:uppercase';
     head.append(title, x);
     panel.appendChild(head);
 
@@ -254,7 +384,7 @@
       nameIn.type = 'text';
       nameIn.maxLength = 20;
       nameIn.placeholder = 'Nama kamu (maks 20 huruf)';
-      nameIn.style.cssText = 'padding:12px;border-radius:12px;border:1px solid ' + C.ln + ';background:' + C.fi + ';color:' + C.fg + ';font:inherit';
+      nameIn.style.cssText = 'padding:11px 12px;border:2px solid ' + C.ln + ';border-radius:0;background:' + C.fi + ';color:' + C.fg + ';font:inherit;outline:0';
       panel.appendChild(nameIn);
     }
 
@@ -266,17 +396,17 @@
     let box = ta;
     if (o.colors) {
       box = el('div');
-      box.style.cssText = 'border-radius:16px;padding:18px;min-height:130px;display:flex;align-items:center;justify-content:center;transition:background .2s';
-      ta.style.cssText = 'width:100%;box-sizing:border-box;background:transparent;border:none;outline:none;resize:none;color:#fff;text-align:center;font:inherit;font-size:1.25rem;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.35)';
+      box.style.cssText = 'border:2px solid var(--ui-text);padding:18px;min-height:130px;display:flex;align-items:center;justify-content:center;transition:background .2s';
+      ta.style.cssText = 'width:100%;box-sizing:border-box;background:transparent;border:0;outline:0;resize:none;color:#fff;text-align:center;font:inherit;font-size:1.25rem;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.35)';
       box.appendChild(ta);
       box.style.background = bgs[bg];
     } else {
-      ta.style.cssText = 'width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid ' + C.ln + ';background:' + C.fi + ';color:' + C.fg + ';font:inherit;resize:none;outline:none';
+      ta.style.cssText = 'width:100%;box-sizing:border-box;padding:11px 12px;border:2px solid ' + C.ln + ';border-radius:0;background:' + C.fi + ';color:' + C.fg + ';font:inherit;resize:none;outline:0';
     }
     panel.appendChild(box);
 
     const cnt = el('div', '', ta.value.length + '/' + o.max);
-    cnt.style.cssText = 'text-align:right;font-size:.78rem;color:' + C.mu;
+    cnt.style.cssText = 'text-align:right;font:600 8.5px var(--ui-mono);letter-spacing:.08em;color:' + C.mu;
     ta.addEventListener('input', () => { cnt.textContent = ta.value.length + '/' + o.max; });
     panel.appendChild(cnt);
 
@@ -289,7 +419,7 @@
         const d = el('button');
         d.type = 'button';
         d.setAttribute('aria-label', 'Warna ' + (i + 1));
-        d.style.cssText = 'width:32px;height:32px;border-radius:50%;border:3px solid transparent;background:' + c;
+        d.style.cssText = 'width:32px;height:32px;border:3px solid transparent;background:' + c + ';border-radius:0';
         d.addEventListener('click', () => { bg = i; box.style.background = c; mark(); });
         row.appendChild(d);
         dots.push(d);
@@ -298,15 +428,21 @@
       panel.appendChild(row);
     }
 
+    if (o.hint) {
+      const note = el('div', '', o.hint);
+      note.style.cssText = 'font:600 8.5px var(--ui-mono);letter-spacing:.06em;text-transform:uppercase;color:' + C.mu;
+      panel.appendChild(note);
+    }
+
     const hint = el('div');
-    hint.style.cssText = 'min-height:1.2em;font-size:.82rem;color:#ef4444';
+    hint.style.cssText = 'min-height:1.2em;font-size:.82rem;color:var(--ui-negative)';
     panel.appendChild(hint);
 
     const acts = el('div');
     acts.style.cssText = 'display:flex;gap:10px';
     const go = el('button', '', o.cta);
     go.type = 'button';
-    go.style.cssText = 'flex:1;padding:13px;border-radius:12px;border:none;background:#25d366;color:#052e16;font-weight:800';
+    go.style.cssText = 'flex:1;padding:12px;border:2px solid var(--ui-accent);background:var(--ui-accent);color:var(--ui-on-accent);font:600 9px var(--ui-mono);letter-spacing:.12em;text-transform:uppercase';
 
     let busy = false;
     const close = () => { wrap.remove(); };
@@ -326,15 +462,15 @@
       busy = false;
       go.disabled = false;
       if (res) {
-        if (!p0.name) saveName(res.name || name);
-        close(); renderMe();
+        if (!p0.name) { saveName(res.name || name); renderMe(); }
+        close();
       } else hint.textContent = status.textContent || 'Gagal, coba lagi.';
     };
 
     if (o.removable) {
       const rm = el('button', '', 'Hapus');
       rm.type = 'button';
-      rm.style.cssText = 'padding:13px 18px;border-radius:12px;border:1px solid ' + C.ln + ';background:none;color:#ef4444;font-weight:800';
+      rm.style.cssText = 'padding:12px 18px;border:2px solid var(--ui-border);background:none;color:var(--ui-negative);font:600 9px var(--ui-mono);letter-spacing:.1em;text-transform:uppercase';
       rm.addEventListener('click', () => submit(true));
       acts.appendChild(rm);
     }
@@ -357,9 +493,10 @@
     openComposer({
       title: 'Story baru', cta: 'Kirim story', max: 140, colors: true,
       placeholder: 'Apa yang lagi kamu pikirin?',
+      hint: 'Story tampil di tab Story, bukan di daftar chat.',
       send: async (name, avatar, text, bg) => {
         const d = await post({ type: 'story', name, avatar, text, bg });
-        if (d) { storySig = null; load(); }
+        if (d) { storySig = null; setPane('story'); load(); }
         return d;
       }
     });
@@ -423,8 +560,8 @@
     box.appendChild(noteItem(me.name || 'Kamu', me.avatar, mine, true));
     data.notes.filter(n => !n.mine).forEach(n => box.appendChild(noteItem(n.name, n.avatar, n, false)));
   }
-  // === akhir bagian 3 ===
 
+  // === Lembar menu & profil ================================================
   async function authHeaders() {
     try {
       if (window.firebase && firebase.apps && firebase.apps.length) {
@@ -443,9 +580,11 @@
     status.textContent = v ? 'Akunmu diblokir dari chat oleh admin.' : '';
   }
   function sheetColors() {
-    return root.classList.contains('light')
-      ? { bg: '#ffffff', fg: '#111b21', mu: '#667781', ln: '#d9dee1', fi: '#f0f2f5' }
-      : { bg: '#1f2c33', fg: '#e9edef', mu: '#8696a0', ln: '#2f3f47', fi: '#2a3942' };
+    return {
+      bg: 'var(--ui-surface)', fg: 'var(--ui-text)', mu: 'var(--ui-text-3)',
+      ln: 'var(--ui-border)', fi: 'var(--ui-raised)',
+      ac: 'var(--ui-accent)', on: 'var(--ui-on-accent)'
+    };
   }
   function openSheet(title) {
     const old = $('gc-sheet2');
@@ -453,21 +592,22 @@
     const C = sheetColors();
     const wrap = el('div');
     wrap.id = 'gc-sheet2';
-    wrap.style.cssText = 'position:fixed;left:0;right:0;top:0;bottom:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55);overscroll-behavior:contain';
+    wrap.style.cssText = 'position:fixed;left:0;right:0;top:0;bottom:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:var(--ui-overlay);overscroll-behavior:contain';
     const panel = el('div');
-    panel.style.cssText = 'width:100%;max-width:520px;box-sizing:border-box;background:' + C.bg + ';color:' + C.fg + ';border-radius:18px 18px 0 0;padding:16px;max-height:85vh;overflow-y:auto;display:flex;flex-direction:column;gap:10px';
+    panel.style.cssText = 'width:100%;max-width:520px;box-sizing:border-box;background:' + C.bg + ';color:' + C.fg + ';border:2px solid var(--ui-text);border-radius:0;box-shadow:8px 8px 0 var(--ui-accent);padding:16px;max-height:88vh;overflow-y:auto;display:flex;flex-direction:column;gap:10px';
     const head = el('div');
-    head.style.cssText = 'display:flex;justify-content:space-between;align-items:center';
+    head.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:10px';
     const t = el('b', '', title);
-    t.style.fontSize = '1.05rem';
+    t.style.cssText = 'font:400 24px var(--ui-display);letter-spacing:.01em';
     const x = el('button', '', 'Tutup');
     x.type = 'button';
-    x.style.cssText = 'background:none;border:none;color:' + C.mu + ';font:inherit;font-weight:700;cursor:pointer';
+    x.style.cssText = 'background:none;border:0;color:' + C.mu + ';font:600 9px var(--ui-mono);letter-spacing:.1em;text-transform:uppercase;cursor:pointer';
     head.append(t, x);
     panel.appendChild(head);
     const close = () => wrap.remove();
     x.addEventListener('click', close);
     wrap.addEventListener('click', e => { if (e.target === wrap) close(); });
+    wrap.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
     wrap.appendChild(panel);
     document.body.appendChild(wrap);
     return { panel, close, C };
@@ -475,7 +615,7 @@
   function menuBtn(C, label, color, fn, armedLabel) {
     const b = el('button', '', label);
     b.type = 'button';
-    b.style.cssText = 'padding:13px;border-radius:12px;border:1px solid ' + C.ln + ';background:' + C.fi + ';color:' + color + ';font:inherit;font-weight:800;text-align:center;cursor:pointer';
+    b.style.cssText = 'padding:12px;border:2px solid ' + C.ln + ';background:' + C.fi + ';color:' + color + ';font:600 9px var(--ui-mono);letter-spacing:.08em;text-transform:uppercase;text-align:center;cursor:pointer';
     let armed = false;
     b.addEventListener('click', () => {
       if (armedLabel && !armed) { armed = true; b.textContent = armedLabel; b.style.borderColor = color; return; }
@@ -483,58 +623,94 @@
     });
     return b;
   }
-  function openMsgMenu(m) {
-    const mine = !!m.mine;
-    const canDel = mine || isOwner;
-    const canBan = isOwner && !mine;
-    const sh = openSheet(m.name);
-    const prev = el('div', '', (m.text || '🎤 Pesan suara').slice(0, 100));
-    prev.style.cssText = 'color:' + sh.C.mu + ';font-size:.9rem;overflow-wrap:anywhere';
-    sh.panel.appendChild(prev);
-    sh.panel.appendChild(menuBtn(sh.C, 'Balas', sh.C.fg, () => { sh.close(); setReply(m); }));
-    if (canDel) {
-      sh.panel.appendChild(menuBtn(sh.C, 'Hapus untuk semua', '#ef4444', async () => {
-        sh.close();
-        if (await post({ type: 'delete', id: m.id })) { msgSig = null; await load(); }
-      }, 'Ketuk lagi untuk menghapus'));
-    }
-    if (canBan) {
-      sh.panel.appendChild(menuBtn(sh.C, 'Ban pengguna', '#ef4444', async () => {
-        sh.close();
-        if (await post({ type: 'ban', id: m.id })) {
-          await load();
-          status.textContent = m.name + ' diblokir dari chat.';
-        }
-      }, 'Ketuk lagi untuk mem-ban ' + m.name));
-    }
+  function openProfile() {
+    const sh = openSheet('Profil');
+    const p = profile();
+    const row = el('div');
+    row.style.cssText = 'display:flex;align-items:center;gap:12px';
+    row.appendChild(avatarEl(p.name || '?', p.avatar, 56));
+    const info = el('div');
+    info.style.cssText = 'min-width:0';
+    info.append(el('b', '', p.name || 'Belum ada nama'), el('div', '', p.avatar ? 'Foto dari tautan' : 'Pakai inisial'));
+    info.lastChild.style.cssText = 'font:600 8.5px var(--ui-mono);letter-spacing:.08em;text-transform:uppercase;color:' + sh.C.mu;
+    row.appendChild(info);
+    sh.panel.appendChild(row);
+
+    const nameIn = el('input');
+    nameIn.type = 'text'; nameIn.maxLength = 20; nameIn.value = p.name || '';
+    nameIn.placeholder = 'Nama (maks 20 huruf)';
+    nameIn.style.cssText = 'padding:11px 12px;border:2px solid ' + sh.C.ln + ';background:' + sh.C.fi + ';color:' + sh.C.fg + ';font:inherit;outline:0';
+    sh.panel.appendChild(nameIn);
+
+    const avIn = el('input');
+    avIn.type = 'url'; avIn.value = p.avatar || '';
+    avIn.placeholder = 'Link foto https://... (opsional)';
+    avIn.style.cssText = 'padding:11px 12px;border:2px solid ' + sh.C.ln + ';background:' + sh.C.fi + ';color:' + sh.C.fg + ';font:inherit;outline:0';
+    sh.panel.appendChild(avIn);
+
+    const hint = el('div');
+    hint.style.cssText = 'min-height:1.1em;font:600 9px var(--ui-mono);color:var(--ui-negative)';
+    sh.panel.appendChild(hint);
+
+    const save = el('button', '', 'Simpan profil');
+    save.type = 'button';
+    save.style.cssText = 'padding:12px;border:2px solid ' + sh.C.ac + ';background:' + sh.C.ac + ';color:' + sh.C.on + ';font:600 9px var(--ui-mono);letter-spacing:.12em;text-transform:uppercase;cursor:pointer';
+    save.addEventListener('click', () => {
+      const n = nameIn.value.trim().slice(0, 20);
+      const a = avIn.value.trim();
+      if (!n) { hint.textContent = 'Nama tidak boleh kosong.'; nameIn.focus(); return; }
+      if (a && !HTTPS_IMG.test(a)) { hint.textContent = 'Link foto harus diawali https://'; return; }
+      ls.set('chat_name', n);
+      if (a) ls.set('chat_avatar', a); else ls.del('chat_avatar');
+      storySig = null; noteSig = null; msgSig = null;
+      renderMe(); sh.close(); load();
+    });
+    sh.panel.appendChild(save);
   }
   function openMembers() {
-    const sh = openSheet('Anggota');
-    const names = [...new Set(data.messages.map(m => m.name).concat(data.stories.map(s => s.name), data.notes.map(n => n.name)))];
+    const sh = openSheet('Kontak');
     const lab = text => {
       const d = el('div', '', text);
-      d.style.cssText = 'color:' + sh.C.mu + ';font-size:.8rem;font-weight:700;margin-top:4px';
+      d.style.cssText = 'margin:4px 0 0;font:600 8px var(--ui-mono);letter-spacing:.14em;text-transform:uppercase;color:' + sh.C.mu;
       return d;
     };
     const row = text => {
       const r = el('div', '', text);
-      r.style.cssText = 'padding:10px 12px;border-radius:10px;background:' + sh.C.fi + ';overflow-wrap:anywhere';
+      r.style.cssText = 'padding:10px 12px;border:1px solid ' + sh.C.ln + ';background:' + sh.C.fi + ';overflow-wrap:anywhere';
       return r;
     };
-    sh.panel.appendChild(lab('Aktif (' + names.length + ')'));
-    if (!names.length) sh.panel.appendChild(row('-'));
-    names.forEach(n => sh.panel.appendChild(row(n)));
+    let members = (data.members || []).slice();
+    if (!members.length) {
+      const names = [...new Set(data.messages.map(m => m.name).concat(data.stories.map(s => s.name), data.notes.map(n => n.name)))];
+      members = names.filter(n => n && n !== profile().name).map(name => ({ name, avatar: '' }));
+    }
+    sh.panel.appendChild(lab('Mulai chat pribadi (' + members.length + ')'));
+    if (!members.length) sh.panel.appendChild(row('Belum ada anggota lain.'));
+    members.forEach(m => {
+      const b = el('button');
+      b.type = 'button';
+      b.style.cssText = 'display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border:1px solid ' + sh.C.ln + ';background:' + sh.C.fi + ';color:' + sh.C.fg + ';text-align:left;font:inherit;cursor:pointer';
+      b.append(avatarEl(m.name, m.avatar, 38));
+      const txt = el('div');
+      txt.style.cssText = 'min-width:0;flex:1';
+      txt.append(el('b', '', m.name), el('div', '', 'Chat pribadi'));
+      txt.lastChild.style.cssText = 'font:600 8px var(--ui-mono);letter-spacing:.08em;text-transform:uppercase;color:' + sh.C.mu;
+      b.appendChild(txt);
+      b.appendChild(el('span', '', '→'));
+      b.addEventListener('click', () => { sh.close(); openChat(m.name); });
+      sh.panel.appendChild(b);
+    });
     if (isOwner) {
       sh.panel.appendChild(lab('Diblokir (' + bans.length + ')'));
       if (!bans.length) sh.panel.appendChild(row('Tidak ada.'));
       bans.forEach(bn => {
         const r = el('div');
-        r.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:10px;background:' + sh.C.fi;
+        r.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border:1px solid ' + sh.C.ln + ';background:' + sh.C.fi;
         const nm = el('span', '', bn.name || '(tanpa nama)');
         nm.style.overflowWrap = 'anywhere';
         const un = el('button', '', 'Cabut');
         un.type = 'button';
-        un.style.cssText = 'padding:8px 14px;border-radius:10px;border:1px solid ' + sh.C.ln + ';background:none;color:#22c55e;font:inherit;font-weight:800;cursor:pointer';
+        un.style.cssText = 'padding:7px 12px;border:1px solid ' + sh.C.ln + ';background:none;color:var(--ui-positive);font:600 8px var(--ui-mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer';
         un.addEventListener('click', async () => {
           un.disabled = true;
           if (await post({ type: 'unban', banId: bn.id })) { await load(); sh.close(); openMembers(); }
@@ -545,12 +721,58 @@
       });
     }
   }
+  function toggleClear(sh) {
+    sh.close();
+    if (clearTs) {
+      clearTs = 0; ls.del('chat_clear');
+      status.textContent = 'Semua pesan ditampilkan lagi.';
+    } else {
+      clearTs = Date.now(); ls.set('chat_clear', String(clearTs));
+      status.textContent = 'Tampilan chat dibersihkan (hanya di perangkat ini).';
+    }
+    msgSig = null; force = true; load();
+  }
+  function openConvMenu() {
+    const sh = openSheet(active || 'Chat Global');
+    sh.panel.appendChild(menuBtn(sh.C, 'Profil saya', sh.C.fg, () => { sh.close(); openProfile(); }));
+    sh.panel.appendChild(menuBtn(sh.C, 'Kontak', sh.C.fg, () => { sh.close(); openMembers(); }));
+    if (active) sh.panel.appendChild(menuBtn(sh.C, 'Buka Chat Global', sh.C.fg, () => { sh.close(); openChat(null); }));
+    sh.panel.appendChild(menuBtn(sh.C, clearTs ? 'Tampilkan lagi pesan' : 'Bersihkan tampilan', clearTs ? sh.C.fg : 'var(--ui-negative)', () => toggleClear(sh)));
+  }
+  function openMsgMenu(m) {
+    const mine = !!m.mine;
+    const canDel = mine || (!active && isOwner);
+    const canBan = !active && isOwner && !mine;
+    const sh = openSheet(active || m.name || 'Pesan');
+    const prev = el('div', '', (m.text || '🎤 Pesan suara').slice(0, 100));
+    prev.style.cssText = 'color:' + sh.C.mu + ';font-size:.9rem;overflow-wrap:anywhere';
+    sh.panel.appendChild(prev);
+    sh.panel.appendChild(menuBtn(sh.C, 'Balas', sh.C.fg, () => { sh.close(); setReply(m); }));
+    if (canDel) {
+      sh.panel.appendChild(menuBtn(sh.C, 'Hapus untuk semua', 'var(--ui-negative)', async () => {
+        sh.close();
+        const body = { type: 'delete', id: m.id };
+        if (active) body.dm = active;
+        if (await post(body)) { msgSig = null; await load(); }
+      }, 'Ketuk lagi untuk menghapus'));
+    }
+    if (canBan) {
+      sh.panel.appendChild(menuBtn(sh.C, 'Ban pengguna', 'var(--ui-negative)', async () => {
+        sh.close();
+        if (await post({ type: 'ban', id: m.id })) {
+          await load();
+          status.textContent = m.name + ' diblokir dari chat.';
+        }
+      }, 'Ketuk lagi untuk mem-ban ' + m.name));
+    }
+  }
   try {
     if (window.firebase && firebase.apps && firebase.apps.length) {
       firebase.auth().onAuthStateChanged(() => { msgSig = null; load(); });
     }
   } catch {}
 
+  // === Balasan & daftar pesan ==============================================
   function setReply(m) {
     replyTo = { id: m.id, name: m.name, text: (m.text || '🎤 Pesan suara').slice(0, 80) };
     $('gc-rname').textContent = m.name;
@@ -561,16 +783,19 @@
   function clearReply() { replyTo = null; $('gc-replybar').classList.remove('on'); }
   $('gc-rx').addEventListener('click', clearReply);
 
-  function renderMessages() {
-    const msgs = data.messages.filter(m => m.ts > clearTs);
-    const near = list.scrollHeight - list.scrollTop - list.clientHeight < 100;
-    list.textContent = '';
+  function renderThread() {
+    const src = active ? ((data.dm && data.dm.messages) || []) : data.messages;
+    const msgs = src.filter(m => m.ts > clearTs);
+    const near = thread.scrollHeight - thread.scrollTop - thread.clientHeight < 100;
+    thread.textContent = '';
     if (!msgs.length) {
       const empty = el('div', 'gc-empty');
       const mark = el('div', 'gc-empty-mark');
       mark.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 10-3.3 6.4L21 20l-1.2-3.4A8 8 0 0021 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg>';
-      empty.append(mark, el('b', '', 'Belum ada obrolan'), el('span', '', 'Sapa yang lain duluan, siapa tahu lagi pada online.'));
-      list.appendChild(empty);
+      empty.append(mark,
+        el('b', '', active ? 'Belum ada pesan' : 'Belum ada obrolan'),
+        el('span', '', active ? 'Mulai chat pribadi dengan ' + active + '.' : 'Buka Chat Global atau pilih kontak, lalu sapa duluan.'));
+      thread.appendChild(empty);
       return;
     }
     let day = '', prev = null;
@@ -578,15 +803,15 @@
       const d = new Date(m.ts), key = d.toDateString();
       if (key !== day) {
         day = key; prev = null;
-        list.appendChild(el('div', 'gc-day', key === new Date().toDateString() ? 'Hari ini'
+        thread.appendChild(el('div', 'gc-day', key === new Date().toDateString() ? 'Hari ini'
           : d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })));
       }
       const mine = !!m.mine;
       const first = !prev || prev.name !== m.name;
-      const row = el('div', 'gc-row' + (mine ? ' me' : '') + (first ? ' first' : ''));
-      if (!mine) row.appendChild(first ? avatarEl(m.name, m.avatar, 36) : el('div', 'gc-sp'));
+      const row = el('div', 'gc-row' + (mine ? ' me' : '') + (first ? ' first' : '') + (active ? ' dm' : ''));
+      if (!active && !mine) row.appendChild(first ? avatarEl(m.name, m.avatar, 34) : el('div', 'gc-sp'));
       const bub = el('div', 'gc-bub');
-      if (!mine && first) {
+      if (!active && !mine && first) {
         const n = el('span', 'gc-name', m.name);
         n.style.color = colorFor(m.name);
         bub.appendChild(n);
@@ -597,39 +822,54 @@
         bub.appendChild(q);
       }
       bub.append((m.aud ? voiceEl(m) : el('span', 'gc-text', m.text)),
-        el('span', 'gc-time', d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })));
+        el('span', 'gc-time', fullTime(m.ts)));
       bub.addEventListener('click', () => openMsgMenu(m));
       row.appendChild(bub);
-      list.appendChild(row);
+      thread.appendChild(row);
       prev = m;
     });
-    if (near || force) { list.scrollTop = list.scrollHeight; force = false; }
+    if (near || force) { thread.scrollTop = thread.scrollHeight; force = false; }
   }
 
   async function load() {
+    const target = active;
     try {
-      const r = await fetch('/api/chat?cid=' + encodeURIComponent(cid) + '&name=' + encodeURIComponent(profile().name || ''), { cache: 'no-store', headers: await authHeaders() });
+      let url = '/api/chat?cid=' + encodeURIComponent(cid) + '&name=' + encodeURIComponent(profile().name || '');
+      if (target) url += '&dm=' + encodeURIComponent(target);
+      const r = await fetch(url, { cache: 'no-store', headers: await authHeaders() });
       const d = await r.json().catch(() => ({}));
+      if (active !== target) return;
       if (!r.ok) { status.textContent = d.message || 'Gagal memuat chat.'; return; }
       status.textContent = '';
-      data = { messages: d.messages || [], stories: d.stories || [], notes: d.notes || [], online: d.online || 1 };
+      data.messages = d.messages || [];
+      data.stories = d.stories || [];
+      data.notes = d.notes || [];
+      data.dms = d.dms || [];
+      data.members = d.members || [];
+      data.online = d.online || 1;
+      data.dm = target ? (d.dm || null) : null;
       isOwner = !!d.isOwner; bans = d.bans || [];
       setBanned(!!d.banned);
       if (banned) status.textContent = 'Akunmu diblokir dari chat oleh admin.';
       $('gc-online').textContent = data.online + ' online';
+      if (target) renderConvHead();
 
-      const sig = data.messages.map(m => m.id).join(',') + '|' + isOwner;
+      const gsig = data.messages.map(m => m.id).join(',');
+      const dsig = target && data.dm ? data.dm.messages.map(m => m.id).join(',') : '';
+      const sig = target + '|' + gsig + '|' + dsig + '|' + isOwner;
       if (sig !== msgSig) {
         const fresh = data.messages.filter(m => m.ts > lastTs && !m.mine);
         if (loadedOnce && bellOn && fresh.length) beep();
         data.messages.forEach(m => { if (m.ts > lastTs) lastTs = m.ts; });
         msgSig = sig;
-        renderMessages();
+        renderThread();
       }
       const ss = data.stories.map(s => s.id).join(',');
       if (ss !== storySig) { storySig = ss; renderStories(); }
       const ns = JSON.stringify(data.notes);
       if (ns !== noteSig) { noteSig = ns; renderNotes(); }
+      const lsig = JSON.stringify([find, data.online, data.messages.length ? data.messages[data.messages.length - 1].id : '', data.dms, data.members]);
+      if (lsig !== listSig) { listSig = lsig; renderChatList(); }
       loadedOnce = true;
     } catch { status.textContent = 'Koneksi bermasalah.'; }
   }
@@ -644,25 +884,34 @@
     input.value = ''; syncAct();
     act.disabled = true;
     try {
-      const d = await post({ name: p.name, text, avatar: p.avatar, reply: replyTo });
+      const body = active
+        ? { type: 'dm', to: active, name: p.name, text, avatar: p.avatar, reply: replyTo }
+        : { name: p.name, text, avatar: p.avatar, reply: replyTo };
+      const d = await post(body);
       if (d) {
         saveName(d.name || p.name);
         clearReply(); force = true; msgSig = null;
-        $('gc-emoji').classList.remove('on');
-        renderMe(); await load();
+        hideEmoji(); renderMe(); await load();
       } else if (!input.value) input.value = text;
     } finally {
       sending = false; act.disabled = false; syncAct();
     }
   }
 
+  // === Rekam suara: inline, tanpa pop-up ===================================
   let mr = null, chunks = [], recStart = 0, recTick = null, recCancel = false, recStream = null;
   const fmt = n => Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0');
   function stopTracks() { if (recStream) recStream.getTracks().forEach(t => t.stop()); recStream = null; }
   function endRec() {
     clearInterval(recTick); recording = false;
     input.readOnly = false; input.placeholder = 'Tulis pesan';
+    $('gc-recbar').hidden = true;
     stopTracks(); syncAct();
+  }
+  function cancelRec() {
+    recCancel = true;
+    if (mr && mr.state !== 'inactive') mr.stop();
+    else endRec();
   }
   async function toggleVoice() {
     if (recording) { if (mr && mr.state !== 'inactive') mr.stop(); else endRec(); return; }
@@ -691,7 +940,10 @@
         if (blob.size > 280000) { status.textContent = 'Rekaman terlalu besar, coba lebih pendek.'; return; }
         const dataUrl = await new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => res(''); r.readAsDataURL(blob); });
         if (!dataUrl) { status.textContent = 'Gagal membaca rekaman.'; return; }
-        const d = await post({ name: p.name, text: '', avatar: p.avatar, reply: replyTo, audio: dataUrl, dur });
+        const body = active
+          ? { type: 'dm', to: active, name: p.name, text: '', avatar: p.avatar, reply: replyTo, audio: dataUrl, dur }
+          : { name: p.name, text: '', avatar: p.avatar, reply: replyTo, audio: dataUrl, dur };
+        const d = await post(body);
         if (d) {
           saveName(d.name || p.name);
           clearReply(); force = true; msgSig = null; await load();
@@ -702,16 +954,17 @@
     };
     recStart = Date.now(); recording = true;
     input.value = ''; input.readOnly = true; syncAct();
+    $('gc-recbar').hidden = false;
+    $('gc-rectime').textContent = '0:00';
     recTick = setInterval(() => {
       const t = Math.round((Date.now() - recStart) / 1000);
-      input.placeholder = '🔴 Merekam ' + fmt(t) + ' · ketuk di sini untuk batal';
+      $('gc-rectime').textContent = fmt(t);
       if (t >= 40 && mr.state === 'recording') mr.stop();
     }, 250);
     mr.start();
   }
-  input.addEventListener('click', () => {
-    if (recording && mr && mr.state === 'recording') { recCancel = true; mr.stop(); }
-  });
+  $('gc-reccancel').addEventListener('click', cancelRec);
+
   const audCache = new Map();
   let curAudio = null, curReset = null, curBtn = null;
   const PLAY = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>';
@@ -753,8 +1006,8 @@
     });
     return box;
   }
-  // === akhir bagian 4 ===
 
+  // === Aksi komposer =======================================================
   act.addEventListener('click', () => {
     if (recording) { toggleVoice(); return; }
     if (sending) return;
@@ -769,6 +1022,18 @@
     sendMsg();
   });
 
+  $('gc-namesave').addEventListener('click', () => {
+    const n = $('gc-nameinput').value.trim().slice(0, 20);
+    if (!n) { $('gc-nameinput').focus(); return; }
+    ls.set('chat_name', n);
+    hideNameBar(); status.textContent = '';
+    storySig = null; noteSig = null; msgSig = null;
+    renderMe(); load();
+  });
+  $('gc-nameinput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); $('gc-namesave').click(); }
+  });
+
   $('gc-theme').addEventListener('click', () => {
     const on = !root.classList.contains('light');
     setLight(on);
@@ -780,25 +1045,9 @@
     syncBell();
     if (bellOn) beep();
   });
-  $('gc-eye').addEventListener('click', () => {
-    const top = $('gc-top');
-    const hide = top.style.display !== 'none';
-    top.style.display = hide ? 'none' : '';
-    ls.set('chat_hidetop', hide ? '1' : '0');
-  });
-  // === akhir bagian 5a ===
-
-  $('gc-eraser').addEventListener('click', () => {
-    if (clearTs) {
-      if (!confirm('Tampilkan lagi semua pesan?')) return;
-      clearTs = 0; ls.del('chat_clear');
-    } else {
-      if (!confirm('Bersihkan tampilan chat? (hanya di perangkatmu, pesan tidak dihapus)')) return;
-      clearTs = Date.now(); ls.set('chat_clear', String(clearTs));
-    }
-    msgSig = null; force = true; load();
-  });
   $('gc-users').addEventListener('click', openMembers);
+  $('gc-me').addEventListener('click', openProfile);
+  $('gc-sticker').addEventListener('click', () => $('gc-emoji').classList.toggle('on'));
 
   const emo = '😀 😃 😄 😁 😆 😅 🤣 😂 🙂 🙃 😉 😊 😇 🥰 😍 🤩 😘 😗 😋 😛 😜 🤪 😝 🤑 🤗 🤭 🤫 🤔 🤐 😐 😑 😶 😏 😒 🙄 😬 😌 😔 😪 😴 😷 🤒 🤕 🤢 🤮 🥵 🥶 🥴 😵 🤯 🤠 🥳 😎 🤓 🧐 😕 😟 🙁 😮 😲 😳 🥺 😦 😨 😰 😥 😢 😭 😱 😖 😣 😞 😓 😩 😫 🥱 😤 😡 😠 🤬 😈 👿 💀 👻 👽 🤖 💩 🙈 🙉 🙊 👍 👎 👌 ✌️ 🤞 🤟 🤘 👈 👉 👆 👇 👋 🤝 👏 🙌 🙏 💪 ❤️ 🧡 💛 💚 💙 💜 🖤 🤍 💔 💯 💢 💥 💫 💦 🔥 ✨ ⭐ 🎉 🎊 🎁 🏆 ⚽ 🎮 🎧 🎵 📱 💻 💬 👀 ✅ ❌ ⚠️ 🍕 🍔 🍟 🍜 🍗 ☕ 🍺 🐶 🐱 🐹 🐸 🐵 🌹 🌈 ☀️ 🌙'.split(' ');
   const ep = $('gc-emoji');
@@ -808,24 +1057,14 @@
     b.addEventListener('click', () => { input.value += e; syncAct(); input.focus(); });
     ep.appendChild(b);
   });
-  $('gc-sticker').addEventListener('click', () => ep.classList.toggle('on'));
+  function hideEmoji() { ep.classList.remove('on'); }
 
-  $('gc-me').style.cursor = 'pointer';
-  $('gc-me').addEventListener('click', () => {
-    const p = profile();
-    const n = prompt('Nama (maks 20 huruf):', p.name || '');
-    if (n === null) return;
-    if (n.trim()) ls.set('chat_name', n.trim().slice(0, 20));
-    const a = prompt('Link foto profil (harus https://). Kosongkan untuk hapus:', p.avatar || '');
-    if (a !== null) {
-      const u = a.trim();
-      if (!u) ls.del('chat_avatar');
-      else if (HTTPS_IMG.test(u)) ls.set('chat_avatar', u);
-      else { status.textContent = 'Link harus diawali https://'; return; }
-    }
-    status.textContent = '';
-    renderMe(); msgSig = null; load();
-  });
   setInterval(() => { if (!document.hidden) load(); }, 8000);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && root.dataset.view === 'conv') closeChat();
+  });
+  setPane('chat');
+  renderChatList();
   load();
+  setTimeout(syncTheme, 0);
 })();
