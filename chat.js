@@ -372,15 +372,15 @@
     wrap.id = 'gc-sheet';
     wrap.style.cssText = 'position:fixed;left:0;right:0;top:0;bottom:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:var(--ui-overlay);overscroll-behavior:contain';
     const panel = el('div');
-    panel.style.cssText = 'width:100%;max-width:520px;box-sizing:border-box;background:' + C.bg + ';color:' + C.fg + ';border:2px solid var(--ui-text);border-radius:0;box-shadow:8px 8px 0 var(--ui-accent);padding:16px;max-height:90vh;overflow-y:auto;display:flex;flex-direction:column;gap:12px';
+    panel.style.cssText = 'width:100%;max-width:520px;box-sizing:border-box;background:' + C.bg + ';color:' + C.fg + ';border:1px solid var(--ui-border-hi);border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.45);padding:16px;max-height:90vh;overflow-y:auto;display:flex;flex-direction:column;gap:12px';
 
     const head = el('div');
     head.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:10px';
     const title = el('b', '', o.title);
-    title.style.cssText = 'font:400 24px var(--ui-display);letter-spacing:.01em';
+    title.style.cssText = 'font:500 24px/1.05 var(--ui-display);letter-spacing:-.02em'; title.style.setProperty('font-weight','500','important');
     const x = el('button', '', 'Tutup');
     x.type = 'button';
-    x.style.cssText = 'background:none;border:0;color:' + C.mu + ';font:600 9px var(--ui-mono);letter-spacing:.1em;text-transform:uppercase';
+    x.style.cssText = 'background:none;border:0;color:' + C.mu + ';font:500 11px var(--ui-font);letter-spacing:0;text-transform:none';
     head.append(title, x);
     panel.appendChild(head);
 
@@ -390,7 +390,7 @@
       nameIn.type = 'text';
       nameIn.maxLength = 20;
       nameIn.placeholder = 'Nama kamu (maks 20 huruf)';
-      nameIn.style.cssText = 'padding:11px 12px;border:2px solid ' + C.ln + ';border-radius:0;background:' + C.fi + ';color:' + C.fg + ';font:inherit;outline:0';
+      nameIn.style.cssText = 'padding:11px 12px;border:1px solid' + C.ln + ';border-radius:10px;background:' + C.fi + ';color:' + C.fg + ';font:inherit;outline:0';
       panel.appendChild(nameIn);
     }
 
@@ -402,17 +402,17 @@
     let box = ta;
     if (o.colors) {
       box = el('div');
-      box.style.cssText = 'border:2px solid var(--ui-text);padding:18px;min-height:130px;display:flex;align-items:center;justify-content:center;transition:background .2s';
+      box.style.cssText = 'border:1px solid var(--ui-border-hi);border-radius:12px;padding:18px;min-height:130px;display:flex;align-items:center;justify-content:center;transition:background .2s';
       ta.style.cssText = 'width:100%;box-sizing:border-box;background:transparent;border:0;outline:0;resize:none;color:#fff;text-align:center;font:inherit;font-size:1.25rem;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.35)';
       box.appendChild(ta);
       box.style.background = bgs[bg];
     } else {
-      ta.style.cssText = 'width:100%;box-sizing:border-box;padding:11px 12px;border:2px solid ' + C.ln + ';border-radius:0;background:' + C.fi + ';color:' + C.fg + ';font:inherit;resize:none;outline:0';
+      ta.style.cssText = 'width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid' + C.ln + ';border-radius:10px;background:' + C.fi + ';color:' + C.fg + ';font:inherit;resize:none;outline:0';
     }
     panel.appendChild(box);
 
     const cnt = el('div', '', ta.value.length + '/' + o.max);
-    cnt.style.cssText = 'text-align:right;font:600 8.5px var(--ui-mono);letter-spacing:.08em;color:' + C.mu;
+    cnt.style.cssText = 'text-align:right;font:500 11px var(--ui-font);letter-spacing:0;color:' + C.mu;
     ta.addEventListener('input', () => { cnt.textContent = ta.value.length + '/' + o.max; });
     panel.appendChild(cnt);
 
@@ -425,7 +425,7 @@
         const d = el('button');
         d.type = 'button';
         d.setAttribute('aria-label', 'Warna ' + (i + 1));
-        d.style.cssText = 'width:32px;height:32px;border:3px solid transparent;background:' + c + ';border-radius:0';
+        d.style.cssText = 'width:32px;height:32px;border:1px solid transparent;background:' + c + ';border-radius:8px';
         d.addEventListener('click', () => { bg = i; box.style.background = c; mark(); });
         row.appendChild(d);
         dots.push(d);
@@ -436,7 +436,7 @@
 
     if (o.hint) {
       const note = el('div', '', o.hint);
-      note.style.cssText = 'font:600 8.5px var(--ui-mono);letter-spacing:.06em;text-transform:uppercase;color:' + C.mu;
+      note.style.cssText = 'font:500 11px var(--ui-font);letter-spacing:0;text-transform:none;color:' + C.mu;
       panel.appendChild(note);
     }
 
@@ -448,7 +448,7 @@
     acts.style.cssText = 'display:flex;gap:10px';
     const go = el('button', '', o.cta);
     go.type = 'button';
-    go.style.cssText = 'flex:1;padding:12px;border:2px solid var(--ui-accent);background:var(--ui-accent);color:var(--ui-on-accent);font:600 9px var(--ui-mono);letter-spacing:.12em;text-transform:uppercase';
+    go.style.cssText = 'flex:1;padding:12px;border:1px solid var(--ui-accent);border-radius:10px;background:var(--ui-accent);color:var(--ui-on-accent);font:500 11px var(--ui-font);letter-spacing:0;text-transform:none';
 
     let busy = false;
     const close = () => { wrap.remove(); };
@@ -476,7 +476,7 @@
     if (o.removable) {
       const rm = el('button', '', 'Hapus');
       rm.type = 'button';
-      rm.style.cssText = 'padding:12px 18px;border:2px solid var(--ui-border);background:none;color:var(--ui-negative);font:600 9px var(--ui-mono);letter-spacing:.1em;text-transform:uppercase';
+      rm.style.cssText = 'padding:12px 18px;border:1px solid var(--ui-border);border-radius:10px;background:none;color:var(--ui-negative);font:500 11px var(--ui-font);letter-spacing:0;text-transform:none';
       rm.addEventListener('click', () => submit(true));
       acts.appendChild(rm);
     }
@@ -600,14 +600,14 @@
     wrap.id = 'gc-sheet2';
     wrap.style.cssText = 'position:fixed;left:0;right:0;top:0;bottom:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:var(--ui-overlay);overscroll-behavior:contain';
     const panel = el('div');
-    panel.style.cssText = 'width:100%;max-width:520px;box-sizing:border-box;background:' + C.bg + ';color:' + C.fg + ';border:2px solid var(--ui-text);border-radius:0;box-shadow:8px 8px 0 var(--ui-accent);padding:16px;max-height:88vh;overflow-y:auto;display:flex;flex-direction:column;gap:10px';
+    panel.style.cssText = 'width:100%;max-width:520px;box-sizing:border-box;background:' + C.bg + ';color:' + C.fg + ';border:1px solid var(--ui-border-hi);border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.45);padding:16px;max-height:88vh;overflow-y:auto;display:flex;flex-direction:column;gap:10px';
     const head = el('div');
     head.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:10px';
     const t = el('b', '', title);
-    t.style.cssText = 'font:400 24px var(--ui-display);letter-spacing:.01em';
+    t.style.cssText = 'font:500 24px/1.05 var(--ui-display);letter-spacing:-.02em'; t.style.setProperty('font-weight','500','important');
     const x = el('button', '', 'Tutup');
     x.type = 'button';
-    x.style.cssText = 'background:none;border:0;color:' + C.mu + ';font:600 9px var(--ui-mono);letter-spacing:.1em;text-transform:uppercase;cursor:pointer';
+    x.style.cssText = 'background:none;border:0;color:' + C.mu + ';font:500 11px var(--ui-font);letter-spacing:0;text-transform:none;cursor:pointer';
     head.append(t, x);
     panel.appendChild(head);
     const close = () => wrap.remove();
@@ -621,7 +621,7 @@
   function menuBtn(C, label, color, fn, armedLabel) {
     const b = el('button', '', label);
     b.type = 'button';
-    b.style.cssText = 'padding:12px;border:2px solid ' + C.ln + ';background:' + C.fi + ';color:' + color + ';font:600 9px var(--ui-mono);letter-spacing:.08em;text-transform:uppercase;text-align:center;cursor:pointer';
+    b.style.cssText = 'padding:12px;border:1px solid' + C.ln + ';border-radius:10px;background:' + C.fi + ';color:' + color + ';font:500 11px var(--ui-font);letter-spacing:0;text-transform:none;text-align:center;cursor:pointer';
     let armed = false;
     b.addEventListener('click', () => {
       if (armedLabel && !armed) { armed = true; b.textContent = armedLabel; b.style.borderColor = color; return; }
@@ -638,29 +638,29 @@
     const info = el('div');
     info.style.cssText = 'min-width:0';
     info.append(el('b', '', p.name || 'Belum ada nama'), el('div', '', p.avatar ? 'Foto dari tautan' : 'Pakai inisial'));
-    info.lastChild.style.cssText = 'font:600 8.5px var(--ui-mono);letter-spacing:.08em;text-transform:uppercase;color:' + sh.C.mu;
+    info.lastChild.style.cssText = 'font:500 11px var(--ui-font);letter-spacing:0;text-transform:none;color:' + sh.C.mu;
     row.appendChild(info);
     sh.panel.appendChild(row);
 
     const nameIn = el('input');
     nameIn.type = 'text'; nameIn.maxLength = 20; nameIn.value = p.name || '';
     nameIn.placeholder = 'Nama (maks 20 huruf)';
-    nameIn.style.cssText = 'padding:11px 12px;border:2px solid ' + sh.C.ln + ';background:' + sh.C.fi + ';color:' + sh.C.fg + ';font:inherit;outline:0';
+    nameIn.style.cssText = 'padding:11px 12px;border:1px solid' + sh.C.ln + ';border-radius:10px;background:' + sh.C.fi + ';color:' + sh.C.fg + ';font:inherit;outline:0';
     sh.panel.appendChild(nameIn);
 
     const avIn = el('input');
     avIn.type = 'url'; avIn.value = p.avatar || '';
     avIn.placeholder = 'Link foto https://... (opsional)';
-    avIn.style.cssText = 'padding:11px 12px;border:2px solid ' + sh.C.ln + ';background:' + sh.C.fi + ';color:' + sh.C.fg + ';font:inherit;outline:0';
+    avIn.style.cssText = 'padding:11px 12px;border:1px solid' + sh.C.ln + ';border-radius:10px;background:' + sh.C.fi + ';color:' + sh.C.fg + ';font:inherit;outline:0';
     sh.panel.appendChild(avIn);
 
     const hint = el('div');
-    hint.style.cssText = 'min-height:1.1em;font:600 9px var(--ui-mono);color:var(--ui-negative)';
+    hint.style.cssText = 'min-height:1.1em;font:500 11px var(--ui-font);color:var(--ui-negative)';
     sh.panel.appendChild(hint);
 
     const save = el('button', '', 'Simpan profil');
     save.type = 'button';
-    save.style.cssText = 'padding:12px;border:2px solid ' + sh.C.ac + ';background:' + sh.C.ac + ';color:' + sh.C.on + ';font:600 9px var(--ui-mono);letter-spacing:.12em;text-transform:uppercase;cursor:pointer';
+    save.style.cssText = 'padding:12px;border:1px solid' + sh.C.ac + ';border-radius:10px;background:' + sh.C.ac + ';color:' + sh.C.on + ';font:500 11px var(--ui-font);letter-spacing:0;text-transform:none;cursor:pointer';
     save.addEventListener('click', () => {
       const n = nameIn.value.trim().slice(0, 20);
       const a = avIn.value.trim();
@@ -677,12 +677,12 @@
     const sh = openSheet('Kontak');
     const lab = text => {
       const d = el('div', '', text);
-      d.style.cssText = 'margin:4px 0 0;font:600 8px var(--ui-mono);letter-spacing:.14em;text-transform:uppercase;color:' + sh.C.mu;
+      d.style.cssText = 'margin:4px 0 0;font:500 11px var(--ui-font);letter-spacing:0;text-transform:none;color:' + sh.C.mu;
       return d;
     };
     const row = text => {
       const r = el('div', '', text);
-      r.style.cssText = 'padding:10px 12px;border:1px solid ' + sh.C.ln + ';background:' + sh.C.fi + ';overflow-wrap:anywhere';
+      r.style.cssText = 'padding:10px 12px;border:1px solid ' + sh.C.ln + ';border-radius:10px;background:' + sh.C.fi + ';overflow-wrap:anywhere';
       return r;
     };
     let members = (data.members || []).slice();
@@ -695,12 +695,12 @@
     members.forEach(m => {
       const b = el('button');
       b.type = 'button';
-      b.style.cssText = 'display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border:1px solid ' + sh.C.ln + ';background:' + sh.C.fi + ';color:' + sh.C.fg + ';text-align:left;font:inherit;cursor:pointer';
+      b.style.cssText = 'display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border:1px solid ' + sh.C.ln + ';border-radius:10px;background:' + sh.C.fi + ';color:' + sh.C.fg + ';text-align:left;font:inherit;cursor:pointer';
       b.append(avatarEl(m.name, m.avatar, 38));
       const txt = el('div');
       txt.style.cssText = 'min-width:0;flex:1';
       txt.append(el('b', '', m.name), el('div', '', 'Chat pribadi'));
-      txt.lastChild.style.cssText = 'font:600 8px var(--ui-mono);letter-spacing:.08em;text-transform:uppercase;color:' + sh.C.mu;
+      txt.lastChild.style.cssText = 'font:500 11px var(--ui-font);letter-spacing:0;text-transform:none;color:' + sh.C.mu;
       b.appendChild(txt);
       b.appendChild(el('span', '', '→'));
       b.addEventListener('click', () => { sh.close(); openChat(m.name); });
@@ -711,12 +711,12 @@
       if (!bans.length) sh.panel.appendChild(row('Tidak ada.'));
       bans.forEach(bn => {
         const r = el('div');
-        r.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border:1px solid ' + sh.C.ln + ';background:' + sh.C.fi;
+        r.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border:1px solid ' + sh.C.ln + ';border-radius:10px;background:' + sh.C.fi;
         const nm = el('span', '', bn.name || '(tanpa nama)');
         nm.style.overflowWrap = 'anywhere';
         const un = el('button', '', 'Cabut');
         un.type = 'button';
-        un.style.cssText = 'padding:7px 12px;border:1px solid ' + sh.C.ln + ';background:none;color:var(--ui-positive);font:600 8px var(--ui-mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer';
+        un.style.cssText = 'padding:7px 12px;border:1px solid ' + sh.C.ln + ';border-radius:8px;background:none;color:var(--ui-positive);font:500 11px var(--ui-font);letter-spacing:0;text-transform:none;cursor:pointer';
         un.addEventListener('click', async () => {
           un.disabled = true;
           if (await post({ type: 'unban', banId: bn.id })) { await load(); sh.close(); openMembers(); }

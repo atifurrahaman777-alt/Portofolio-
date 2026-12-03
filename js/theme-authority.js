@@ -1,19 +1,20 @@
 (function(){
   var KEY='mz_settings';
   var THEMES = [
-    {id:'mono', n:'Hangat', l:'#14130f', d:'#d7ff3f', ol:'#f8f6ec', od:'#0a0a0b'},
-    {id:'biru', n:'Tinta', l:'#14130f', d:'#ded4c4', ol:'#f8f6ec', od:'#0a0a0b'},
-    {id:'hijau', n:'Hijau', l:'#157347', d:'#7fd6a5', ol:'#fbf7ef', od:'#17120d'},
-    {id:'kuning', n:'Kuning', l:'#8a5a06', d:'#e8c977', ol:'#fbf7ef', od:'#17120d'},
-    {id:'pink', n:'Pink', l:'#b01e5b', d:'#f2a3c4', ol:'#fbf7ef', od:'#17120d'},
-    {id:'oranye', n:'Oranye', l:'#c2410c', d:'#ffa878', ol:'#fffaf3', od:'#17120d'}
+    {id:'mono', n:'Hangat', l:'#8a4413', d:'#c96f32', ol:'#f4efe2', od:'#171410'},
+    {id:'biru', n:'Tinta', l:'#2b2620', d:'#ded4c4', ol:'#f4efe2', od:'#171410'},
+    {id:'hijau', n:'Hijau', l:'#4f6b3f', d:'#a9c69a', ol:'#f2efe2', od:'#141a10'},
+    {id:'kuning', n:'Kuning', l:'#7a5a12', d:'#dcb96a', ol:'#f7f1df', od:'#1a150c'},
+    {id:'pink', n:'Pink', l:'#8a3d52', d:'#dfa3b0', ol:'#f8efeb', od:'#1a1013'},
+    {id:'oranye', n:'Oranye', l:'#8a4413', d:'#d98b52', ol:'#f8f0e3', od:'#1a120c'}
   ];
   var FONTS = [
     {id:'bawaan', n:'Bawaan', css:''},
     {id:'poppins', n:'Poppins', css:"'Poppins',sans-serif", gf:'Poppins:wght@400;600;800'},
     {id:'nunito', n:'Nunito', css:"'Nunito',sans-serif", gf:'Nunito:wght@400;700;900'},
     {id:'space', n:'Space Grotesk', css:"'Space Grotesk',sans-serif", gf:'Space+Grotesk:wght@400;600;700'},
-    {id:'merri', n:'Merriweather', css:"'Merriweather',sans-serif", gf:'Merriweather:wght@400;700;900'},
+    {id:'merri', n:'Merriweather', css:"'Merriweather',serif", gf:'Merriweather:wght@400;700;900'},
+    {id:'fraunces', n:'Fraunces', css:"'Fraunces','Iowan Old Style',Georgia,serif", gf:'Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700'},
     {id:'kode', n:'JetBrains Mono', css:"'JetBrains Mono',monospace", gf:'JetBrains+Mono:wght@400;700;800'}
   ];
   function find(list, id){
