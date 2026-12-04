@@ -2,20 +2,18 @@
   var KEY='mz_settings';
   var TECH_KEY='mz_tech';
   var THEMES = [
-    {id:'mono', n:'Hangat', l:'#8a4413', d:'#c96f32', ol:'#f4efe2', od:'#171410'},
-    {id:'biru', n:'Tinta', l:'#2b2620', d:'#ded4c4', ol:'#f4efe2', od:'#171410'},
-    {id:'hijau', n:'Hijau', l:'#4f6b3f', d:'#a9c69a', ol:'#f2efe2', od:'#141a10'},
-    {id:'kuning', n:'Kuning', l:'#7a5a12', d:'#dcb96a', ol:'#f7f1df', od:'#1a150c'},
-    {id:'pink', n:'Pink', l:'#8a3d52', d:'#dfa3b0', ol:'#f8efeb', od:'#1a1013'},
-    {id:'oranye', n:'Oranye', l:'#8a4413', d:'#d98b52', ol:'#f8f0e3', od:'#1a120c'}
+    {id:'mono', n:'Sinyal', l:'#6b5b00', d:'#f2d534', ol:'#eef0e8', od:'#101211'},
+    {id:'biru', n:'Grafit', l:'#1a1f1a', d:'#e9ede2', ol:'#eef0e8', od:'#101211'},
+    {id:'hijau', n:'Hijau', l:'#2f5a2f', d:'#9fce8a', ol:'#edf1e7', od:'#0e130d'},
+    {id:'kuning', n:'Kuning', l:'#5c4a00', d:'#e8cf6a', ol:'#f2f0e3', od:'#141207'},
+    {id:'pink', n:'Pink', l:'#7a2f48', d:'#eba6b8', ol:'#f4ecec', od:'#150e11'},
+    {id:'oranye', n:'Oranye', l:'#7a3a00', d:'#e89b66', ol:'#f5efe4', od:'#150f08'}
   ];
   var FONTS = [
     {id:'bawaan', n:'Bawaan', css:''},
     {id:'poppins', n:'Poppins', css:"'Poppins',sans-serif", gf:'Poppins:wght@400;600;800'},
     {id:'nunito', n:'Nunito', css:"'Nunito',sans-serif", gf:'Nunito:wght@400;700;900'},
     {id:'space', n:'Space Grotesk', css:"'Space Grotesk',sans-serif", gf:'Space+Grotesk:wght@400;600;700'},
-    {id:'merri', n:'Merriweather', css:"'Merriweather',serif", gf:'Merriweather:wght@400;700;900'},
-    {id:'fraunces', n:'Fraunces', css:"'Fraunces','Iowan Old Style',Georgia,serif", gf:'Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700'},
     {id:'kode', n:'JetBrains Mono', css:"'JetBrains Mono',monospace", gf:'JetBrains+Mono:wght@400;700;800'}
   ];
   var TECH_FONTS = {

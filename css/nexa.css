@@ -24,8 +24,8 @@
   --ui-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Consolas,monospace;
   --ui-ease:cubic-bezier(.4,0,.2,1);
   --r:9px;
-  --r-card:16px;
-  --r-panel:20px;
+  --r-card:12px;
+  --r-panel:16px;
   --ui-shadow:none;
   --ui-shadow-sm:none;
   --ui-shadow-lg:none;
@@ -137,8 +137,8 @@ body.light-mode {
 }
 
 /* Aksen pilihan pengguna tetap hidup, tapi default "mono" benar-benar hitam-putih. */
-html[data-mz-accent="mono"] body:not(.light-mode) { --ui-accent:#c96f32; --ui-on-accent:#171310; }
-html[data-mz-accent="mono"] body.light-mode { --ui-accent:#8a4413; --ui-on-accent:#f8f3e6; }
+html[data-mz-accent="mono"] body:not(.light-mode) { --ui-accent:#f2d534; --ui-on-accent:#121408; }
+html[data-mz-accent="mono"] body.light-mode { --ui-accent:#6b5b00; --ui-on-accent:#fbfce8; }
 
 /* --- Dasar: kanvas + grid halus ----------------------------------------- */
 html { background:var(--ui-bg); }

@@ -2,8 +2,9 @@
   var S = window.mzSettings;
   if (!S) return;
   var fo = document.getElementById('mzFonts');
+  var tl = document.getElementById('mzThemes');
   var rs = document.getElementById('mzReset');
-  if (!fo) return;
+  if (!fo && !tl) return;
 
   var previewLoaded = false;
   function loadPreview(){
@@ -16,20 +17,38 @@
   }
 
   function render(){
-    fo.replaceChildren();
-    S.FONTS.forEach(function(f){
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'mz-fo' + (f.id === S.get().font ? ' sel' : '');
-      var name = document.createElement('b');
-      name.textContent = f.n;
-      var sm = document.createElement('small');
-      sm.textContent = 'Aa Bb Cc 123';
-      if (f.css) { name.style.fontFamily = f.css; sm.style.fontFamily = f.css; }
-      b.append(name, sm);
-      b.addEventListener('click', function(){ S.set({font: f.id}); render(); });
-      fo.appendChild(b);
-    });
+    if (tl) {
+      tl.replaceChildren();
+      S.THEMES.forEach(function(t){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'mz-th' + (t.id === S.get().theme ? ' sel' : '');
+        b.style.backgroundColor = t.d;
+        b.style.color = t.od;
+        b.style.width = '36px';
+        b.style.height = '36px';
+        b.style.borderRadius = '50%';
+        b.title = t.n;
+        b.addEventListener('click', function(){ S.set({theme: t.id}); render(); });
+        tl.appendChild(b);
+      });
+    }
+    if (fo) {
+      fo.replaceChildren();
+      S.FONTS.forEach(function(f){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'mz-fo' + (f.id === S.get().font ? ' sel' : '');
+        var name = document.createElement('b');
+        name.textContent = f.n;
+        var sm = document.createElement('small');
+        sm.textContent = 'Aa Bb Cc 123';
+        if (f.css) { name.style.fontFamily = f.css; sm.style.fontFamily = f.css; }
+        b.append(name, sm);
+        b.addEventListener('click', function(){ S.set({font: f.id}); render(); });
+        fo.appendChild(b);
+      });
+    }
   }
 
   if (rs) rs.addEventListener('click', function(){ S.set({theme: 'mono', font: 'bawaan'}); render(); });
