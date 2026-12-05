@@ -1,6 +1,6 @@
 // Naikkan versi cache setiap deploy supaya aset lama ikut terhapus.
-const C = 'mannzz-v40';
-const SHELL = '/index.html';
+const C = 'mannzz-v41';
+const SHELL = 'index.html';
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
@@ -20,7 +20,7 @@ self.addEventListener('activate', (e) => e.waitUntil(
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   const u = new URL(req.url);
-  if (req.method !== 'GET' || u.origin !== location.origin || u.pathname.startsWith('/api/') || u.pathname === '/sw.js') return;
+  if (req.method !== 'GET' || u.origin !== location.origin || u.pathname.includes('/api/') || u.pathname.endsWith('/sw.js')) return;
 
   // Halaman selalu diambil dari jaringan; cache hanya dipakai saat offline.
   if (req.mode === 'navigate') {

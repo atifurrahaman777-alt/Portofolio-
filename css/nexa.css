@@ -1175,7 +1175,7 @@ body:has(#bar) #bar>.ed-back svg { width:18px; height:18px; }
 
 /* Default avatar memakai SVG, bukan inisial atau ikon generik. */
 #upAvatar,#profileAvatarPreview {
-  background-image:url("/assets/manz-profile.svg");
+  background-image:url("../assets/manz-profile.svg");
   background-size:cover; background-position:center;
 }
 #upAvatar:not(:has(img)),#profileAvatarPreview:not(:has(img)) { color:transparent; }
