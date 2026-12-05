@@ -410,11 +410,11 @@ header #theme-toggle svg, #menu-toggle svg, #sidebar-close svg { width:17px; hei
   letter-spacing:-.02em; color:var(--ui-text);
   text-transform:none;
 }
-.title>span {
+#tab-beranda .title>span, .tab>.title>span, .title>span {
   display:inline-grid; place-items:center;
   min-width:28px; height:26px; padding:0 8px;
   background:transparent; color:var(--ui-accent);
-  border:1px solid var(--ui-accent);
+  border:1px solid var(--ui-accent); border-radius:8px;
   font:500 11px var(--ui-mono); letter-spacing:.02em;
   transform:none;
 }
@@ -672,7 +672,7 @@ body.light-mode .hero-title span {
   --ui-text-3:color-mix(in srgb,var(--ui-on-accent) 58%, transparent);
   background:var(--ui-accent); color:var(--ui-on-accent);
   border:1px solid transparent;
-  border-radius:16px;
+  border-radius:12px;
   box-shadow:0 18px 40px rgba(0,0,0,.22);
   transition:box-shadow .16s ease;
 }
@@ -866,13 +866,13 @@ body.light-mode .hero-title span {
 #tab-profil .pf {
   width:100%; padding:0;
   background:var(--ui-surface);
-  border:1px solid var(--ui-border-hi); border-radius:16px;
+  border:1px solid var(--ui-border-hi); border-radius:12px;
   box-shadow:0 12px 30px rgba(0,0,0,.34);
   overflow:hidden;
 }
 #tab-profil .pf-banner {
   height:112px; min-height:0;
-  border:0; border-bottom:1px solid var(--ui-border-hi); border-radius:16px 16px 0 0;
+  border:0; border-bottom:1px solid var(--ui-border-hi); border-radius:12px 12px 0 0;
 }
 #tab-profil .pf-identity {
   display:grid; grid-template-columns:auto minmax(0,1fr) auto;
@@ -1002,7 +1002,7 @@ body.light-mode .hero-title span {
   width:min(480px,100%);
   padding:30px;
   background:var(--ui-surface);
-  border:1px solid var(--ui-border-hi); border-radius:20px;
+  border:1px solid var(--ui-border-hi); border-radius:16px;
   box-shadow:0 26px 60px rgba(0,0,0,.4);
 }
 .auth-sheet-head { gap:18px; margin-bottom:18px; padding-bottom:18px; border-bottom:1px solid var(--ui-border-hi); }
@@ -1082,7 +1082,7 @@ body:has(.gc) .gc {
   height:calc(100dvh - 28px);
   margin:14px auto;
   background:var(--ui-bg);
-  border-radius:18px;
+  border-radius:16px;
   box-shadow:0 10px 28px rgba(0,0,0,.3);
   overflow:hidden;
 }
@@ -1284,7 +1284,7 @@ body:has(.dl-box) .dl-tabs button.active {
 /* Kartu isi halaman */
 .card,.game-box,.dl-box,.email-card,.about-card,.security-card,.email-step,
 .profile-card,.tool-panel,.panel {
-  border-radius:16px;
+  border-radius:12px;
   box-shadow:none;
 }
 .card,.game-box,.email-card,.about-card,.security-card,.email-step {
@@ -1317,7 +1317,7 @@ body:has(.dl-box) .dl-tabs button.active {
   font:500 38px var(--ui-display)!important;
 }
 .ttt-cell:hover:not(:disabled) { background:var(--ui-surface); border-color:var(--ui-text); }
-.ocean-view { border-radius:16px; }
+.ocean-view { border-radius:12px; }
 .ocean-tab .icon, .ocean-tab svg { color:currentColor; }
 .platform-chip {
   padding:4px 0; border:0; border-radius:0;
@@ -1472,7 +1472,7 @@ footer {
 /* Kartu alat & game: sudut tegas, tinggi seragam, bayangan tipis. */
 #tab-game .tool-card,#tab-alat .tool-card,#tab-sosial .tool-card,
 .tool-card[data-tool],#gchat .tool-card {
-  border-radius:16px!important;
+  border-radius:12px!important;
   border:1px solid var(--ui-border);
   background:var(--ui-surface);
   box-shadow:0 10px 28px rgba(0,0,0,.3);
@@ -1607,7 +1607,7 @@ html body:not(.light-mode) {
   box-shadow:0 6px 18px rgba(0,0,0,.16);
 }
 
-#tab-pengaturan .profile-card { border-radius:16px!important; }
+#tab-pengaturan .profile-card { border-radius:12px!important; }
 
 @media (max-width:760px) {
   .hero-spec::before { display:none; }
@@ -1633,7 +1633,7 @@ html body .mzs-panel {
   background:var(--ui-bg);
   color:var(--ui-text);
   border:1px solid var(--ui-border-hi);
-  border-radius:20px;
+  border-radius:16px;
   box-shadow:0 24px 56px rgba(0,0,0,.46);
   overflow:hidden;
 }
@@ -1643,7 +1643,7 @@ html body .mzs-head {
   gap:16px;
   margin:0; padding:16px 22px;
   background:var(--ui-surface);
-  border-radius:20px 20px 0 0;
+  border-radius:16px 16px 0 0;
 }
 html body .mzs-head-title { gap:10px; }
 html body .mzs-head-title b {

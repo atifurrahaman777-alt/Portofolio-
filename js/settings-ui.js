@@ -12,7 +12,7 @@
     previewLoaded = true;
     var l = document.createElement('link');
     l.rel = 'stylesheet';
-    l.href = 'https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Nunito:wght@700&family=Space+Grotesk:wght@600&family=Merriweather:wght@700&family=JetBrains+Mono:wght@700&display=swap';
+    l.href = 'https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Nunito:wght@700&family=Space+Grotesk:wght@600&family=JetBrains+Mono:wght@700&display=swap';
     document.head.appendChild(l);
   }
 
