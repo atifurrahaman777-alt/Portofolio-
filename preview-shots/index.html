@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pratinjau tema — Kertas &amp; Tinta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--paper:#f1eadf;--surface:#fbf7ef;--line:#d3c8b6;--ink:#17130e;--ink2:#4b4234;--ink3:#786d5a;--acc:#c2410c;--mono:'JetBrains Mono',monospace;--disp:'Bricolage Grotesque',sans-serif;--body:'Instrument Sans',sans-serif}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 var(--body)}
+  a{color:inherit}
+  header{border-bottom:1px solid var(--ink);box-shadow:0 3px 0 -2px var(--line);padding:16px 0}
+  .wrap{width:min(1120px,92%);margin:0 auto}
+  .top{display:flex;align-items:center;gap:12px}
+  .mark{width:34px;height:34px;display:grid;place-items:center;background:var(--ink);color:var(--paper);font:700 17px/1 var(--disp);border-radius:2px;transform:rotate(-4deg)}
+  .top b{font:600 18px var(--disp);letter-spacing:-.02em}
+  .top small{display:block;font:9px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--ink3);margin-top:2px}
+  .live{margin-left:auto;display:inline-flex;align-items:center;gap:7px;font:10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
+  .live i{width:6px;height:6px;border-radius:50%;background:var(--acc)}
+  main{padding:34px 0 60px}
+  h1{margin:0 0 10px;font:600 clamp(32px,5vw,54px)/1.02 var(--disp);letter-spacing:-.04em;max-width:18ch}
+  h1 em{font-style:normal;background:linear-gradient(180deg,transparent 68%,#f0c4ae 68%)}
+  .lede{max-width:62ch;margin:0 0 8px;color:var(--ink2)}
+  .note{display:inline-block;margin:18px 0 8px;padding:6px 10px;border:1px solid var(--ink);border-radius:2px;font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;background:var(--surface)}
+  h2{margin:44px 0 14px;padding-top:12px;border-top:1px solid var(--ink);font:600 24px/1.1 var(--disp);letter-spacing:-.02em;display:flex;align-items:baseline;gap:12px}
+  h2 span{font:10px var(--mono);letter-spacing:.14em;color:var(--acc)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+  figure{margin:0}
+  figure a{display:block;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--surface);transition:border-color .16s,box-shadow .16s,transform .16s}
+  figure a:hover{border-color:var(--ink);transform:translateY(-2px);box-shadow:3px 3px 0 var(--acc)}
+  img{display:block;width:100%;height:auto}
+  figcaption{display:flex;justify-content:space-between;gap:10px;padding:9px 2px 0;font-size:12.5px}
+  figcaption small{font:10px var(--mono);color:var(--ink3);letter-spacing:.04em;white-space:nowrap}
+  .wide{grid-column:1/-1}
+  .swatches{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+  .sw{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid var(--line);border-radius:2px;font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+  .sw i{width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+  footer{border-top:1px solid var(--ink);padding:16px 0 40px;font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+  @media(max-width:640px){figcaption{font-size:12px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <span class="mark" aria-hidden="true">M</span>
+    <span><b>Mann'zz</b><small>Studio</small></span>
+    <span class="live"><i></i>Pratinjau lokal</span>
+  </div>
+</header>
+<main class="wrap">
+  <h1>Tema baru: <em>Kertas &amp; Tinta</em>.</h1>
+  <p class="lede">Kanvas kertas hangat, tinta gelap, huruf editorial, garis tipis, sudut tajam, dan aksen oranye. Header halaman alat dan game sekarang satu baris, tab Feed yang kosong dihapus, dan tombol kembali ganda di chat dibersihkan.</p>
+  <span class="note">Belum di-push · clean.css ?v=15</span>
+  <div class="swatches">
+    <span class="sw"><i style="background:#2b2620"></i>Mono</span>
+    <span class="sw"><i style="background:#1d4ed8"></i>Biru</span>
+    <span class="sw"><i style="background:#157347"></i>Hijau</span>
+    <span class="sw"><i style="background:#8a5a06"></i>Kuning</span>
+    <span class="sw"><i style="background:#b01e5b"></i>Pink</span>
+    <span class="sw"><i style="background:#c2410c"></i>Oranye (bawaan)</span>
+  </div>
+
+  <h2><span>01</span>Beranda</h2>
+  <div class="grid">
+    <figure class="wide"><a href="beranda-1440.png"><img src="beranda-1440.png" alt="Beranda desktop" loading="lazy"></a><figcaption><span>Beranda lengkap — hero, proyek, keahlian, kontak</span><small>1440</small></figcaption></figure>
+    <figure><a href="beranda-390.png"><img src="beranda-390.png" alt="Beranda ponsel" loading="lazy"></a><figcaption><span>Beranda ponsel</span><small>390</small></figcaption></figure>
+    <figure><a href="beranda-gelap-1440.png"><img src="beranda-gelap-1440.png" alt="Beranda mode gelap" loading="lazy"></a><figcaption><span>Mode gelap</span><small>1440</small></figcaption></figure>
+    <figure><a href="menu-390.png"><img src="menu-390.png" alt="Menu ponsel" loading="lazy"></a><figcaption><span>Menu samping ponsel</span><small>390</small></figcaption></figure>
+  </div>
+
+  <h2><span>02</span>Tab utama</h2>
+  <div class="grid">
+    <figure><a href="profil-1440.png"><img src="profil-1440.png" alt="Profil" loading="lazy"></a><figcaption><span>Profil</span><small>1440</small></figcaption></figure>
+    <figure><a href="pengaturan-1440.png"><img src="pengaturan-1440.png" alt="Pengaturan" loading="lazy"></a><figcaption><span>Pengaturan &amp; aksen</span><small>1440</small></figcaption></figure>
+    <figure><a href="alat-1440.png"><img src="alat-1440.png" alt="Tab alat" loading="lazy"></a><figcaption><span>Alat — 6 kartu bernomor</span><small>1440</small></figcaption></figure>
+    <figure><a href="sosial-1440.png"><img src="sosial-1440.png" alt="Tab ngobrol" loading="lazy"></a><figcaption><span>Ngobrol — chat &amp; komunitas</span><small>1440</small></figcaption></figure>
+  </div>
+
+  <h2><span>03</span>Game &amp; alat</h2>
+  <div class="grid">
+    <figure><a href="games-1440.png"><img src="games-1440.png" alt="Games desktop" loading="lazy"></a><figcaption><span>games.html — header satu baris</span><small>1440</small></figcaption></figure>
+    <figure><a href="games-390.png"><img src="games-390.png" alt="Games ponsel" loading="lazy"></a><figcaption><span>games.html — tab geser</span><small>390</small></figcaption></figure>
+    <figure><a href="games-gelap-1440.png"><img src="games-gelap-1440.png" alt="Games gelap" loading="lazy"></a><figcaption><span>games.html — gelap</span><small>1440</small></figcaption></figure>
+    <figure><a href="downloader-1440.png"><img src="downloader-1440.png" alt="Downloader" loading="lazy"></a><figcaption><span>downloader.html</span><small>1440</small></figcaption></figure>
+    <figure><a href="downloader-390.png"><img src="downloader-390.png" alt="Downloader ponsel" loading="lazy"></a><figcaption><span>downloader.html — ponsel</span><small>390</small></figcaption></figure>
+    <figure><a href="tempmail-1440.png"><img src="tempmail-1440.png" alt="Temp mail" loading="lazy"></a><figcaption><span>tempmail.html</span><small>1440</small></figcaption></figure>
+    <figure><a href="amfind-1440.png"><img src="amfind-1440.png" alt="AMFind" loading="lazy"></a><figcaption><span>amfind.html</span><small>1440</small></figcaption></figure>
+    <figure><a href="amprem-1440.png"><img src="amprem-1440.png" alt="Alight Motion" loading="lazy"></a><figcaption><span>amprem.html</span><small>1440</small></figcaption></figure>
+    <figure><a href="reactch-1440.png"><img src="reactch-1440.png" alt="React Channel" loading="lazy"></a><figcaption><span>reactch.html</span><small>1440</small></figcaption></figure>
+  </div>
+
+  <h2><span>04</span>Chat &amp; editor</h2>
+  <div class="grid">
+    <figure><a href="chat-1440.png"><img src="chat-1440.png" alt="Chat desktop" loading="lazy"></a><figcaption><span>chat.html — tombol kembali tunggal</span><small>1440</small></figcaption></figure>
+    <figure><a href="chat-390.png"><img src="chat-390.png" alt="Chat ponsel" loading="lazy"></a><figcaption><span>chat.html — ponsel</span><small>390</small></figcaption></figure>
+    <figure><a href="editor-1440.png"><img src="editor-1440.png" alt="Editor kode" loading="lazy"></a><figcaption><span>editor.html</span><small>1440</small></figcaption></figure>
+  </div>
+</main>
+<footer><div class="wrap">Pratinjau lokal · belum di-push · 2026</div></footer>
+</body>
+</html>
