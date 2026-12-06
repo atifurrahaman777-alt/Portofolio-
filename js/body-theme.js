@@ -1,6 +1,7 @@
 // Terapkan tema tersimpan sebelum halaman tampil.
+// Bengkel memakai kertas terang sebagai bawaan; gelap hanya jika dipilih.
 try {
-  if (localStorage.getItem('mz-theme') === 'light') document.body.classList.add('light-mode');
+  if (localStorage.getItem('mz-theme') !== 'dark') document.body.classList.add('light-mode');
 } catch (e) {
-  // Tanpa penyimpanan, biarkan tema gelap sebagai nilai awal.
+  document.body.classList.add('light-mode');
 }

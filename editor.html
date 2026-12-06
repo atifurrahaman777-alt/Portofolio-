@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101211">
+<meta name="theme-color" content="#e9e7df">
 <title>Code Editor | Mann'zz Tools</title>
 <link id="favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='800' text-anchor='middle' font-size='25' fill='%230891b2'%3E%26lt;/%26gt;%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/hint/show-hint.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="clean.css?v=19">
 <link rel="stylesheet" href="css/nexa.css?v=14">
 <link rel="stylesheet" href="css/tema-poster.css?v=11">
@@ -20,8 +20,10 @@ button:hover,a:hover{background:var(--ui-raised)}
 button:active,a:active{transform:none}
 button:disabled,input:disabled,select:disabled,textarea:disabled{opacity:.5;cursor:not-allowed}
 </style>
+<link rel="stylesheet" href="css/rupa.css?v=1">
 </head>
 <body>
+<script src="js/body-theme.js"></script>
 <div id="bar">
   <a class="ed-back" href="./" aria-label="Kembali ke beranda" title="Kembali ke beranda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></a>
   <button type="button" id="menu" aria-label="Berkas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -79,7 +81,7 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{opacity:.5;curs
     h.setAttribute('data-mz-accent',t);
     if(b){
       try{mode=localStorage.getItem('mz-theme');}catch(e){}
-      b.classList.toggle('light-mode',mode==='light');
+      b.classList.toggle('light-mode',mode!=='dark');
     }
     return t;
   };

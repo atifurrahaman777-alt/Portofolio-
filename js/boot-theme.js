@@ -1,12 +1,12 @@
 (function(){
   var KEY = 'mz_settings';
   var THEMES = [
-    {id:'mono', n:'Sinyal', l:'#6b5b00', d:'#f2d534', ol:'#eef0e8', od:'#101211'},
-    {id:'biru', n:'Grafit', l:'#1a1f1a', d:'#e9ede2', ol:'#eef0e8', od:'#101211'},
-    {id:'hijau', n:'Hijau', l:'#2f5a2f', d:'#9fce8a', ol:'#edf1e7', od:'#0e130d'},
-    {id:'kuning', n:'Kuning', l:'#5c4a00', d:'#e8cf6a', ol:'#f2f0e3', od:'#141207'},
-    {id:'pink', n:'Pink', l:'#7a2f48', d:'#eba6b8', ol:'#f4ecec', od:'#150e11'},
-    {id:'oranye', n:'Oranye', l:'#7a3a00', d:'#e89b66', ol:'#f5efe4', od:'#150f08'}
+    {id:'mono', n:'Bata', l:'#b9441c', d:'#ff6a35', ol:'#efede5', od:'#171816'},
+    {id:'biru', n:'Arang', l:'#23261f', d:'#dfe3d2', ol:'#efede5', od:'#171816'},
+    {id:'hijau', n:'Zaitun', l:'#4d5a22', d:'#b9c97b', ol:'#f1f0e4', od:'#14170d'},
+    {id:'kuning', n:'Oker', l:'#7a5800', d:'#e5c45e', ol:'#f5efdc', od:'#171307'},
+    {id:'pink', n:'Marun', l:'#6e2f3c', d:'#db9aa6', ol:'#f3ece9', od:'#171012'},
+    {id:'oranye', n:'Tembaga', l:'#7a3e12', d:'#e19a63', ol:'#f5ede2', od:'#17120c'}
   ];
   var FONTS = [
     {id:'bawaan', n:'Bawaan', css:''},
