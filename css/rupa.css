@@ -1454,6 +1454,10 @@ html body .mzs.is-playing .mz-wave i:nth-child(2n){ animation-duration:1.15s; }
 html body .mzs.is-playing .mz-wave i:nth-child(3n){ animation-duration:.72s; }
 html body .mzs.is-playing .mz-wave i:nth-child(4n){ animation-delay:-.35s; }
 html body .mzs.is-playing .mz-wave i:nth-child(5n){ animation-delay:-.6s; }
+html body .mzs.is-live .mz-wave i {
+  height:100%; opacity:1; animation:none;
+  will-change:transform,opacity;
+}
 @keyframes mz-wave {
   from { transform:scaleY(.22); }
   to { transform:scaleY(1); }
@@ -1627,7 +1631,7 @@ html body .mzs.is-playing .mz-wave i:nth-child(5n){ animation-delay:-.6s; }
   html body .mzs-player .mz-now-meta::after { display:none; }
   html body .mzs-player .mz-now-meta .mz-eq { display:none; }
   html body .mzs-player .mz-now > .mz-wave {
-    grid-column:1 / -1; height:16px; gap:2px; margin-top:2px;
+    grid-column:1 / -1; height:26px; gap:3px; margin-top:4px;
   }
   html body .mzs-player>.mz-progress { width:100%; margin:0 0 12px; gap:8px; }
   html body .mzs-player>.mz-progress span { font:400 9px var(--ui-mono); }
