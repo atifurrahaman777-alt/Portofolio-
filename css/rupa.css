@@ -1280,7 +1280,7 @@ html body .mzs-head-title b {
   letter-spacing:-.03em;
 }
 html body .mzs-head-title b::before {
-  content:"Meja putar \00B7 07";
+  content:"Meja putar · 07";
   margin-bottom:3px;
   font:400 8.5px var(--ui-mono); letter-spacing:.05em;
   color:var(--ui-accent);
@@ -1441,13 +1441,13 @@ html body .mzs-more {
     border-right:1px solid var(--ui-text);
   }
   html body .mzs-player::before {
-    content:"SISI A \00B7 33\2153\00A0RPM";
+    content:"SISI A · 33⅓ RPM";
     padding-left:9px; border-left:3px solid var(--ui-accent);
     font:400 8.5px/1.2 var(--ui-mono); letter-spacing:.06em;
     color:var(--ui-text-2);
   }
   html body .mzs-player::after {
-    content:"MANN'ZZ \00B7 MEJA PUTAR \00B7 STEREO";
+    content:"MANN'ZZ · MEJA PUTAR · STEREO";
     margin-top:10px; padding-top:9px;
     border-top:1px solid var(--ui-border-hi);
     font:400 8px var(--ui-mono); letter-spacing:.07em;
@@ -1461,7 +1461,7 @@ html body .mzs-more {
     gap:16px; width:100%; margin:10px 0;
   }
   html body .mzs-player .mz-now::before {
-    content:"MANN'ZZ \00B7 SISI A \00B7 001";
+    content:"MANN'ZZ · SISI A · 001";
     position:absolute; left:-24px; top:0; bottom:0; width:14px;
     z-index:2;
     writing-mode:vertical-rl; transform:rotate(180deg);
@@ -1501,7 +1501,7 @@ html body .mzs-more {
     font-size:11.5px; line-height:1.5; color:var(--ui-text-2);
   }
   html body .mzs-player .mz-now-meta::after {
-    content:"MANN'ZZ AUDIO \00B7 KATALOG 001";
+    content:"MANN'ZZ AUDIO · KATALOG 001";
     width:100%; margin-top:5px; padding-top:7px;
     border-top:1px solid var(--ui-border);
     font:400 8px var(--ui-mono); letter-spacing:.05em;
