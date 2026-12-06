@@ -1260,40 +1260,105 @@ html body:has(.gc) .gc-tabs button { border-radius:2px; }
   }
 }
 
-/* --- Musik --------------------------------------------------------------- */
+/* --- Musik: meja putar ------------------------------------------------ */
 html body .mzs-panel {
-  width:min(760px,100%);
+  width:min(940px,100%);
   background:var(--ui-surface);
-  border:1px solid var(--ui-border-hi); border-radius:6px;
-  box-shadow:0 18px 44px rgba(0,0,0,.24);
+  border:1px solid var(--ui-text); border-radius:6px;
+  box-shadow:0 22px 54px rgba(0,0,0,.28);
 }
 html body .mzs-head {
-  background:var(--ui-surface);
-  border-bottom:1px solid var(--ui-border-hi);
+  padding:16px 22px 14px;
+  background:var(--ui-bg);
+  border-bottom:1px solid var(--ui-text);
   border-radius:6px 6px 0 0;
 }
-html body .mzs-head b,html body #mzNowTitle {
-  font-family:var(--ui-display)!important;
-  letter-spacing:-.02em;
+html body .mzs-head-title { gap:12px; }
+html body .mzs-head-title b {
+  display:flex; flex-direction:column;
+  font:500 24px/1 var(--ui-display)!important;
+  letter-spacing:-.03em;
 }
-html body .mzs-tabs { border-bottom:1px solid var(--ui-border-hi); }
+html body .mzs-head-title b::before {
+  content:"Meja putar \00B7 07";
+  margin-bottom:3px;
+  font:400 8.5px var(--ui-mono); letter-spacing:.05em;
+  color:var(--ui-accent);
+}
+html body .mzs-head .mz-eq { height:20px; align-self:flex-end; margin-bottom:2px; }
+html body .mzs-head .mz-eq i { width:3px; background:var(--ui-accent); }
+html body #mzSheetX {
+  min-height:30px; padding:0 10px;
+  border:1px solid var(--ui-border-hi); border-radius:2px;
+  background:transparent; color:var(--ui-text-2);
+  font:400 10px var(--ui-mono); letter-spacing:0; text-transform:none;
+  box-shadow:none;
+}
+html body #mzSheetX:hover {
+  background:var(--ui-text); color:var(--ui-bg);
+  border-color:var(--ui-text); transform:none; box-shadow:none;
+}
+html body .mzs-tabs {
+  display:flex; align-items:center;
+  margin:0 0 12px; border-bottom:1px solid var(--ui-border-hi);
+}
+html body .mzs-tabs::before {
+  content:"Katalog";
+  margin-right:auto; padding-left:8px;
+  border-left:3px solid var(--ui-accent);
+  font:400 9px/1 var(--ui-mono); letter-spacing:.05em;
+  color:var(--ui-text-3);
+}
 html body .mzs-tabs button {
-  border-radius:2px; background:transparent; border:0;
-  border-bottom:2px solid transparent; color:var(--ui-text-2);
+  min-height:34px; padding:0 12px;
+  border-radius:0!important; box-shadow:none!important;
+  border:0!important; border-bottom:2px solid transparent!important;
+  background:transparent!important; color:var(--ui-text-2)!important;
   font:500 11px var(--ui-font);
 }
+html body .mzs-tabs button:hover { color:var(--ui-text)!important; }
 html body .mzs-tabs button.on,html body .mzs-tabs button.active {
   background:transparent!important; color:var(--ui-text)!important;
   border-bottom-color:var(--ui-accent)!important;
 }
+html body .mzs-chips { gap:6px; }
 html body .mzs-chips button {
+  min-height:28px; padding:0 9px;
   border:1px solid var(--ui-border-hi); border-radius:2px;
   background:transparent; color:var(--ui-text-2);
-  font:500 10px var(--ui-mono);
+  font:400 9.5px var(--ui-mono); box-shadow:none!important;
 }
+html body .mzs-chips button:hover { background:var(--ui-raised); color:var(--ui-text); }
 html body .mzs-chips button.on,
 html body .mzs-chips button.sel {
-  background:var(--ui-accent); color:var(--ui-on-accent); border-color:var(--ui-accent);
+  background:var(--ui-accent); color:var(--ui-on-accent);
+  border-color:var(--ui-accent);
+}
+html body .mz-now-art {
+  position:relative;
+  border-radius:2px; border:1px solid var(--ui-text);
+  outline:1px solid var(--ui-border-hi); outline-offset:4px;
+  background:
+    repeating-radial-gradient(circle at 50% 50%, var(--ui-surface) 0 5px, var(--ui-raised) 5px 6px);
+  box-shadow:none!important;
+}
+html body .mz-now-art::before {
+  content:"A / 01";
+  position:absolute; top:8px; left:8px; z-index:3;
+  padding:3px 5px;
+  background:var(--ui-accent); color:var(--ui-on-accent);
+  font:500 8px/1 var(--ui-mono); letter-spacing:.06em;
+}
+html body .mz-now-art img {
+  position:relative; z-index:1;
+  border-radius:0;
+}
+html body .mz-now-ph {
+  width:84px; height:84px;
+  display:grid; place-items:center;
+  background:var(--ui-surface);
+  border:1px solid var(--ui-border-hi); border-radius:2px;
+  font-size:32px; color:var(--ui-text-2);
 }
 html body .mz-playbig {
   background:var(--ui-accent); color:var(--ui-on-accent);
@@ -1301,35 +1366,209 @@ html body .mz-playbig {
   border-radius:4px!important; box-shadow:none!important;
 }
 html body .mz-controls button {
+  width:40px; height:40px;
   border-radius:4px!important; box-shadow:none!important;
   border:1px solid var(--ui-border-hi); background:var(--ui-surface);
+  color:var(--ui-text);
 }
-html body .mz-now-art {
-  border-radius:2px; border:1px solid var(--ui-border-hi);
-  background:var(--ui-raised); box-shadow:none!important;
+html body .mz-controls button:hover {
+  background:var(--ui-text); color:var(--ui-bg); border-color:var(--ui-text);
 }
-html body .mz-now-art img { border-radius:0; }
-html body .mzs-tabs button {
-  border-radius:2px!important; box-shadow:none!important;
-  border:0!important; border-bottom:2px solid transparent!important;
+html body .mz-controls button.on {
+  background:var(--ui-accent); color:var(--ui-on-accent); border-color:var(--ui-accent);
 }
-html body .mzs-tabs button.on,html body .mzs-tabs button.active {
-  border-bottom-color:var(--ui-accent)!important;
-}
-html body .mzs-chips button { box-shadow:none!important; }
+html body .mz-playbig { width:60px!important; height:44px!important; }
+html body .mz-playbig svg { width:20px; height:20px; }
 html body #mzSeek {
+  -webkit-appearance:none; appearance:none;
   accent-color:var(--ui-accent);
-  height:4px!important; border-radius:0!important;
-  background:var(--ui-raised)!important;
+  height:6px!important; padding:0; border-radius:0!important;
+  background-color:var(--ui-raised)!important;
+  background-image:repeating-linear-gradient(90deg,transparent 0 7px,var(--ui-border) 7px 8px);
   border:1px solid var(--ui-border)!important;
+  cursor:pointer;
 }
 html body #mzSeek::-webkit-slider-thumb {
-  width:8px; height:16px; border-radius:0;
-  background:var(--ui-accent); border:0; box-shadow:none;
+  -webkit-appearance:none; appearance:none;
+  width:10px; height:18px; border-radius:0;
+  background:var(--ui-accent); border:1px solid var(--ui-text); box-shadow:none;
 }
 html body #mzSeek::-moz-range-thumb {
-  width:8px; height:16px; border-radius:0;
-  background:var(--ui-accent); border:0; box-shadow:none;
+  width:10px; height:18px; border-radius:0;
+  background:var(--ui-accent); border:1px solid var(--ui-text); box-shadow:none;
+}
+html body .mzs-item {
+  border-bottom:1px solid var(--ui-border);
+  padding:8px 6px;
+}
+html body .mzs-item:hover,
+html body .mzs-item.on {
+  background:var(--ui-raised);
+  box-shadow:inset 2px 0 0 var(--ui-accent);
+}
+html body .mzs-item img,
+html body .mzs-item .ph {
+  width:38px; height:38px; border-radius:2px;
+  border:1px solid var(--ui-border);
+}
+html body .mzs-item .mzs-num {
+  width:16px; flex:0 0 16px; text-align:right;
+  font:400 9px var(--ui-mono); color:var(--ui-text-3);
+}
+html body .mzs-item .mzs-it b { font:500 12.5px var(--ui-font); }
+html body .mzs-item .mzs-it small { font:400 10.5px var(--ui-mono); color:var(--ui-text-3); }
+html body .mzs-item .mzs-d { font:400 9px var(--ui-mono); color:var(--ui-text-3); }
+html body .mzs-item .mzs-fav { width:26px; height:26px; display:grid; place-items:center; }
+html body .mzs-hint { font:400 9.5px/1.5 var(--ui-mono); color:var(--ui-text-3); }
+html body .mzs-more {
+  border-radius:2px!important; box-shadow:none!important;
+  font:400 10px var(--ui-mono);
+}
+
+/* Meja putar: dek kiri, katalog kanan (layar lebar). */
+@media (min-width:901px) {
+  html body .mzs-panel { height:min(780px,calc(100dvh - 48px)); }
+  html body .mzs-body {
+    display:grid; grid-template-columns:minmax(0,382px) minmax(0,1fr);
+    min-height:0;
+  }
+  html body .mzs-player {
+    position:relative; height:100%; min-height:0;
+    display:flex; flex-direction:column; align-items:stretch;
+    gap:0; padding:16px 24px 14px;
+    text-align:left;
+    background:var(--ui-raised);
+    border-right:1px solid var(--ui-text);
+  }
+  html body .mzs-player::before {
+    content:"SISI A \00B7 33\2153\00A0RPM";
+    padding-left:9px; border-left:3px solid var(--ui-accent);
+    font:400 8.5px/1.2 var(--ui-mono); letter-spacing:.06em;
+    color:var(--ui-text-2);
+  }
+  html body .mzs-player::after {
+    content:"MANN'ZZ \00B7 MEJA PUTAR \00B7 STEREO";
+    margin-top:10px; padding-top:9px;
+    border-top:1px solid var(--ui-border-hi);
+    font:400 8px var(--ui-mono); letter-spacing:.07em;
+    color:var(--ui-text-3);
+  }
+  html body .mzs-player>.mz-now {
+    position:relative;
+    flex:1 1 auto; min-height:0;
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    gap:16px; width:100%; margin:10px 0;
+  }
+  html body .mzs-player .mz-now::before {
+    content:"MANN'ZZ \00B7 SISI A \00B7 001";
+    position:absolute; left:-24px; top:0; bottom:0; width:14px;
+    z-index:2;
+    writing-mode:vertical-rl; transform:rotate(180deg);
+    display:flex; align-items:center; justify-content:center;
+    background:var(--ui-accent); color:var(--ui-on-accent);
+    font:400 7.5px var(--ui-mono); letter-spacing:.09em;
+    pointer-events:none;
+  }
+  html body .mzs-player .mz-now::after {
+    content:"";
+    width:100%; height:22px; flex:0 0 22px;
+    background:repeating-linear-gradient(90deg,
+      var(--ui-text) 0 1px, transparent 1px 4px,
+      var(--ui-text) 4px 5px, transparent 5px 9px,
+      var(--ui-text) 9px 12px, transparent 12px 14px);
+    opacity:.16;
+  }
+  html body .mzs-player .mz-now-art { width:min(100%,310px); }
+  html body .mzs-player .mz-now-meta {
+    align-items:flex-start; text-align:left;
+    width:100%; max-width:none; gap:3px;
+  }
+  html body .mzs-player .mz-now-label {
+    display:flex; align-items:center; gap:7px;
+    font:400 9px var(--ui-mono); letter-spacing:.05em;
+    color:var(--ui-accent);
+  }
+  html body .mzs-player .mz-now-label::before {
+    content:""; width:6px; height:6px; flex:0 0 6px;
+    background:var(--ui-accent);
+  }
+  html body .mzs-player #mzNowTitle {
+    font:500 23px/1.06 var(--ui-display)!important;
+    letter-spacing:-.03em;
+  }
+  html body .mzs-player #mzNowSub {
+    font-size:11.5px; line-height:1.5; color:var(--ui-text-2);
+  }
+  html body .mzs-player .mz-now-meta::after {
+    content:"MANN'ZZ AUDIO \00B7 KATALOG 001";
+    width:100%; margin-top:5px; padding-top:7px;
+    border-top:1px solid var(--ui-border);
+    font:400 8px var(--ui-mono); letter-spacing:.05em;
+    color:var(--ui-text-3);
+  }
+  html body .mzs-player .mz-now-meta .mz-eq { display:none; }
+  html body .mzs-player>.mz-progress {
+    width:100%; margin:0 0 12px; gap:8px;
+  }
+  html body .mzs-player>.mz-progress span {
+    font:400 9px var(--ui-mono); color:var(--ui-text-2);
+  }
+  html body .mzs-player>.mz-controls {
+    width:100%; margin:0; justify-content:space-between; gap:6px;
+  }
+  html body .mzs-browse {
+    min-height:0; height:100%;
+    padding:16px 22px 14px;
+    background:var(--ui-surface);
+  }
+  html body .mzs-browse .mz-scroll { padding-right:4px; }
+}
+@media (max-width:900px) {
+  html body .mzs-head { padding:12px 16px; }
+  html body .mzs-head-title b { font-size:22px; }
+  html body .mzs-player {
+    padding:14px 16px 12px;
+    border-bottom:1px solid var(--ui-border-hi);
+    background:var(--ui-raised);
+  }
+  html body .mzs-player::before,
+  html body .mzs-player::after { display:none; }
+  html body .mzs-player>.mz-now {
+    display:grid; grid-template-columns:104px minmax(0,1fr);
+    align-items:center; gap:14px;
+    width:100%; margin:0 0 12px;
+  }
+  html body .mzs-player .mz-now-art { width:104px; }
+  html body .mz-now-art::before { top:5px; left:5px; font-size:7px; padding:2px 4px; }
+  html body .mz-now-art .mz-now-ph { width:42px; height:42px; font-size:17px; }
+  html body .mzs-player .mz-now-meta {
+    align-items:flex-start; text-align:left;
+    width:auto; max-width:none; gap:2px;
+  }
+  html body .mzs-player .mz-now-label {
+    display:flex; align-items:center; gap:6px;
+    font:400 8.5px var(--ui-mono); letter-spacing:.04em;
+    color:var(--ui-accent);
+  }
+  html body .mzs-player .mz-now-label::before {
+    content:""; width:5px; height:5px; flex:0 0 5px;
+    background:var(--ui-accent);
+  }
+  html body .mzs-player #mzNowTitle {
+    font:500 18px/1.1 var(--ui-display)!important;
+    letter-spacing:-.02em;
+  }
+  html body .mzs-player #mzNowSub { font-size:11px; line-height:1.45; }
+  html body .mzs-player .mz-now-meta::after { display:none; }
+  html body .mzs-player .mz-now-meta .mz-eq { display:none; }
+  html body .mzs-player>.mz-progress { width:100%; margin:0 0 12px; gap:8px; }
+  html body .mzs-player>.mz-progress span { font:400 9px var(--ui-mono); }
+  html body .mzs-player>.mz-controls {
+    width:100%; margin:0; justify-content:center; gap:8px;
+  }
+  html body .mz-playbig { width:56px!important; height:42px!important; }
+  html body .mzs-browse { padding:14px 16px 16px; }
 }
 
 /* --- Halaman alat (games, downloader, editor, tempmail) ------------------ */
