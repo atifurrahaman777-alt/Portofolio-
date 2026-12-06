@@ -119,7 +119,8 @@
       + '<div class="mz-now">'
       + '<div class="mz-now-art"><img id="mzNowArt" alt="" hidden><span class="mz-now-ph" id="mzNowArtPh">&#9834;</span><div id="mzVid" class="mzs-yt" style="display:none"><div id="mzYtBox"></div></div></div>'
       + '<div class="mz-now-meta"><span class="mz-now-label" id="mzNowLabel">Sedang diputar</span><b id="mzNowTitle">Belum ada lirik</b><small id="mzNowSub">Cari lagu untuk mulai mendengarkan</small>'
-      + '<span class="mz-eq" id="mzEqNow" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div></div>'
+      + '<span class="mz-eq" id="mzEqNow" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>'
+      + '<div class="mz-wave" aria-hidden="true">' + '<i></i>'.repeat(28) + '</div></div>'
       + '<div class="mz-progress"><span id="mzNowCur">0:00</span><input type="range" id="mzSeek" min="0" max="100" value="0" aria-label="Posisi lagu"><span id="mzNowDur">0:00</span></div>'
       + '<div class="mz-controls">'
       + '<button type="button" id="mzShuffle" aria-label="Acak" title="Acak">' + ISH + '</button>'
@@ -281,6 +282,7 @@
     if ($('mzPlay')) $('mzPlay').innerHTML = on ? IQ : IP;
     if ($('mzPlayBig')) $('mzPlayBig').innerHTML = on ? IQ : IP;
     document.querySelectorAll('.mz-eq').forEach(function(e){ e.classList.toggle('on', on); });
+    if (sheet) sheet.classList.toggle('is-playing', on);
   }
   function setProgress(cur, dur){
     var pct = (dur > 0 && isFinite(dur)) ? Math.min(100, Math.max(0, cur / dur * 100)) : 0;
